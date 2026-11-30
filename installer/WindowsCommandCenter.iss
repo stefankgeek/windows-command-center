@@ -26,6 +26,11 @@ MinVersion=10.0
 ; Installation pour l'utilisateur courant possible (pas de droits administrateur obligatoires)
 PrivilegesRequiredOverridesAllowed=dialog
 WizardStyle=modern
+; Journal d'installation dans %TEMP% (« Setup Log AAAA-MM-JJ #nnn.txt ») pour diagnostiquer une erreur
+SetupLogging=yes
+; Ferme Windows Command Center s'il est ouvert pendant l'installation ou la mise à jour
+CloseApplications=force
+AppMutex=WindowsCommandCenterRunning
 
 [Languages]
 Name: "french"; MessagesFile: "compiler:Languages\French.isl"
