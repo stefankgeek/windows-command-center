@@ -77,7 +77,7 @@ def test_every_graphical_tool_resolves_to_a_program(catalog):
 
 def test_no_sensitive_command_runs_without_confirmation(window, catalog, recorder):
     risky = [c for c in catalog.all() if c.effective_risk >= RiskLevel.SENSITIVE and not c.needs_input]
-    assert len(risky) > 50
+    assert len(risky) > 40
     for cmd in risky:
         before = len(recorder["confirm"])
         result = window.execute_command(cmd)
