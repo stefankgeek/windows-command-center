@@ -131,7 +131,7 @@ class CommandCard(QFrame):
             top.addWidget(star)
         lay.addLayout(top)
 
-        self.desc = QLabel(description_override or cmd.short_description)
+        self.desc = QLabel(shorten(description_override or cmd.short_description, 95))
         self.desc.setObjectName("CardDesc")
         self.desc.setWordWrap(True)
         self.desc.setTextFormat(Qt.TextFormat.PlainText)
