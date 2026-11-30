@@ -233,7 +233,7 @@ class Tile(QFrame):
     def __init__(self, label: str, glyph: str | None = None, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("Tile")
-        self.setMinimumHeight(78)
+        self.setMinimumHeight(96)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(14, 10, 14, 10)
         lay.setSpacing(4)
