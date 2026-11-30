@@ -1,0 +1,46 @@
+{
+  "file_version": 1,
+  "commands": [
+    {
+      "id": "cmd.ver",
+      "name": "ver",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "ver",
+      "short_description": "Version de Windows.",
+      "description": "Affiche le numéro de version de Windows.",
+      "syntax": "ver",
+      "parameters": [],
+      "example": "ver",
+      "expected_result": "Microsoft Windows [version 10.0.x]",
+      "privilege": "user",
+      "compatibility": {"windows10": true, "windows11": true},
+      "risk": "information",
+      "risks": "Aucun."
+    },
+    {
+      "id": "cmd.ver",
+      "name": "ver (doublon)",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "ver",
+      "short_description": "Doublon.",
+      "description": "Doublon.",
+      "syntax": "ver",
+      "parameters": [],
+      "example": "ver",
+      "expected_result": "x",
+      "privilege": "user",
+      "compatibility": {"windows10": true, "windows11": true},
+      "risk": "information",
+      "risks": "Aucun."
+    },
+    {
+      "id": "cmd.incomplete",
+      "name": "incomplète",
+      "category": "categorie-inexistante",
+      "type": "cmd",
+      "command": "echo x"
+    }
+  ]
+}
