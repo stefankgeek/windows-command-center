@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout
 from src.categories import label as category_label
 from src.security import Confirmation, RiskLevel, confirmation_for, confirmation_word
 from ui import theme
-from ui.widgets import badge, risk_badge
+from ui.widgets import badge, rgba, risk_badge
 
 # Réponses possibles de la fenêtre « droits administrateur »
 ADMIN_RELAUNCH, ADMIN_CONSOLE, ADMIN_ANYWAY, ADMIN_CANCEL = "relaunch", "console", "anyway", "cancel"
