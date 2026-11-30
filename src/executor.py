@@ -107,12 +107,45 @@ class StreamDecoder:
         return rest.decode("utf-8", errors="replace") if rest else ""
 
 
+# Enveloppe PowerShell : avec -EncodedCommand et des flux redirigés, powershell.exe écrit
+# ses erreurs au format CLIXML (illisible). On capture donc tous les flux (*>&1) et on
+# écrit nous-mêmes les erreurs en texte sur stderr ; avertissements et messages vont sur stdout.
+# Out-String -Width évite que les tableaux soient tronqués à 80 colonnes.
+_PS_WRAPPER = r"""$ProgressPreference='SilentlyContinue'
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$OutputEncoding=[Console]::OutputEncoding
+$global:__wccErr = $false
+function __wccErrText($e) {
+  if ($e.FullyQualifiedErrorId -like 'NativeCommandError*') { return $e.Exception.Message }
+  $cmd = $e.InvocationInfo.MyCommand
+  if ($cmd -and $cmd.Name) { return "$($cmd.Name) : $($e.Exception.Message)" }
+  return $e.Exception.Message
+}
+try {
+  & {
+__WCC_SCRIPT__
+  } *>&1 | ForEach-Object {
+    if ($_ -is [System.Management.Automation.ErrorRecord]) {
+      if ($_.FullyQualifiedErrorId -notlike 'NativeCommandError*') { $global:__wccErr = $true }
+      [Console]::Error.WriteLine((__wccErrText $_))
+    } elseif ($_ -is [System.Management.Automation.WarningRecord]) { "AVERTISSEMENT : " + $_.Message }
+    elseif ($_ -is [System.Management.Automation.VerboseRecord]) { "COMMENTAIRES : " + $_.Message }
+    elseif ($_ -is [System.Management.Automation.DebugRecord]) { }
+    elseif ($_ -is [System.Management.Automation.InformationRecord]) { [string]$_.MessageData }
+    else { $_ }
+  } | Out-String -Stream -Width 300
+} catch {
+  [Console]::Error.WriteLine((__wccErrText $_))
+  exit 1
+}
+if ($global:__wccErr) { exit 1 }
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+exit 0
+"""
+
+
 def _ps_encoded(script: str) -> str:
-    prefix = ("$ProgressPreference='SilentlyContinue';"
-              "[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);"
-              "$OutputEncoding=[Console]::OutputEncoding;")
-    # Out-String -Width évite que les tableaux soient tronqués à 80 colonnes.
-    full = prefix + "& {\n" + script + "\n} | Out-String -Stream -Width 300"
+    full = _PS_WRAPPER.replace("__WCC_SCRIPT__", script)
     return base64.b64encode(full.encode("utf-16-le")).decode("ascii")
 
 
