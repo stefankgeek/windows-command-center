@@ -15,6 +15,7 @@
 - [x] Version 1.0.1 (corrections du catalogue après le contrôle administrateur) publiée en Release GitHub (EXE + installateur).
 - [x] Version 1.0.2 : le menu de filtre en haut (CMD, PowerShell, Administration...) affiche les commandes même sans texte de recherche (signalé par l'utilisateur).
 - [x] Release 1.0.2 publiée.
+- [x] Version 1.0.4 : CORRECTIF CRITIQUE — l'EXE installé dans Program Files restait invisible (boucle infinie à 100 % CPU : tempfile sur le dossier logs protégé). Test d'écriture en une seule tentative + tests sur dossier protégé.
 - [x] Version 1.0.3 : l'installateur ferme le programme s'il est ouvert (AppMutex + CloseApplications), journal d'installation dans %TEMP%, accès rapide « Gestion du réseau » via control ncpa.cpl.
 
 ## Notes pour l'étape 3 (interface)
