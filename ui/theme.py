@@ -77,6 +77,13 @@ def glyph_icon(code: int, color: str = TEXT, disabled_color: str = TEXT_DISABLED
     return icon
 
 
+def app_icon() -> QIcon:
+    """Icône de l'application (icons/app.ico), ou icône de console si le fichier manque."""
+    from src import paths
+    path = paths.resource("icons", "app.ico")
+    return QIcon(str(path)) if path.is_file() else glyph_icon(CATEGORY_GLYPHS["cmd"], ACCENT)
+
+
 def icon(name: str, color: str = TEXT) -> QIcon:
     return glyph_icon(GLYPH[name], color)
 
