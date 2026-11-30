@@ -1,0 +1,742 @@
+{
+  "file_version": 1,
+  "description": "Pare-feu Windows Defender : état, règles, journalisation (netsh advfirewall et PowerShell NetSecurity).",
+  "commands": [
+    {
+      "id": "fw.state",
+      "name": "netsh advfirewall show allprofiles",
+      "category": "firewall",
+      "type": "cmd",
+      "command": "netsh advfirewall show allprofiles",
+      "short_description": "Affiche l'état du pare-feu pour chaque profil (domaine, privé, public).",
+      "description": "Indique pour chaque profil si le pare-feu est activé, la stratégie par défaut (entrant/sortant), la journalisation et les notifications.",
+      "syntax": "netsh advfirewall show {allprofiles | currentprofile | domainprofile | privateprofile | publicprofile} [state]",
+      "parameters": [
+        {
+          "name": "allprofiles",
+          "description": "Tous les profils."
+        },
+        {
+          "name": "currentprofile",
+          "description": "Profil actif."
+        },
+        {
+          "name": "state",
+          "description": "Seulement l'état activé/désactivé."
+        }
+      ],
+      "example": "netsh advfirewall show currentprofile",
+      "expected_result": "Paramètres Profil ... : État ACTIVER, Stratégie de pare-feu BlockInbound,AllowOutbound.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "netsh",
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "état pare-feu",
+        "firewall"
+      ],
+      "tags": [
+        "pare-feu",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "fw.rules-in",
+      "name": "netsh advfirewall firewall show rule",
+      "category": "firewall",
+      "type": "cmd",
+      "command": "netsh advfirewall firewall show rule name=all dir=in",
+      "short_description": "Liste les règles de pare-feu entrantes.",
+      "description": "Affiche les règles du pare-feu (nom, activée, direction, profils, action, programme, ports). La liste est longue.",
+      "syntax": "netsh advfirewall firewall show rule name={all | nom} [dir={in | out}] [profile=...] [type={static | dynamic}] [verbose]",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Nom de la règle ou all."
+        },
+        {
+          "name": "dir",
+          "description": "in (entrant) ou out (sortant)."
+        },
+        {
+          "name": "verbose",
+          "description": "Tous les détails."
+        }
+      ],
+      "example": "netsh advfirewall firewall show rule name=\"Bureau à distance - Mode utilisateur (TCP-Entrée)\"",
+      "expected_result": "Blocs « Nom de la règle / Activé / Direction / Action... ».",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "netsh"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "règles pare-feu"
+      ],
+      "tags": [
+        "pare-feu",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "fw.add-rule-port",
+      "name": "netsh advfirewall firewall add rule (port)",
+      "category": "firewall",
+      "type": "cmd",
+      "command": "netsh advfirewall firewall add rule name=\"<nom>\" dir=in action=allow protocol=TCP localport=<port>",
+      "short_description": "Autorise un port entrant dans le pare-feu.",
+      "description": "Crée une règle autorisant les connexions entrantes sur un port TCP ou UDP. Préférez limiter avec profile=private et remoteip=.",
+      "syntax": "netsh advfirewall firewall add rule name=nom dir={in | out} action={allow | block | bypass} [protocol=TCP|UDP|ICMPv4|any] [localport=ports] [remoteip=adresses] [program=chemin] [profile=public|private|domain|any] [enable=yes|no]",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Nom de la règle."
+        },
+        {
+          "name": "dir",
+          "description": "in ou out."
+        },
+        {
+          "name": "action",
+          "description": "allow, block."
+        },
+        {
+          "name": "protocol",
+          "description": "TCP, UDP..."
+        },
+        {
+          "name": "localport",
+          "description": "Port(s) local(aux) : 80,443 ou 5000-5010."
+        },
+        {
+          "name": "remoteip",
+          "description": "Adresses distantes autorisées (ex. LocalSubnet)."
+        },
+        {
+          "name": "profile",
+          "description": "Profils concernés."
+        }
+      ],
+      "example": "netsh advfirewall firewall add rule name=\"Serveur web local\" dir=in action=allow protocol=TCP localport=8080 profile=private",
+      "expected_result": "Ok.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une règle mal conçue peut bloquer un programme légitime ou exposer l'ordinateur. Notez la règle pour pouvoir la retirer.",
+      "also_in": [
+        "netsh"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "ouvrir port"
+      ],
+      "tags": [
+        "pare-feu",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "fw.add-rule-block-program",
+      "name": "netsh advfirewall firewall add rule (bloquer programme)",
+      "category": "firewall",
+      "type": "cmd",
+      "command": "netsh advfirewall firewall add rule name=\"<nom>\" dir=out action=block program=\"<chemin\\programme.exe>\"",
+      "short_description": "Empêche un programme d'accéder au réseau.",
+      "description": "Crée une règle sortante bloquant tout le trafic d'un exécutable.",
+      "syntax": "netsh advfirewall firewall add rule name=nom dir=out action=block program=chemin",
+      "parameters": [
+        {
+          "name": "program",
+          "description": "Chemin complet de l'exécutable."
+        },
+        {
+          "name": "dir=out",
+          "description": "Trafic sortant."
+        }
+      ],
+      "example": "netsh advfirewall firewall add rule name=\"Bloquer app\" dir=out action=block program=\"C:\\Program Files\\App\\app.exe\"",
+      "expected_result": "Ok.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une règle mal conçue peut bloquer un programme légitime ou exposer l'ordinateur. Notez la règle pour pouvoir la retirer.",
+      "also_in": [
+        "netsh"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "bloquer internet programme"
+      ],
+      "tags": [
+        "pare-feu",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "fw.delete-rule",
+      "name": "netsh advfirewall firewall delete rule",
+      "category": "firewall",
+      "type": "cmd",
+      "command": "netsh advfirewall firewall delete rule name=\"<nom>\"",
+      "short_description": "Supprime une règle de pare-feu.",
+      "description": "Supprime toutes les règles portant le nom indiqué (on peut préciser dir=, protocol=, localport=).",
+      "syntax": "netsh advfirewall firewall delete rule name=nom [dir=in|out] [protocol=...] [localport=...]",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Nom exact de la règle."
+        }
+      ],
+      "example": "netsh advfirewall firewall delete rule name=\"Serveur web local\"",
+      "expected_result": "x règle(s) supprimée(s). Ok.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Supprimer une règle Windows peut bloquer une fonction système (partage, bureau à distance...).",
+      "also_in": [
+        "netsh"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "pare-feu",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "fw.reset",
+      "name": "netsh advfirewall reset",
+      "category": "firewall",
+      "type": "cmd",
+      "command": "netsh advfirewall reset",
+      "short_description": "Rétablit la configuration d'origine du pare-feu.",
+      "description": "Supprime toutes les règles personnalisées et rétablit la stratégie par défaut de Windows. Exportez d'abord la configuration.",
+      "syntax": "netsh advfirewall reset [export fichier.wfw]",
+      "parameters": [
+        {
+          "name": "export",
+          "description": "Sauvegarde avant la réinitialisation."
+        }
+      ],
+      "example": "netsh advfirewall reset",
+      "expected_result": "Ok.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Toutes les règles ajoutées par vous ou par des programmes sont perdues.",
+      "also_in": [
+        "netsh",
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "réinitialiser pare-feu"
+      ],
+      "tags": [
+        "pare-feu",
+        "sécurité",
+        "réparation"
+      ]
+    },
+    {
+      "id": "fw.export",
+      "name": "netsh advfirewall export",
+      "category": "firewall",
+      "type": "cmd",
+      "command": "netsh advfirewall export \"<fichier.wfw>\"",
+      "short_description": "Sauvegarde toute la configuration du pare-feu dans un fichier.",
+      "description": "Exporte la stratégie complète (règles et paramètres) dans un fichier .wfw, réimportable avec « netsh advfirewall import ».",
+      "syntax": "netsh advfirewall export chemin.wfw",
+      "parameters": [
+        {
+          "name": "chemin",
+          "description": "Fichier .wfw de destination."
+        }
+      ],
+      "example": "netsh advfirewall export \"C:\\Temp\\parefeu.wfw\"",
+      "expected_result": "Ok.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un fichier de sauvegarde.",
+      "also_in": [
+        "netsh"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "sauvegarde pare-feu"
+      ],
+      "tags": [
+        "pare-feu",
+        "sécurité",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "fw.logging",
+      "name": "netsh advfirewall set logging",
+      "category": "firewall",
+      "type": "cmd",
+      "command": "netsh advfirewall set currentprofile logging droppedconnections enable",
+      "short_description": "Active la journalisation des connexions bloquées par le pare-feu.",
+      "description": "Enregistre les paquets rejetés dans %SystemRoot%\\System32\\LogFiles\\Firewall\\pfirewall.log : utile pour savoir ce que le pare-feu bloque.",
+      "syntax": "netsh advfirewall set {profil} logging {filename chemin | maxfilesize Ko | droppedconnections {enable|disable} | allowedconnections {enable|disable}}",
+      "parameters": [
+        {
+          "name": "droppedconnections",
+          "description": "Journalise les connexions bloquées."
+        },
+        {
+          "name": "allowedconnections",
+          "description": "Journalise les connexions autorisées."
+        },
+        {
+          "name": "maxfilesize",
+          "description": "Taille maximale du journal en Ko."
+        }
+      ],
+      "example": "netsh advfirewall set allprofiles logging droppedconnections enable",
+      "expected_result": "Ok.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Le journal grossit jusqu'à la taille maximale définie.",
+      "also_in": [
+        "netsh",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "pare-feu",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "fw.ps-profile",
+      "name": "Get-NetFirewallProfile",
+      "category": "firewall",
+      "type": "powershell",
+      "command": "Get-NetFirewallProfile | Format-Table Name, Enabled, DefaultInboundAction, DefaultOutboundAction, LogBlocked -AutoSize",
+      "short_description": "Affiche l'état du pare-feu pour chaque profil (PowerShell).",
+      "description": "État activé et actions par défaut des profils Domain, Private et Public.",
+      "syntax": "Get-NetFirewallProfile [[-Name] <String[]>] [-PolicyStore <String>]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Domain, Private, Public."
+        }
+      ],
+      "example": "Get-NetFirewallProfile -Name Public",
+      "expected_result": "Name / Enabled / DefaultInboundAction / DefaultOutboundAction.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-NetFirewallProfile"
+        ]
+      },
+      "tags": [
+        "pare-feu",
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "fw.ps-rules-enabled",
+      "name": "Get-NetFirewallRule (actives)",
+      "category": "firewall",
+      "type": "powershell",
+      "command": "Get-NetFirewallRule -Enabled True -Direction Inbound -Action Allow | Sort-Object DisplayName | Format-Table DisplayName, Profile -AutoSize",
+      "short_description": "Liste les règles entrantes actives qui autorisent des connexions.",
+      "description": "Affiche les règles entrantes activées en « Autoriser » : ce sont les portes ouvertes de l'ordinateur.",
+      "syntax": "Get-NetFirewallRule [-DisplayName <String[]>] [-Enabled {True | False}] [-Direction {Inbound | Outbound}] [-Action {Allow | Block}]",
+      "parameters": [
+        {
+          "name": "-Enabled",
+          "description": "True ou False."
+        },
+        {
+          "name": "-Direction",
+          "description": "Inbound ou Outbound."
+        },
+        {
+          "name": "-Action",
+          "description": "Allow ou Block."
+        },
+        {
+          "name": "-DisplayName",
+          "description": "Nom affiché (caractères génériques)."
+        }
+      ],
+      "example": "Get-NetFirewallRule -DisplayName \"*Bureau à distance*\" | Format-Table DisplayName, Enabled, Profile",
+      "expected_result": "Tableau DisplayName / Profile.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-NetFirewallRule"
+        ]
+      },
+      "aliases": [
+        "ports autorisés"
+      ],
+      "tags": [
+        "pare-feu",
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "fw.ps-rule-ports",
+      "name": "Règles et ports (PowerShell)",
+      "category": "firewall",
+      "type": "powershell",
+      "command": "Get-NetFirewallRule -Enabled True -Direction Inbound -Action Allow | ForEach-Object { $p = $_ | Get-NetFirewallPortFilter; [pscustomobject]@{Regle=$_.DisplayName; Protocole=$p.Protocol; Port=($p.LocalPort -join ',')} } | Where-Object Port -ne 'Any' | Sort-Object Port | Format-Table -AutoSize",
+      "short_description": "Liste les ports entrants autorisés par le pare-feu, règle par règle.",
+      "description": "Associe chaque règle entrante autorisée à son protocole et à ses ports locaux.",
+      "syntax": "Get-NetFirewallRule ... | Get-NetFirewallPortFilter",
+      "parameters": [],
+      "example": "Get-NetFirewallRule -DisplayName \"*SSH*\" | Get-NetFirewallPortFilter",
+      "expected_result": "Tableau Règle / Protocole / Port.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-NetFirewallRule",
+          "Get-NetFirewallPortFilter"
+        ]
+      },
+      "tags": [
+        "pare-feu",
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "fw.ps-new-rule",
+      "name": "New-NetFirewallRule",
+      "category": "firewall",
+      "type": "powershell",
+      "command": "New-NetFirewallRule -DisplayName \"<nom>\" -Direction Inbound -Protocol TCP -LocalPort <port> -Action Allow -Profile Private",
+      "short_description": "Crée une règle de pare-feu (PowerShell).",
+      "description": "Ajoute une règle entrante ou sortante pour un port, un programme ou une adresse.",
+      "syntax": "New-NetFirewallRule -DisplayName <String> [-Direction {Inbound | Outbound}] [-Action {Allow | Block}] [-Protocol <String>] [-LocalPort <String[]>] [-Program <String>] [-RemoteAddress <String[]>] [-Profile <Profile>]",
+      "parameters": [
+        {
+          "name": "-DisplayName",
+          "description": "Nom de la règle."
+        },
+        {
+          "name": "-Direction",
+          "description": "Inbound / Outbound."
+        },
+        {
+          "name": "-Protocol",
+          "description": "TCP, UDP, ICMPv4..."
+        },
+        {
+          "name": "-LocalPort",
+          "description": "Port(s)."
+        },
+        {
+          "name": "-Program",
+          "description": "Exécutable."
+        },
+        {
+          "name": "-RemoteAddress",
+          "description": "Adresses distantes."
+        },
+        {
+          "name": "-Profile",
+          "description": "Domain, Private, Public, Any."
+        }
+      ],
+      "example": "New-NetFirewallRule -DisplayName \"Serveur 8080\" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile Private",
+      "expected_result": "Description de la règle créée.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une règle mal conçue peut bloquer un programme légitime ou exposer l'ordinateur. Notez la règle pour pouvoir la retirer.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "New-NetFirewallRule"
+        ]
+      },
+      "tags": [
+        "pare-feu",
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "fw.ps-disable-rule",
+      "name": "Disable-NetFirewallRule",
+      "category": "firewall",
+      "type": "powershell",
+      "command": "Disable-NetFirewallRule -DisplayName \"<nom>\"",
+      "short_description": "Désactive une règle de pare-feu sans la supprimer.",
+      "description": "Désactive la ou les règles correspondant au nom affiché ; Enable-NetFirewallRule les réactive.",
+      "syntax": "Disable-NetFirewallRule [-DisplayName <String[]>] [-Name <String[]>]",
+      "parameters": [
+        {
+          "name": "-DisplayName",
+          "description": "Nom affiché de la règle."
+        }
+      ],
+      "example": "Disable-NetFirewallRule -DisplayName \"Serveur 8080\"",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une règle mal conçue peut bloquer un programme légitime ou exposer l'ordinateur. Notez la règle pour pouvoir la retirer.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Disable-NetFirewallRule"
+        ]
+      },
+      "tags": [
+        "pare-feu",
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "fw.ps-enable-rule",
+      "name": "Enable-NetFirewallRule",
+      "category": "firewall",
+      "type": "powershell",
+      "command": "Enable-NetFirewallRule -DisplayName \"<nom>\"",
+      "short_description": "Active une règle de pare-feu.",
+      "description": "Active la ou les règles correspondant au nom affiché. Ex. : groupe « Partage de fichiers et d'imprimantes ».",
+      "syntax": "Enable-NetFirewallRule [-DisplayName <String[]>] [-DisplayGroup <String[]>]",
+      "parameters": [
+        {
+          "name": "-DisplayName",
+          "description": "Nom affiché."
+        },
+        {
+          "name": "-DisplayGroup",
+          "description": "Groupe de règles."
+        }
+      ],
+      "example": "Enable-NetFirewallRule -DisplayGroup \"Partage de fichiers et d'imprimantes\"",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une règle mal conçue peut bloquer un programme légitime ou exposer l'ordinateur. Notez la règle pour pouvoir la retirer.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Enable-NetFirewallRule"
+        ]
+      },
+      "tags": [
+        "pare-feu",
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "fw.ps-remove-rule",
+      "name": "Remove-NetFirewallRule",
+      "category": "firewall",
+      "type": "powershell",
+      "command": "Remove-NetFirewallRule -DisplayName \"<nom>\"",
+      "short_description": "Supprime une règle de pare-feu (PowerShell).",
+      "description": "Supprime définitivement les règles correspondant au nom affiché.",
+      "syntax": "Remove-NetFirewallRule [-DisplayName <String[]>] [-Name <String[]>] [-WhatIf]",
+      "parameters": [
+        {
+          "name": "-WhatIf",
+          "description": "Simulation."
+        }
+      ],
+      "example": "Remove-NetFirewallRule -DisplayName \"Serveur 8080\"",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Supprimer une règle Windows peut bloquer une fonction système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Remove-NetFirewallRule"
+        ]
+      },
+      "tags": [
+        "pare-feu",
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "fw.wf-msc",
+      "name": "Pare-feu avancé (wf.msc)",
+      "category": "firewall",
+      "type": "gui",
+      "command": "wf.msc",
+      "short_description": "Ouvre la console « Pare-feu Windows Defender avec fonctions avancées de sécurité ».",
+      "description": "Console graphique pour consulter et modifier les règles entrantes/sortantes, les profils et la surveillance du pare-feu.",
+      "syntax": "wf.msc",
+      "parameters": [],
+      "example": "wf.msc",
+      "expected_result": "La console du pare-feu avancé s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools",
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "wf.msc"
+        ]
+      },
+      "aliases": [
+        "pare-feu avancé"
+      ],
+      "tags": [
+        "pare-feu",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "fw.firewall-cpl",
+      "name": "Pare-feu (panneau)",
+      "category": "firewall",
+      "type": "gui",
+      "command": "control firewall.cpl",
+      "short_description": "Ouvre le panneau « Pare-feu Windows Defender » du Panneau de configuration.",
+      "description": "Interface simple : activer/désactiver par profil, autoriser une application, rétablir les paramètres par défaut.",
+      "syntax": "control firewall.cpl",
+      "parameters": [],
+      "example": "control firewall.cpl",
+      "expected_result": "La fenêtre du pare-feu s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "firewall.cpl"
+        ]
+      },
+      "tags": [
+        "pare-feu",
+        "sécurité"
+      ]
+    }
+  ]
+}

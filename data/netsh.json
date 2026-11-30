@@ -1,0 +1,1058 @@
+{
+  "file_version": 1,
+  "description": "NETSH : configuration réseau, Wi-Fi, Winsock, proxy WinHTTP, traces réseau.",
+  "commands": [
+    {
+      "id": "netsh.help",
+      "name": "netsh /?",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh /?",
+      "short_description": "Liste les contextes de netsh (interface, wlan, advfirewall, winsock...).",
+      "description": "netsh est l'outil de configuration réseau en ligne de commande. netsh fonctionne par contextes : « netsh <contexte> /? » liste les sous-commandes disponibles.",
+      "syntax": "netsh [-a fichier_alias] [-c contexte] [-r ordinateur] [-u utilisateur] [-f fichier_script | commande]",
+      "parameters": [
+        {
+          "name": "-c contexte",
+          "description": "Contexte de départ."
+        },
+        {
+          "name": "-r ordinateur",
+          "description": "Ordinateur distant."
+        },
+        {
+          "name": "-f fichier",
+          "description": "Exécute un script netsh."
+        }
+      ],
+      "example": "netsh interface /?",
+      "expected_result": "Liste des contextes et commandes.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "aide netsh"
+      ],
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.int-ip-config",
+      "name": "netsh interface ip show config",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh interface ip show config",
+      "short_description": "Affiche la configuration IP de chaque interface (DHCP, IP, passerelle, DNS).",
+      "description": "Résumé par interface : DHCP activé, adresse IP, masque, passerelle, métrique, serveurs DNS et WINS.",
+      "syntax": "netsh interface ip show config [name=]interface",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Nom de l'interface (toutes par défaut)."
+        }
+      ],
+      "example": "netsh interface ip show config name=\"Ethernet\"",
+      "expected_result": "Bloc « Configuration pour l'interface ... ».",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.int-show",
+      "name": "netsh interface show interface",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh interface show interface",
+      "short_description": "Liste les interfaces réseau et leur état (activée, connectée).",
+      "description": "Tableau des interfaces : état d'administration (Activé/Désactivé), état (Connecté/Déconnecté), type, nom.",
+      "syntax": "netsh interface show interface [name=]interface",
+      "parameters": [],
+      "example": "netsh interface show interface",
+      "expected_result": "Tableau État admin / État / Type / Nom de l'interface.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.int-ip-dhcp",
+      "name": "netsh interface ip set address dhcp",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh interface ip set address name=\"<interface>\" source=dhcp",
+      "short_description": "Configure une interface pour obtenir son adresse IP automatiquement (DHCP).",
+      "description": "Remplace une adresse IP fixe par une configuration automatique fournie par la box ou le serveur DHCP.",
+      "syntax": "netsh interface ip set address [name=]interface source=dhcp",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Nom de l'interface."
+        },
+        {
+          "name": "source=dhcp",
+          "description": "Adresse automatique."
+        }
+      ],
+      "example": "netsh interface ip set address name=\"Ethernet\" source=dhcp",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Coupe brièvement la connexion de l'interface.",
+      "also_in": [
+        "network"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "ip automatique"
+      ],
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.int-ip-static",
+      "name": "netsh interface ip set address static",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh interface ip set address name=\"<interface>\" static <adresse> <masque> <passerelle>",
+      "short_description": "Attribue une adresse IP fixe à une interface.",
+      "description": "Définit manuellement l'adresse IP, le masque et la passerelle. Vérifiez que l'adresse n'est pas déjà utilisée sur le réseau.",
+      "syntax": "netsh interface ip set address [name=]interface static adresse masque [passerelle] [métrique]",
+      "parameters": [
+        {
+          "name": "adresse",
+          "description": "Adresse IPv4."
+        },
+        {
+          "name": "masque",
+          "description": "Masque de sous-réseau."
+        },
+        {
+          "name": "passerelle",
+          "description": "Passerelle par défaut."
+        }
+      ],
+      "example": "netsh interface ip set address name=\"Ethernet\" static 192.168.1.50 255.255.255.0 192.168.1.1",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une adresse erronée ou en conflit coupe l'accès réseau.",
+      "also_in": [
+        "network"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "ip fixe",
+        "ip statique"
+      ],
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.int-ip-dns",
+      "name": "netsh interface ip set dns",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh interface ip set dns name=\"<interface>\" static <serveur DNS>",
+      "short_description": "Définit le serveur DNS d'une interface.",
+      "description": "Remplace les serveurs DNS de l'interface (source=dhcp pour revenir à l'automatique). « add dns » ajoute un serveur secondaire.",
+      "syntax": "netsh interface ip set dns [name=]interface [source=]{dhcp | static} [adresse] [register=]{none | primary | both}",
+      "parameters": [
+        {
+          "name": "source",
+          "description": "dhcp ou static."
+        },
+        {
+          "name": "adresse",
+          "description": "Serveur DNS principal."
+        }
+      ],
+      "example": "netsh interface ip set dns name=\"Ethernet\" static 1.1.1.1",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Un DNS erroné empêche la résolution des noms de sites.",
+      "also_in": [
+        "network"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.int-ipv4-mtu",
+      "name": "netsh interface ipv4 show subinterfaces",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh interface ipv4 show subinterfaces",
+      "short_description": "Affiche la MTU et le trafic de chaque interface IPv4.",
+      "description": "Liste les sous-interfaces avec MTU, état de la détection de média et octets entrants/sortants.",
+      "syntax": "netsh interface ipv4 show subinterfaces [[interface=]chaîne] [[level=]normal|verbose]",
+      "parameters": [],
+      "example": "netsh interface ipv4 show subinterfaces",
+      "expected_result": "MTU, MediaSenseState, Octets entrants, Octets sortants, Interface.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "mtu"
+      ],
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.int-tcp-global",
+      "name": "netsh interface tcp show global",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh interface tcp show global",
+      "short_description": "Affiche les paramètres TCP globaux (réglage automatique, RSS...).",
+      "description": "Paramètres TCP du système : mise à l'échelle côté réception (RSS), niveau de réglage automatique de la fenêtre de réception, ECN, etc.",
+      "syntax": "netsh interface tcp show global",
+      "parameters": [],
+      "example": "netsh interface tcp show global",
+      "expected_result": "Liste des paramètres TCP globaux et leur valeur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.int-ip-reset",
+      "name": "netsh int ip reset",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh int ip reset",
+      "short_description": "Réinitialise la pile TCP/IP à son état d'origine.",
+      "description": "Réécrit les clés de registre TCP/IP à leurs valeurs par défaut. Corrige de nombreux problèmes de connexion inexpliqués. Les adresses IP fixes sont perdues. Redémarrage nécessaire.",
+      "syntax": "netsh int ip reset [[resetlog=]fichier]",
+      "parameters": [
+        {
+          "name": "resetlog",
+          "description": "Fichier journal des modifications."
+        }
+      ],
+      "example": "netsh int ip reset C:\\Temp\\resetip.log",
+      "expected_result": "Liste des réinitialisations puis « Redémarrez l'ordinateur ».",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les configurations IP manuelles sont effacées. Redémarrage nécessaire.",
+      "also_in": [
+        "repair",
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "réinitialiser tcp/ip",
+        "réparer réseau"
+      ],
+      "tags": [
+        "netsh",
+        "réseau",
+        "réparation"
+      ]
+    },
+    {
+      "id": "netsh.winsock-reset",
+      "name": "netsh winsock reset",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh winsock reset",
+      "short_description": "Réinitialise le catalogue Winsock (corrige les problèmes d'accès Internet).",
+      "description": "Rétablit la configuration par défaut du catalogue Winsock. Corrige les erreurs réseau causées par des logiciels (VPN, antivirus) mal désinstallés. Redémarrage nécessaire.",
+      "syntax": "netsh winsock reset",
+      "parameters": [],
+      "example": "netsh winsock reset",
+      "expected_result": "« Réinitialisation du catalogue Winsock réussie. Redémarrez l'ordinateur. »",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Certains logiciels (VPN, pare-feu tiers) devront peut-être être réinstallés. Redémarrage nécessaire.",
+      "also_in": [
+        "repair",
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "réparer internet",
+        "winsock"
+      ],
+      "tags": [
+        "netsh",
+        "réseau",
+        "réparation"
+      ]
+    },
+    {
+      "id": "netsh.winsock-show",
+      "name": "netsh winsock show catalog",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh winsock show catalog",
+      "short_description": "Affiche le catalogue Winsock (fournisseurs réseau installés).",
+      "description": "Liste les entrées du catalogue Winsock : utile pour repérer un fournisseur ajouté par un logiciel tiers.",
+      "syntax": "netsh winsock show catalog",
+      "parameters": [],
+      "example": "netsh winsock show catalog",
+      "expected_result": "Liste des fournisseurs de services.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.wlan-interfaces",
+      "name": "netsh wlan show interfaces",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh wlan show interfaces",
+      "short_description": "Affiche l'état de la connexion Wi-Fi (réseau, signal, débit, canal).",
+      "description": "Pour chaque carte Wi-Fi : SSID connecté, BSSID, type de radio, authentification, canal, débits, qualité du signal en %.",
+      "syntax": "netsh wlan show interfaces",
+      "parameters": [],
+      "example": "netsh wlan show interfaces",
+      "expected_result": "SSID, Signal : 85 %, Canal, Vitesse de réception.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "signal wifi",
+        "qualité wifi"
+      ],
+      "tags": [
+        "netsh",
+        "réseau",
+        "wifi"
+      ]
+    },
+    {
+      "id": "netsh.wlan-networks",
+      "name": "netsh wlan show networks",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh wlan show networks mode=bssid",
+      "short_description": "Liste les réseaux Wi-Fi à portée avec la force du signal.",
+      "description": "Affiche les réseaux Wi-Fi détectés : SSID, authentification, chiffrement et, avec mode=bssid, chaque point d'accès avec son signal et son canal.",
+      "syntax": "netsh wlan show networks [interface=nom] [mode=ssid | bssid]",
+      "parameters": [
+        {
+          "name": "mode=bssid",
+          "description": "Détail par point d'accès."
+        }
+      ],
+      "example": "netsh wlan show networks mode=bssid",
+      "expected_result": "Liste des SSID à portée.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "réseaux wifi disponibles",
+        "scanner wifi"
+      ],
+      "tags": [
+        "netsh",
+        "réseau",
+        "wifi"
+      ]
+    },
+    {
+      "id": "netsh.wlan-profile-key",
+      "name": "netsh wlan show profile key=clear",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh wlan show profile name=\"<nom du réseau>\" key=clear",
+      "short_description": "Affiche les détails d'un réseau Wi-Fi enregistré, y compris la clé de sécurité.",
+      "description": "Affiche la configuration d'un profil Wi-Fi. Avec key=clear, la clé (mot de passe Wi-Fi) apparaît en clair dans « Contenu de la clé » (droits administrateur requis pour la voir).",
+      "syntax": "netsh wlan show profile name=\"profil\" [key=clear]",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Nom du profil (voir show profiles)."
+        },
+        {
+          "name": "key=clear",
+          "description": "Affiche la clé en clair."
+        }
+      ],
+      "example": "netsh wlan show profile name=\"MaBox\" key=clear",
+      "expected_result": "Paramètres de sécurité : Contenu de la clé : ********",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Affiche un mot de passe Wi-Fi en clair : ne partagez pas cette sortie ni l'export TXT.",
+      "also_in": [
+        "security",
+        "network"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "mot de passe wifi",
+        "clé wifi"
+      ],
+      "tags": [
+        "netsh",
+        "réseau",
+        "wifi",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "netsh.wlan-report",
+      "name": "netsh wlan show wlanreport",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh wlan show wlanreport",
+      "short_description": "Génère un rapport HTML de l'historique des connexions Wi-Fi (3 derniers jours).",
+      "description": "Crée C:\\ProgramData\\Microsoft\\Windows\\WlanReport\\wlan-report-latest.html avec les sessions, déconnexions et erreurs Wi-Fi.",
+      "syntax": "netsh wlan show wlanreport [duration=\"jours\"]",
+      "parameters": [
+        {
+          "name": "duration",
+          "description": "Nombre de jours couverts (3 par défaut)."
+        }
+      ],
+      "example": "netsh wlan show wlanreport",
+      "expected_result": "Chemin du rapport HTML généré.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée un fichier de rapport ; aucune modification de la configuration.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "rapport wifi",
+        "historique wifi"
+      ],
+      "tags": [
+        "netsh",
+        "réseau",
+        "wifi",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "netsh.wlan-drivers",
+      "name": "netsh wlan show drivers",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh wlan show drivers",
+      "short_description": "Affiche le pilote Wi-Fi et les normes prises en charge.",
+      "description": "Informations sur le pilote de la carte Wi-Fi : fournisseur, date, version, types de radio (802.11ax...), prise en charge du réseau hébergé.",
+      "syntax": "netsh wlan show drivers",
+      "parameters": [],
+      "example": "netsh wlan show drivers",
+      "expected_result": "Pilote, Fournisseur, Types de radio pris en charge.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "drivers",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau",
+        "wifi"
+      ]
+    },
+    {
+      "id": "netsh.wlan-disconnect",
+      "name": "netsh wlan disconnect",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh wlan disconnect",
+      "short_description": "Déconnecte le Wi-Fi.",
+      "description": "Déconnecte la carte Wi-Fi du réseau courant.",
+      "syntax": "netsh wlan disconnect [interface=nom]",
+      "parameters": [
+        {
+          "name": "interface",
+          "description": "Carte Wi-Fi."
+        }
+      ],
+      "example": "netsh wlan disconnect",
+      "expected_result": "La demande de déconnexion a été effectuée.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Coupe la connexion Wi-Fi.",
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau",
+        "wifi"
+      ]
+    },
+    {
+      "id": "netsh.wlan-connect",
+      "name": "netsh wlan connect",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh wlan connect name=\"<profil>\"",
+      "short_description": "Se connecte à un réseau Wi-Fi enregistré.",
+      "description": "Connecte la carte Wi-Fi au réseau d'un profil existant.",
+      "syntax": "netsh wlan connect name=profil [ssid=ssid] [interface=nom]",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Profil Wi-Fi enregistré."
+        },
+        {
+          "name": "ssid",
+          "description": "SSID si différent du profil."
+        }
+      ],
+      "example": "netsh wlan connect name=\"MaBox\"",
+      "expected_result": "La demande de connexion a été effectuée.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Change de réseau : la connexion actuelle est interrompue.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau",
+        "wifi"
+      ]
+    },
+    {
+      "id": "netsh.wlan-delete-profile",
+      "name": "netsh wlan delete profile",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh wlan delete profile name=\"<profil>\"",
+      "short_description": "Supprime un réseau Wi-Fi enregistré.",
+      "description": "Oublie un profil Wi-Fi : le mot de passe devra être ressaisi à la prochaine connexion.",
+      "syntax": "netsh wlan delete profile name=profil [interface=nom]",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Profil à supprimer (* = tous)."
+        }
+      ],
+      "example": "netsh wlan delete profile name=\"AncienWifi\"",
+      "expected_result": "Le profil « AncienWifi » est supprimé de l'interface « Wi-Fi ».",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Le profil et sa clé sont effacés. Avec name=*, tous les réseaux Wi-Fi sont oubliés.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "oublier wifi"
+      ],
+      "tags": [
+        "netsh",
+        "réseau",
+        "wifi"
+      ]
+    },
+    {
+      "id": "netsh.wlan-export",
+      "name": "netsh wlan export profile",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh wlan export profile folder=\"<dossier>\"",
+      "short_description": "Sauvegarde les profils Wi-Fi dans des fichiers XML.",
+      "description": "Exporte chaque profil Wi-Fi en XML (sans la clé, sauf avec key=clear). Réimport avec « netsh wlan add profile filename=... ».",
+      "syntax": "netsh wlan export profile [name=profil] folder=dossier [key=clear]",
+      "parameters": [
+        {
+          "name": "folder",
+          "description": "Dossier de destination."
+        },
+        {
+          "name": "name",
+          "description": "Profil (tous par défaut)."
+        },
+        {
+          "name": "key=clear",
+          "description": "Inclut la clé en clair."
+        }
+      ],
+      "example": "netsh wlan export profile folder=\"C:\\Temp\\wifi\"",
+      "expected_result": "Fichiers Wi-Fi-<profil>.xml créés.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Avec key=clear, les fichiers contiennent les mots de passe Wi-Fi en clair : protégez-les.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau",
+        "wifi",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "netsh.winhttp-proxy",
+      "name": "netsh winhttp show proxy",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh winhttp show proxy",
+      "short_description": "Affiche le proxy utilisé par les services système (WinHTTP).",
+      "description": "Proxy WinHTTP employé par Windows Update et les services ; différent du proxy du navigateur.",
+      "syntax": "netsh winhttp show proxy",
+      "parameters": [],
+      "example": "netsh winhttp show proxy",
+      "expected_result": "Accès direct (pas de serveur proxy) ou adresse du proxy.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "proxy"
+      ],
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.winhttp-reset",
+      "name": "netsh winhttp reset proxy",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh winhttp reset proxy",
+      "short_description": "Supprime le proxy WinHTTP (accès direct).",
+      "description": "Rétablit l'accès direct pour les services système (utile si Windows Update échoue à cause d'un ancien proxy).",
+      "syntax": "netsh winhttp reset proxy",
+      "parameters": [],
+      "example": "netsh winhttp reset proxy",
+      "expected_result": "Paramètres actuels du proxy WinHTTP : Accès direct.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "En entreprise, un proxy peut être obligatoire : vérifiez avant.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau",
+        "réparation"
+      ]
+    },
+    {
+      "id": "netsh.http-urlacl",
+      "name": "netsh http show urlacl",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh http show urlacl",
+      "short_description": "Liste les réservations d'URL HTTP.",
+      "description": "Affiche les réservations d'espaces de noms HTTP (http.sys) et les comptes autorisés.",
+      "syntax": "netsh http show urlacl [url=]chaîne",
+      "parameters": [],
+      "example": "netsh http show urlacl",
+      "expected_result": "Liste URL réservée / Utilisateur / Écoute.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau"
+      ]
+    },
+    {
+      "id": "netsh.trace-start",
+      "name": "netsh trace start",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh trace start capture=yes tracefile=\"%TEMP%\\capture.etl\" maxsize=200",
+      "short_description": "Démarre une capture réseau (fichier .etl).",
+      "description": "Enregistre le trafic réseau et des traces de diagnostic dans un fichier ETL. Arrêtez avec « netsh trace stop ». Le fichier peut contenir des données sensibles.",
+      "syntax": "netsh trace start [capture=yes|no] [scenario=nom] [tracefile=chemin] [maxsize=Mo] [persistent=yes|no]",
+      "parameters": [
+        {
+          "name": "capture=yes",
+          "description": "Capture les paquets."
+        },
+        {
+          "name": "tracefile",
+          "description": "Fichier de sortie."
+        },
+        {
+          "name": "maxsize",
+          "description": "Taille maximale en Mo."
+        },
+        {
+          "name": "scenario",
+          "description": "Scénario prédéfini (voir netsh trace show scenarios)."
+        }
+      ],
+      "example": "netsh trace start capture=yes tracefile=C:\\Temp\\capture.etl maxsize=200",
+      "expected_result": "Configuration de la trace et « en cours ».",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "La capture reste active jusqu'à « netsh trace stop » et peut contenir des données confidentielles.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "capture réseau",
+        "sniffer"
+      ],
+      "tags": [
+        "netsh",
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "netsh.trace-stop",
+      "name": "netsh trace stop",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh trace stop",
+      "short_description": "Arrête la capture réseau en cours.",
+      "description": "Arrête la trace démarrée par netsh trace start et finalise le fichier ETL (peut prendre une minute).",
+      "syntax": "netsh trace stop",
+      "parameters": [],
+      "example": "netsh trace stop",
+      "expected_result": "Fusion des traces... Emplacement du fichier de trace.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Sans danger : termine une capture en cours.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "netsh.portproxy-show",
+      "name": "netsh interface portproxy show all",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh interface portproxy show all",
+      "short_description": "Affiche les redirections de ports configurées.",
+      "description": "Liste les règles portproxy (redirection d'un port local vers une autre adresse/port). Une règle inconnue peut être suspecte.",
+      "syntax": "netsh interface portproxy show {all | v4tov4 | v4tov6 | v6tov4 | v6tov6}",
+      "parameters": [],
+      "example": "netsh interface portproxy show all",
+      "expected_result": "Tableau Écouter sur / Se connecter à (vide si aucune règle).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "netsh.dump",
+      "name": "netsh dump",
+      "category": "netsh",
+      "type": "cmd",
+      "command": "netsh interface dump",
+      "short_description": "Exporte la configuration réseau sous forme de script netsh.",
+      "description": "Affiche la configuration actuelle d'un contexte sous forme de commandes netsh, réutilisables avec « netsh -f fichier ».",
+      "syntax": "netsh [contexte] dump",
+      "parameters": [
+        {
+          "name": "contexte",
+          "description": "interface, advfirewall, etc."
+        }
+      ],
+      "example": "netsh interface dump > C:\\Temp\\reseau.txt",
+      "expected_result": "Script de configuration.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "tags": [
+        "netsh",
+        "réseau",
+        "sauvegarde"
+      ]
+    }
+  ]
+}
