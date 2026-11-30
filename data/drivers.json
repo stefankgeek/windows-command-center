@@ -1,0 +1,609 @@
+{
+  "file_version": 1,
+  "description": "Gestion des pilotes : magasin de pilotes (pnputil), versions, sauvegarde, périphériques.",
+  "commands": [
+    {
+      "id": "drv.pnputil-enum",
+      "name": "pnputil /enum-drivers",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "pnputil /enum-drivers",
+      "short_description": "Liste les pilotes tiers du magasin de pilotes (oemXX.inf).",
+      "description": "Affiche chaque paquet de pilote ajouté au magasin : nom publié (oemXX.inf), nom d'origine, fournisseur, classe, version et date, signataire.",
+      "syntax": "pnputil /enum-drivers",
+      "parameters": [],
+      "example": "pnputil /enum-drivers",
+      "expected_result": "Nom publié : oem12.inf, Nom d'origine : ..., Fournisseur : ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "pnputil.exe"
+        ]
+      },
+      "aliases": [
+        "magasin de pilotes",
+        "oem.inf"
+      ],
+      "tags": [
+        "pilotes"
+      ]
+    },
+    {
+      "id": "drv.pnputil-devices",
+      "name": "pnputil /enum-devices",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "pnputil /enum-devices /connected",
+      "short_description": "Liste les périphériques connectés avec leur pilote.",
+      "description": "Affiche l'identifiant d'instance, la description, la classe, le fabricant, l'état et le pilote de chaque périphérique. Options : /problem (en erreur), /class Display, /drivers (pilotes associés).",
+      "syntax": "pnputil /enum-devices [/connected | /disconnected] [/instanceid id] [/class nom | GUID] [/problem [code]] [/drivers] [/ids]",
+      "parameters": [
+        {
+          "name": "/connected",
+          "description": "Seulement les périphériques présents."
+        },
+        {
+          "name": "/problem",
+          "description": "Périphériques en erreur."
+        },
+        {
+          "name": "/class",
+          "description": "Classe (Display, Net...)."
+        },
+        {
+          "name": "/drivers",
+          "description": "Pilotes associés."
+        },
+        {
+          "name": "/ids",
+          "description": "Identifiants matériels."
+        }
+      ],
+      "example": "pnputil /enum-devices /problem",
+      "expected_result": "ID d'instance / Description / Classe / État.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 18362
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "pnputil.exe"
+        ]
+      },
+      "tags": [
+        "pilotes"
+      ]
+    },
+    {
+      "id": "drv.pnputil-problem",
+      "name": "pnputil /enum-devices /problem",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "pnputil /enum-devices /problem",
+      "short_description": "Liste les périphériques en erreur avec le code du problème.",
+      "description": "Affiche les périphériques présentant un problème (code 10 : ne peut pas démarrer, 28 : pilote non installé, 43 : arrêté suite à une erreur...).",
+      "syntax": "pnputil /enum-devices /problem [code]",
+      "parameters": [
+        {
+          "name": "code",
+          "description": "Code de problème précis."
+        }
+      ],
+      "example": "pnputil /enum-devices /problem 28",
+      "expected_result": "Liste des périphériques ou « Aucun périphérique trouvé ».",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 18362
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "pnputil.exe"
+        ]
+      },
+      "aliases": [
+        "code 43",
+        "code 28",
+        "périphérique inconnu"
+      ],
+      "tags": [
+        "pilotes",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "drv.pnputil-scan",
+      "name": "pnputil /scan-devices",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "pnputil /scan-devices",
+      "short_description": "Recherche les modifications matérielles (nouveaux périphériques).",
+      "description": "Équivalent de « Rechercher les modifications sur le matériel » du Gestionnaire de périphériques.",
+      "syntax": "pnputil /scan-devices [/instanceid id] [/async]",
+      "parameters": [
+        {
+          "name": "/async",
+          "description": "Sans attendre la fin."
+        }
+      ],
+      "example": "pnputil /scan-devices",
+      "expected_result": "Analyse des modifications matérielles terminée.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 18362
+      },
+      "risk": "standard",
+      "risks": "Sans danger.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "pnputil.exe"
+        ]
+      },
+      "tags": [
+        "pilotes"
+      ]
+    },
+    {
+      "id": "drv.pnputil-add",
+      "name": "pnputil /add-driver",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "pnputil /add-driver \"<dossier>\\*.inf\" /subdirs /install",
+      "short_description": "Installe des pilotes à partir de fichiers .inf.",
+      "description": "Ajoute les paquets de pilotes au magasin et les installe sur les périphériques correspondants. /subdirs parcourt les sous-dossiers.",
+      "syntax": "pnputil /add-driver chemin.inf [/subdirs] [/install] [/reboot]",
+      "parameters": [
+        {
+          "name": "/subdirs",
+          "description": "Sous-dossiers."
+        },
+        {
+          "name": "/install",
+          "description": "Installe sur les périphériques compatibles."
+        },
+        {
+          "name": "/reboot",
+          "description": "Redémarre si nécessaire."
+        }
+      ],
+      "example": "pnputil /add-driver D:\\SauvegardePilotes\\*.inf /subdirs /install",
+      "expected_result": "Paquets de pilotes ajoutés... installés.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Un pilote retiré ou incompatible peut rendre un périphérique (ou l'affichage, le disque, le réseau) inutilisable. Créez un point de restauration avant.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "pnputil.exe"
+        ]
+      },
+      "tags": [
+        "pilotes"
+      ]
+    },
+    {
+      "id": "drv.pnputil-export",
+      "name": "pnputil /export-driver",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "pnputil /export-driver * \"<dossier>\"",
+      "short_description": "Sauvegarde tous les pilotes tiers dans un dossier.",
+      "description": "Exporte les paquets de pilotes du magasin (tous avec *, ou un oemXX.inf précis).",
+      "syntax": "pnputil /export-driver {nom_publié.inf | *} dossier",
+      "parameters": [
+        {
+          "name": "*",
+          "description": "Tous les pilotes tiers."
+        }
+      ],
+      "example": "pnputil /export-driver * D:\\SauvegardePilotes",
+      "expected_result": "Pilotes exportés.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 17134
+      },
+      "risk": "standard",
+      "risks": "Copie seulement des fichiers.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "pnputil.exe"
+        ]
+      },
+      "aliases": [
+        "sauvegarde pilotes"
+      ],
+      "tags": [
+        "pilotes",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "drv.pnputil-delete",
+      "name": "pnputil /delete-driver",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "pnputil /delete-driver <oemXX.inf> /uninstall",
+      "short_description": "Supprime un paquet de pilote du magasin.",
+      "description": "Supprime un pilote tiers (nom publié oemXX.inf). /uninstall le désinstalle des périphériques qui l'utilisent, /force même s'il est utilisé.",
+      "syntax": "pnputil /delete-driver nom_publié.inf [/uninstall] [/force] [/reboot]",
+      "parameters": [
+        {
+          "name": "/uninstall",
+          "description": "Désinstalle des périphériques."
+        },
+        {
+          "name": "/force",
+          "description": "Force la suppression."
+        },
+        {
+          "name": "/reboot",
+          "description": "Redémarre si nécessaire."
+        }
+      ],
+      "example": "pnputil /delete-driver oem23.inf /uninstall",
+      "expected_result": "Paquet de pilote supprimé.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Un pilote retiré ou incompatible peut rendre un périphérique (ou l'affichage, le disque, le réseau) inutilisable. Créez un point de restauration avant.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "pnputil.exe"
+        ]
+      },
+      "tags": [
+        "pilotes"
+      ]
+    },
+    {
+      "id": "drv.pnputil-restart",
+      "name": "pnputil /restart-device",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "pnputil /restart-device \"<ID d'instance>\"",
+      "short_description": "Redémarre un périphérique (désactive puis réactive son pilote).",
+      "description": "Relance le périphérique indiqué par son ID d'instance (voir /enum-devices).",
+      "syntax": "pnputil /restart-device id_instance",
+      "parameters": [
+        {
+          "name": "id_instance",
+          "description": "ID d'instance entre guillemets."
+        }
+      ],
+      "example": "pnputil /restart-device \"USB\\VID_046D&PID_C52B\\5&2A1B&0&2\"",
+      "expected_result": "Périphérique redémarré.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 19041
+      },
+      "risk": "sensitive",
+      "risks": "Le périphérique est indisponible quelques secondes.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "pnputil.exe"
+        ]
+      },
+      "tags": [
+        "pilotes"
+      ]
+    },
+    {
+      "id": "drv.pnputil-disable",
+      "name": "pnputil /disable-device",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "pnputil /disable-device \"<ID d'instance>\"",
+      "short_description": "Désactive un périphérique.",
+      "description": "Désactive le périphérique (comme dans le Gestionnaire de périphériques) ; /enable-device le réactive.",
+      "syntax": "pnputil /disable-device id_instance [/reboot]",
+      "parameters": [],
+      "example": "pnputil /disable-device \"USB\\VID_045E&PID_00DB\\6&870CE29&0&1\"",
+      "expected_result": "Périphérique désactivé.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 19041
+      },
+      "risk": "sensitive",
+      "risks": "Ne désactivez pas le contrôleur de disque, la carte graphique principale ou le clavier/souris utilisés.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "pnputil.exe"
+        ]
+      },
+      "tags": [
+        "pilotes"
+      ]
+    },
+    {
+      "id": "drv.ps-signeddrivers",
+      "name": "Pilotes et versions (CIM)",
+      "category": "drivers",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_PnPSignedDriver | Where-Object DeviceName | Sort-Object DeviceClass, DeviceName | Format-Table DeviceClass, DeviceName, DriverVersion, DriverDate, Manufacturer -AutoSize",
+      "short_description": "Liste les pilotes de chaque périphérique avec leur version et leur date.",
+      "description": "Interroge Win32_PnPSignedDriver : classe, périphérique, version et date du pilote, fabricant.",
+      "syntax": "Get-CimInstance Win32_PnPSignedDriver",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_PnPSignedDriver -Filter \"DeviceClass='DISPLAY'\"",
+      "expected_result": "Tableau classe / périphérique / version / date.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi",
+        "hardware"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance",
+          "Where-Object",
+          "Sort-Object"
+        ]
+      },
+      "aliases": [
+        "version pilote"
+      ],
+      "tags": [
+        "pilotes",
+        "powershell"
+      ]
+    },
+    {
+      "id": "drv.ps-windowsdriver",
+      "name": "Get-WindowsDriver",
+      "category": "drivers",
+      "type": "powershell",
+      "command": "Get-WindowsDriver -Online | Format-Table Driver, OriginalFileName, ClassName, ProviderName, Date, Version -AutoSize",
+      "short_description": "Liste les pilotes tiers installés (module DISM).",
+      "description": "Équivalent PowerShell de DISM /Get-Drivers. -All inclut les pilotes de Windows.",
+      "syntax": "Get-WindowsDriver -Online [-All] [-Driver <String>]",
+      "parameters": [
+        {
+          "name": "-Online",
+          "description": "Système en cours."
+        },
+        {
+          "name": "-All",
+          "description": "Inclut les pilotes intégrés."
+        }
+      ],
+      "example": "Get-WindowsDriver -Online -All | Measure-Object",
+      "expected_result": "Tableau Driver / OriginalFileName / ClassName / ProviderName / Date / Version.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-WindowsDriver"
+        ]
+      },
+      "tags": [
+        "pilotes",
+        "powershell"
+      ]
+    },
+    {
+      "id": "drv.ps-pnpproperty",
+      "name": "Get-PnpDeviceProperty",
+      "category": "drivers",
+      "type": "powershell",
+      "command": "Get-PnpDevice -FriendlyName \"<nom du périphérique>\" | Get-PnpDeviceProperty -KeyName DEVPKEY_Device_DriverVersion, DEVPKEY_Device_DriverDate, DEVPKEY_Device_DriverProvider",
+      "short_description": "Affiche la version, la date et le fournisseur du pilote d'un périphérique.",
+      "description": "Lit les propriétés détaillées d'un périphérique PnP.",
+      "syntax": "Get-PnpDeviceProperty [-InstanceId] <String[]> [-KeyName <String[]>]",
+      "parameters": [
+        {
+          "name": "-KeyName",
+          "description": "Propriété (DEVPKEY_...)."
+        }
+      ],
+      "example": "Get-PnpDevice -Class Display | Get-PnpDeviceProperty -KeyName DEVPKEY_Device_DriverVersion",
+      "expected_result": "KeyName / Type / Data.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-PnpDevice",
+          "Get-PnpDeviceProperty"
+        ]
+      },
+      "tags": [
+        "pilotes",
+        "powershell"
+      ]
+    },
+    {
+      "id": "drv.ps-disablepnp",
+      "name": "Disable-PnpDevice",
+      "category": "drivers",
+      "type": "powershell",
+      "command": "Disable-PnpDevice -InstanceId \"<ID d'instance>\" -Confirm:$false",
+      "short_description": "Désactive un périphérique (PowerShell).",
+      "description": "Désactive un périphérique par son ID d'instance (Enable-PnpDevice pour le réactiver).",
+      "syntax": "Disable-PnpDevice [-InstanceId] <String[]> [-Confirm]",
+      "parameters": [],
+      "example": "Get-PnpDevice -FriendlyName \"*Webcam*\" | Disable-PnpDevice -Confirm:$false",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Ne désactivez pas un périphérique indispensable (disque, affichage, clavier).",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Disable-PnpDevice"
+        ]
+      },
+      "tags": [
+        "pilotes",
+        "powershell"
+      ]
+    },
+    {
+      "id": "drv.devmgmt",
+      "name": "Gestionnaire de périphériques",
+      "category": "drivers",
+      "type": "gui",
+      "command": "devmgmt.msc",
+      "short_description": "Ouvre le Gestionnaire de périphériques.",
+      "description": "Console de gestion du matériel : mettre à jour, restaurer, désactiver ou désinstaller un pilote, voir les erreurs (point d'exclamation).",
+      "syntax": "devmgmt.msc",
+      "parameters": [],
+      "example": "devmgmt.msc",
+      "expected_result": "La console s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "devmgmt.msc"
+        ]
+      },
+      "aliases": [
+        "périphériques"
+      ],
+      "tags": [
+        "pilotes"
+      ]
+    },
+    {
+      "id": "drv.hdwwiz",
+      "name": "Ajout de matériel",
+      "category": "drivers",
+      "type": "gui",
+      "command": "hdwwiz",
+      "short_description": "Ouvre l'assistant Ajout de matériel (périphériques anciens non Plug-and-Play).",
+      "description": "Installe manuellement un pilote pour un matériel non détecté automatiquement.",
+      "syntax": "hdwwiz",
+      "parameters": [],
+      "example": "hdwwiz",
+      "expected_result": "L'assistant s'ouvre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "hdwwiz.exe"
+        ]
+      },
+      "tags": [
+        "pilotes"
+      ]
+    },
+    {
+      "id": "drv.verifier-query",
+      "name": "verifier /query",
+      "category": "drivers",
+      "type": "cmd",
+      "command": "verifier /querysettings",
+      "short_description": "Affiche les réglages du Vérificateur de pilotes (diagnostic d'écrans bleus).",
+      "description": "Indique si le Vérificateur de pilotes est actif et sur quels pilotes. Un vérificateur oublié actif ralentit et peut faire planter le PC : « verifier /reset » le désactive (redémarrage requis).",
+      "syntax": "verifier /querysettings\nverifier /query\nverifier /reset",
+      "parameters": [
+        {
+          "name": "/querysettings",
+          "description": "Réglages actuels."
+        },
+        {
+          "name": "/reset",
+          "description": "Désactive le vérificateur."
+        }
+      ],
+      "example": "verifier /querysettings",
+      "expected_result": "Special pool : Disabled ... Verified drivers : None",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "verifier.exe"
+        ]
+      },
+      "tags": [
+        "pilotes",
+        "diagnostic"
+      ]
+    }
+  ]
+}

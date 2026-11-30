@@ -1,0 +1,1403 @@
+{
+  "file_version": 1,
+  "description": "Diagnostic : journaux d'événements, performances, fiabilité, mémoire, énergie, rapports.",
+  "commands": [
+    {
+      "id": "diag.events-system-errors",
+      "name": "Erreurs système récentes",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2; StartTime=(Get-Date).AddDays(-7)} -MaxEvents 50 -ErrorAction SilentlyContinue | Format-Table TimeCreated, Id, ProviderName, Message -AutoSize -Wrap",
+      "short_description": "Affiche les erreurs critiques et erreurs du journal Système des 7 derniers jours.",
+      "description": "Filtre le journal Système sur les niveaux Critique (1) et Erreur (2). Les sources fréquentes : Kernel-Power 41 (arrêt inattendu), disk/Ntfs (disque), Service Control Manager (service en échec), WHEA-Logger (matériel).",
+      "syntax": "Get-WinEvent -FilterHashtable @{LogName=...; Level=...; StartTime=...} [-MaxEvents <Int64>]",
+      "parameters": [
+        {
+          "name": "LogName",
+          "description": "System, Application, Security, Setup..."
+        },
+        {
+          "name": "Level",
+          "description": "1 Critique, 2 Erreur, 3 Avertissement, 4 Information."
+        },
+        {
+          "name": "StartTime",
+          "description": "Date de début."
+        },
+        {
+          "name": "-MaxEvents",
+          "description": "Nombre maximal d'événements."
+        }
+      ],
+      "example": "Get-WinEvent -FilterHashtable @{LogName='System'; Level=2} -MaxEvents 20",
+      "expected_result": "Tableau Date / Id / Source / Message.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-WinEvent",
+          "Get-Date"
+        ]
+      },
+      "aliases": [
+        "journal d'événements",
+        "erreurs windows",
+        "event viewer"
+      ],
+      "tags": [
+        "diagnostic",
+        "powershell",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.events-app-errors",
+      "name": "Erreurs d'applications récentes",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-WinEvent -FilterHashtable @{LogName='Application'; Level=1,2; StartTime=(Get-Date).AddDays(-7)} -MaxEvents 50 -ErrorAction SilentlyContinue | Format-Table TimeCreated, Id, ProviderName, Message -AutoSize -Wrap",
+      "short_description": "Affiche les erreurs du journal Application des 7 derniers jours (plantages de programmes).",
+      "description": "Repère les plantages (Application Error 1000, .NET Runtime 1026, Application Hang 1002) avec le programme et le module en cause.",
+      "syntax": "Get-WinEvent -FilterHashtable @{LogName='Application'; Level=1,2}",
+      "parameters": [],
+      "example": "Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000} -MaxEvents 10",
+      "expected_result": "Tableau Date / Id / Source / Message.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-WinEvent",
+          "Get-Date"
+        ]
+      },
+      "aliases": [
+        "plantage programme",
+        "crash"
+      ],
+      "tags": [
+        "diagnostic",
+        "powershell",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.unexpected-shutdowns",
+      "name": "Arrêts inattendus",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,6008,1001} -MaxEvents 20 -ErrorAction SilentlyContinue | Format-Table TimeCreated, Id, ProviderName, Message -AutoSize -Wrap",
+      "short_description": "Liste les arrêts brutaux, redémarrages inattendus et écrans bleus.",
+      "description": "Événements 41 (Kernel-Power : redémarrage sans arrêt propre), 6008 (arrêt inattendu) et 1001 (BugCheck : écran bleu avec code d'arrêt).",
+      "syntax": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,6008,1001}",
+      "parameters": [],
+      "example": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=1001} -MaxEvents 5",
+      "expected_result": "Liste des événements (vide si aucun).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-WinEvent"
+        ]
+      },
+      "aliases": [
+        "écran bleu",
+        "bsod",
+        "redémarrage tout seul"
+      ],
+      "tags": [
+        "diagnostic",
+        "powershell",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.boot-times",
+      "name": "Démarrages et arrêts",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=12,13,6005,6006,1074} -MaxEvents 30 -ErrorAction SilentlyContinue | Format-Table TimeCreated, Id, Message -AutoSize -Wrap",
+      "short_description": "Historique des démarrages, arrêts et redémarrages (avec le programme qui les a demandés).",
+      "description": "Événements 12/13 (démarrage/arrêt du système), 6005/6006 (journal démarré/arrêté), 1074 (arrêt demandé par un processus ou un utilisateur).",
+      "syntax": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=12,13,6005,6006,1074}",
+      "parameters": [],
+      "example": "Get-WinEvent -FilterHashtable @{LogName='System'; Id=1074} -MaxEvents 10",
+      "expected_result": "Tableau Date / Id / Message.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-WinEvent"
+        ]
+      },
+      "aliases": [
+        "historique démarrage"
+      ],
+      "tags": [
+        "diagnostic",
+        "powershell",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.wu-history",
+      "name": "Historique Windows Update (événements)",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-WindowsUpdateClient'} -MaxEvents 30 -ErrorAction SilentlyContinue | Format-Table TimeCreated, Id, Message -AutoSize -Wrap",
+      "short_description": "Liste les installations et échecs récents de Windows Update.",
+      "description": "Événements du client Windows Update : 19 (installation réussie), 20 (échec), 43 (début d'installation).",
+      "syntax": "Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-WindowsUpdateClient'}",
+      "parameters": [],
+      "example": "Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-WindowsUpdateClient'; Id=20}",
+      "expected_result": "Tableau Date / Id / Message.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-WinEvent"
+        ]
+      },
+      "aliases": [
+        "échec mise à jour"
+      ],
+      "tags": [
+        "diagnostic",
+        "powershell",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.logons",
+      "name": "Ouvertures de session",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625} -MaxEvents 30 | Select-Object TimeCreated, Id, @{n='Compte';e={$_.Properties[5].Value}}, @{n='Type';e={$_.Properties[8].Value}}",
+      "short_description": "Liste les ouvertures de session réussies (4624) et échouées (4625).",
+      "description": "Lit le journal Sécurité (droits administrateur). Type de connexion : 2 locale, 3 réseau, 7 déverrouillage, 10 bureau à distance, 11 mise en cache.",
+      "syntax": "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625}",
+      "parameters": [],
+      "example": "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20",
+      "expected_result": "Tableau Date / Id / Compte / Type.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security",
+        "users"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-WinEvent"
+        ]
+      },
+      "aliases": [
+        "connexions",
+        "tentatives de connexion"
+      ],
+      "tags": [
+        "diagnostic",
+        "powershell",
+        "journaux",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "diag.ps-getlogs",
+      "name": "Liste des journaux",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-WinEvent -ListLog * -ErrorAction SilentlyContinue | Where-Object RecordCount -gt 0 | Sort-Object RecordCount -Descending | Select-Object -First 30 LogName, RecordCount, @{n='Taille (Mo)';e={[math]::Round($_.FileSize/1MB,1)}}",
+      "short_description": "Liste les journaux d'événements non vides (nombre d'événements, taille).",
+      "description": "Affiche les journaux classiques et les journaux « Applications et services » contenant des événements.",
+      "syntax": "Get-WinEvent -ListLog <String[]>",
+      "parameters": [
+        {
+          "name": "-ListLog",
+          "description": "Nom ou motif de journal."
+        }
+      ],
+      "example": "Get-WinEvent -ListLog *PowerShell*",
+      "expected_result": "Tableau LogName / RecordCount / Taille.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-WinEvent",
+          "Where-Object"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "powershell",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.wevtutil-qe",
+      "name": "wevtutil qe",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "wevtutil qe System /c:20 /rd:true /f:text",
+      "short_description": "Affiche les derniers événements d'un journal (ligne de commande).",
+      "description": "Interroge un journal d'événements : /c nombre, /rd:true du plus récent au plus ancien, /f:text lisible, /q requête XPath.",
+      "syntax": "wevtutil qe journal [/q:requête] [/c:nombre] [/rd:true|false] [/f:{text | xml | renderedxml}] [/e:élément]",
+      "parameters": [
+        {
+          "name": "journal",
+          "description": "System, Application, Security..."
+        },
+        {
+          "name": "/c:n",
+          "description": "Nombre d'événements."
+        },
+        {
+          "name": "/rd:true",
+          "description": "Plus récents d'abord."
+        },
+        {
+          "name": "/f:text",
+          "description": "Format texte."
+        },
+        {
+          "name": "/q:",
+          "description": "Requête XPath, ex. \"*[System[(Level=2)]]\"."
+        }
+      ],
+      "example": "wevtutil qe System /q:\"*[System[(Level=1 or Level=2)]]\" /c:10 /rd:true /f:text",
+      "expected_result": "Blocs Event[0] : Log Name, Source, Date...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "wevtutil.exe"
+        ]
+      },
+      "aliases": [
+        "journaux"
+      ],
+      "tags": [
+        "diagnostic",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.wevtutil-el",
+      "name": "wevtutil el",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "wevtutil el",
+      "short_description": "Liste les noms de tous les journaux d'événements.",
+      "description": "Énumère les journaux disponibles (plusieurs centaines).",
+      "syntax": "wevtutil el",
+      "parameters": [],
+      "example": "wevtutil el | findstr /i defender",
+      "expected_result": "Un nom de journal par ligne.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "wevtutil.exe"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.wevtutil-gli",
+      "name": "wevtutil gli",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "wevtutil gli System",
+      "short_description": "Affiche l'état d'un journal (taille, nombre d'événements, dates).",
+      "description": "Informations d'un journal : date de création et dernier accès, taille, nombre d'enregistrements, plus ancien enregistrement.",
+      "syntax": "wevtutil gli journal",
+      "parameters": [],
+      "example": "wevtutil gli Application",
+      "expected_result": "creationTime, lastWriteTime, fileSize, numberOfLogRecords...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "wevtutil.exe"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.wevtutil-epl",
+      "name": "wevtutil epl",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "wevtutil epl System \"%USERPROFILE%\\Desktop\\System.evtx\"",
+      "short_description": "Exporte un journal d'événements dans un fichier .evtx.",
+      "description": "Copie le journal (ou une sélection /q:) dans un fichier ouvrable dans l'Observateur d'événements d'un autre PC.",
+      "syntax": "wevtutil epl journal fichier.evtx [/q:requête] [/ow:true]",
+      "parameters": [
+        {
+          "name": "/ow:true",
+          "description": "Écrase le fichier."
+        }
+      ],
+      "example": "wevtutil epl Application C:\\Temp\\Application.evtx",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée un fichier ; il contient l'historique détaillé du système.",
+      "requires": {
+        "executables": [
+          "wevtutil.exe"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "journaux",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "diag.wevtutil-cl",
+      "name": "wevtutil cl",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "wevtutil cl <journal>",
+      "short_description": "Efface un journal d'événements.",
+      "description": "Supprime tous les événements d'un journal. /bu:fichier sauvegarde le journal avant de l'effacer.",
+      "syntax": "wevtutil cl journal [/bu:fichier_sauvegarde]",
+      "parameters": [
+        {
+          "name": "/bu:",
+          "description": "Sauvegarde avant effacement."
+        }
+      ],
+      "example": "wevtutil cl Application /bu:C:\\Temp\\Application-avant.evtx",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "L'historique est perdu (utile pour diagnostiquer et pour la sécurité). Utilisez /bu: pour garder une copie.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "wevtutil.exe"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.eventvwr",
+      "name": "Observateur d'événements",
+      "category": "diagnostics",
+      "type": "gui",
+      "command": "eventvwr.msc",
+      "short_description": "Ouvre l'Observateur d'événements.",
+      "description": "Console des journaux Windows (Application, Sécurité, Système) et des journaux d'applications et de services, avec filtres et vues personnalisées.",
+      "syntax": "eventvwr.msc [/c:journal]",
+      "parameters": [
+        {
+          "name": "/c:journal",
+          "description": "Ouvre directement un journal."
+        }
+      ],
+      "example": "eventvwr.msc /c:System",
+      "expected_result": "La console s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "eventvwr.msc"
+        ]
+      },
+      "aliases": [
+        "journal d'événements"
+      ],
+      "tags": [
+        "diagnostic",
+        "journaux"
+      ]
+    },
+    {
+      "id": "diag.perfmon-report",
+      "name": "perfmon /report",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "perfmon /report",
+      "short_description": "Génère un rapport de diagnostic système (60 secondes).",
+      "description": "Collecte pendant une minute les données de performance et de configuration, puis ouvre un rapport avec avertissements et recommandations.",
+      "syntax": "perfmon [/res | /report | /rel | /sys]",
+      "parameters": [
+        {
+          "name": "/report",
+          "description": "Rapport de diagnostic."
+        },
+        {
+          "name": "/rel",
+          "description": "Moniteur de fiabilité."
+        },
+        {
+          "name": "/res",
+          "description": "Moniteur de ressources."
+        },
+        {
+          "name": "/sys",
+          "description": "Analyseur de performances."
+        }
+      ],
+      "example": "perfmon /report",
+      "expected_result": "La fenêtre du rapport s'ouvre après 60 secondes.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée un rapport ; aucune modification.",
+      "requires": {
+        "executables": [
+          "perfmon.exe"
+        ]
+      },
+      "aliases": [
+        "rapport performances"
+      ],
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "diag.reliability",
+      "name": "Moniteur de fiabilité",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "perfmon /rel",
+      "short_description": "Ouvre le Moniteur de fiabilité (historique des plantages et installations).",
+      "description": "Frise chronologique jour par jour des défaillances d'applications, de Windows, des avertissements et des installations, avec un indice de stabilité.",
+      "syntax": "perfmon /rel",
+      "parameters": [],
+      "example": "perfmon /rel",
+      "expected_result": "La fenêtre « Moniteur de fiabilité » s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "perfmon.exe"
+        ]
+      },
+      "aliases": [
+        "historique de fiabilité",
+        "stabilité"
+      ],
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "diag.perfmon",
+      "name": "Analyseur de performances",
+      "category": "diagnostics",
+      "type": "gui",
+      "command": "perfmon.msc",
+      "short_description": "Ouvre l'Analyseur de performances.",
+      "description": "Compteurs de performance en temps réel, ensembles de collecteurs de données et rapports.",
+      "syntax": "perfmon.msc",
+      "parameters": [],
+      "example": "perfmon.msc",
+      "expected_result": "La console s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "perfmon.msc"
+        ]
+      },
+      "aliases": [
+        "compteurs de performance"
+      ],
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "diag.counter-cpu",
+      "name": "Get-Counter",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-Counter -Counter '\\Processor(_Total)\\% Processor Time', '\\Memory\\Available MBytes', '\\PhysicalDisk(_Total)\\% Disk Time' -SampleInterval 1 -MaxSamples 5",
+      "short_description": "Mesure pendant 5 secondes le processeur, la mémoire disponible et l'activité disque.",
+      "description": "Lit des compteurs de performance. Les noms de compteurs anglais fonctionnent sur toutes les langues de Windows avec Get-Counter.",
+      "syntax": "Get-Counter [[-Counter] <String[]>] [-SampleInterval <Int32>] [-MaxSamples <Int64>] [-Continuous] [-ListSet <String[]>]",
+      "parameters": [
+        {
+          "name": "-Counter",
+          "description": "Chemins des compteurs."
+        },
+        {
+          "name": "-SampleInterval",
+          "description": "Secondes entre deux mesures."
+        },
+        {
+          "name": "-MaxSamples",
+          "description": "Nombre de mesures."
+        },
+        {
+          "name": "-ListSet",
+          "description": "Liste des compteurs disponibles."
+        }
+      ],
+      "example": "Get-Counter -ListSet Processor",
+      "expected_result": "Horodatage et valeurs de chaque compteur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Counter"
+        ]
+      },
+      "aliases": [
+        "utilisation cpu",
+        "performances"
+      ],
+      "tags": [
+        "diagnostic",
+        "powershell"
+      ]
+    },
+    {
+      "id": "diag.typeperf",
+      "name": "typeperf",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "typeperf \"\\Processor(_Total)\\% Processor Time\" -sc 5",
+      "short_description": "Affiche des compteurs de performance dans la console.",
+      "description": "Échantillonne des compteurs à intervalle régulier (-si secondes, -sc nombre de mesures) et peut écrire en CSV (-o).",
+      "syntax": "typeperf compteur [...] [-sc nombre] [-si intervalle] [-o fichier] [-f {CSV | TSV | BIN | SQL}] [-q [objet]]",
+      "parameters": [
+        {
+          "name": "-sc",
+          "description": "Nombre de mesures."
+        },
+        {
+          "name": "-si",
+          "description": "Intervalle en secondes."
+        },
+        {
+          "name": "-o",
+          "description": "Fichier de sortie."
+        },
+        {
+          "name": "-q",
+          "description": "Liste les compteurs disponibles."
+        }
+      ],
+      "example": "typeperf \"\\Memory\\Available MBytes\" -si 2 -sc 5",
+      "expected_result": "Lignes horodatées avec la valeur du compteur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "typeperf.exe"
+        ]
+      },
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "diag.mdsched",
+      "name": "Diagnostic de mémoire Windows",
+      "category": "diagnostics",
+      "type": "gui",
+      "command": "mdsched",
+      "short_description": "Programme un test de la mémoire vive au prochain redémarrage.",
+      "description": "Propose de redémarrer pour tester la RAM (environ 10 à 20 minutes). Le résultat apparaît après la reconnexion et dans le journal Système (source MemoryDiagnostics-Results).",
+      "syntax": "mdsched",
+      "parameters": [],
+      "example": "mdsched",
+      "expected_result": "La fenêtre « Diagnostic de mémoire Windows » s'ouvre (le redémarrage n'a lieu qu'après votre choix).",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware",
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "mdsched.exe"
+        ]
+      },
+      "aliases": [
+        "test mémoire",
+        "test ram"
+      ],
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "diag.mdsched-result",
+      "name": "Résultat du test mémoire",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-MemoryDiagnostics-Results'} -MaxEvents 5 -ErrorAction SilentlyContinue | Format-List TimeCreated, Message",
+      "short_description": "Affiche le résultat du dernier Diagnostic de mémoire Windows.",
+      "description": "Lit l'événement de résultat écrit après le test mémoire (mdsched).",
+      "syntax": "Get-WinEvent -FilterHashtable @{ProviderName='Microsoft-Windows-MemoryDiagnostics-Results'}",
+      "parameters": [],
+      "example": "Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-MemoryDiagnostics-Results'} -MaxEvents 1",
+      "expected_result": "« Le Diagnostic de mémoire Windows a testé la mémoire de l'ordinateur et n'a détecté aucune erreur. »",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-WinEvent"
+        ]
+      },
+      "aliases": [
+        "résultat test ram"
+      ],
+      "tags": [
+        "diagnostic",
+        "powershell"
+      ]
+    },
+    {
+      "id": "diag.winsat",
+      "name": "winsat formal",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "winsat formal",
+      "short_description": "Évalue les performances du PC (processeur, mémoire, graphisme, disque).",
+      "description": "Lance l'Outil d'évaluation du système Windows (1 à 3 minutes). Résultats : Get-CimInstance Win32_WinSAT.",
+      "syntax": "winsat {formal | cpu | mem | disk | d3d | dwm | graphicsformal} [options]",
+      "parameters": [
+        {
+          "name": "formal",
+          "description": "Évaluation complète."
+        },
+        {
+          "name": "disk -drive c",
+          "description": "Test d'un disque."
+        },
+        {
+          "name": "cpu",
+          "description": "Processeur seul."
+        }
+      ],
+      "example": "winsat disk -drive c",
+      "expected_result": "Mesures détaillées puis temps total.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Sollicite fortement le PC pendant le test.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "winsat.exe"
+        ]
+      },
+      "aliases": [
+        "indice de performance",
+        "benchmark"
+      ],
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "diag.winsat-score",
+      "name": "Scores WinSAT",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_WinSAT | Select-Object CPUScore, MemoryScore, GraphicsScore, D3DScore, DiskScore, WinSPRLevel",
+      "short_description": "Affiche les scores de la dernière évaluation WinSAT.",
+      "description": "Notes de 1 à 9,9 par composant ; WinSPRLevel est la note la plus basse.",
+      "syntax": "Get-CimInstance Win32_WinSAT",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_WinSAT",
+      "expected_result": "CPUScore : 9,1, DiskScore : 8,9...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware",
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "powershell"
+      ]
+    },
+    {
+      "id": "diag.powercfg-energy",
+      "name": "powercfg /energy",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /energy /output \"%USERPROFILE%\\Desktop\\energy-report.html\"",
+      "short_description": "Analyse l'efficacité énergétique pendant 60 secondes (rapport HTML).",
+      "description": "Détecte les problèmes de consommation : périphériques empêchant la mise en veille du processeur ou de l'USB, paramètres inefficaces, batterie.",
+      "syntax": "powercfg /energy [/output fichier] [/xml] [/duration secondes]",
+      "parameters": [
+        {
+          "name": "/duration",
+          "description": "Durée d'observation (60 s par défaut)."
+        }
+      ],
+      "example": "powercfg /energy /duration 30",
+      "expected_result": "Rapport avec erreurs, avertissements et informations.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un rapport.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "aliases": [
+        "consommation",
+        "énergie"
+      ],
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.powercfg-sleepstudy",
+      "name": "powercfg /sleepstudy",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /sleepstudy /output \"%USERPROFILE%\\Desktop\\sleepstudy.html\"",
+      "short_description": "Rapport sur la consommation en veille moderne (3 derniers jours).",
+      "description": "Analyse les sessions de veille moderne (S0 Low Power Idle) et les composants qui empêchent une veille efficace. Uniquement sur les PC compatibles.",
+      "syntax": "powercfg /sleepstudy [/output fichier] [/duration jours]",
+      "parameters": [],
+      "example": "powercfg /sleepstudy",
+      "expected_result": "Rapport HTML généré.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un rapport.",
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.powercfg-requests",
+      "name": "powercfg /requests",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /requests",
+      "short_description": "Indique quel programme empêche la mise en veille.",
+      "description": "Liste les demandes d'alimentation actives (affichage, système, mode absence) par programme, pilote ou service.",
+      "syntax": "powercfg /requests",
+      "parameters": [],
+      "example": "powercfg /requests",
+      "expected_result": "DISPLAY : Aucun. SYSTEM : [PROCESS] ...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "aliases": [
+        "veille impossible",
+        "ne se met pas en veille"
+      ],
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.powercfg-lastwake",
+      "name": "powercfg /lastwake",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /lastwake",
+      "short_description": "Indique ce qui a réveillé l'ordinateur la dernière fois.",
+      "description": "Affiche la source du dernier réveil (périphérique, minuteur, bouton d'alimentation).",
+      "syntax": "powercfg /lastwake",
+      "parameters": [],
+      "example": "powercfg /lastwake",
+      "expected_result": "Historique de mise en éveil... Source de mise en éveil : Bouton d'alimentation.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "aliases": [
+        "réveil tout seul"
+      ],
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.powercfg-wakearmed",
+      "name": "powercfg /devicequery wake_armed",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /devicequery wake_armed",
+      "short_description": "Liste les périphériques autorisés à réveiller l'ordinateur.",
+      "description": "Affiche les périphériques (souris, clavier, carte réseau) pouvant sortir le PC de veille. « powercfg /devicedisablewake \"nom\" » retire ce droit.",
+      "syntax": "powercfg /devicequery {wake_armed | wake_programmable | all_devices | ...}",
+      "parameters": [
+        {
+          "name": "wake_armed",
+          "description": "Périphériques pouvant réveiller le PC."
+        }
+      ],
+      "example": "powercfg /devicequery wake_armed",
+      "expected_result": "Liste de périphériques.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.powercfg-waketimers",
+      "name": "powercfg /waketimers",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /waketimers",
+      "short_description": "Liste les minuteurs de réveil actifs (tâches planifiées qui réveillent le PC).",
+      "description": "Affiche les minuteurs programmés pour sortir l'ordinateur de veille.",
+      "syntax": "powercfg /waketimers",
+      "parameters": [],
+      "example": "powercfg /waketimers",
+      "expected_result": "Liste des minuteurs ou « Il n'existe aucun minuteur de mise en éveil actif ».",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.powercfg-a",
+      "name": "powercfg /a",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /a",
+      "short_description": "Liste les états de veille disponibles sur l'ordinateur.",
+      "description": "Indique les modes pris en charge (S3 veille, S0 veille moderne, veille prolongée, démarrage rapide) et pourquoi les autres ne le sont pas.",
+      "syntax": "powercfg /availablesleepstates",
+      "parameters": [],
+      "example": "powercfg /a",
+      "expected_result": "Les états de veille suivants sont disponibles sur ce système : ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "aliases": [
+        "états de veille"
+      ],
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.powercfg-list",
+      "name": "powercfg /list",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /list",
+      "short_description": "Liste les modes de gestion de l'alimentation (l'actif est marqué *).",
+      "description": "Affiche les modes d'alimentation avec leur GUID. « powercfg /setactive <GUID> » change le mode actif.",
+      "syntax": "powercfg /list\npowercfg /getactivescheme\npowercfg /setactive {GUID | SCHEME_MIN | SCHEME_MAX | SCHEME_BALANCED}",
+      "parameters": [
+        {
+          "name": "/getactivescheme",
+          "description": "Mode actif."
+        },
+        {
+          "name": "/setactive",
+          "description": "Active un mode (SCHEME_MIN = performances élevées, SCHEME_BALANCED = utilisation normale)."
+        }
+      ],
+      "example": "powercfg /getactivescheme",
+      "expected_result": "GUID du mode de gestion de l'alimentation : ... (Utilisation normale) *",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "aliases": [
+        "mode d'alimentation",
+        "performances élevées"
+      ],
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.powercfg-setactive",
+      "name": "powercfg /setactive",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /setactive SCHEME_MIN",
+      "short_description": "Active le mode d'alimentation « Performances élevées ».",
+      "description": "Alias : SCHEME_MIN (performances élevées), SCHEME_MAX (économie d'énergie), SCHEME_BALANCED (utilisation normale).",
+      "syntax": "powercfg /setactive {GUID | SCHEME_MIN | SCHEME_MAX | SCHEME_BALANCED}",
+      "parameters": [
+        {
+          "name": "alias",
+          "description": "SCHEME_MIN, SCHEME_MAX, SCHEME_BALANCED ou GUID."
+        }
+      ],
+      "example": "powercfg /setactive SCHEME_BALANCED",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Modifie la consommation électrique et l'autonomie de la batterie.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.powercfg-hibernate",
+      "name": "powercfg /hibernate",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "powercfg /hibernate off",
+      "short_description": "Désactive (ou active) la veille prolongée et le fichier hiberfil.sys.",
+      "description": "« off » supprime hiberfil.sys (libère plusieurs Go) et désactive le démarrage rapide ; « on » les réactive.",
+      "syntax": "powercfg /hibernate {on | off}\npowercfg /h /type {reduced | full}",
+      "parameters": [
+        {
+          "name": "on | off",
+          "description": "Active ou désactive."
+        },
+        {
+          "name": "/type reduced",
+          "description": "Fichier réduit (démarrage rapide seulement)."
+        }
+      ],
+      "example": "powercfg /hibernate on",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Désactiver la veille prolongée désactive aussi le démarrage rapide.",
+      "also_in": [
+        "system",
+        "disks"
+      ],
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "aliases": [
+        "hiberfil.sys",
+        "démarrage rapide"
+      ],
+      "tags": [
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "diag.pktmon",
+      "name": "pktmon (compteurs)",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "pktmon list",
+      "short_description": "Liste les composants réseau surveillables par Packet Monitor.",
+      "description": "pktmon (Windows 10 2004+) capture et compte les paquets à chaque étape de la pile réseau. « pktmon start --capture » démarre une capture, « pktmon stop » l'arrête, « pktmon etl2txt » convertit le fichier.",
+      "syntax": "pktmon {list | start | stop | counters | etl2txt | etl2pcap | reset} [options]",
+      "parameters": [
+        {
+          "name": "list",
+          "description": "Composants réseau."
+        },
+        {
+          "name": "start --capture",
+          "description": "Démarre une capture."
+        },
+        {
+          "name": "counters",
+          "description": "Compteurs de paquets."
+        },
+        {
+          "name": "stop",
+          "description": "Arrête."
+        }
+      ],
+      "example": "pktmon list",
+      "expected_result": "Liste des cartes et filtres réseau.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 19041
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "pktmon.exe"
+        ]
+      },
+      "aliases": [
+        "capture réseau"
+      ],
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "diag.msinfo32",
+      "name": "Informations système",
+      "category": "diagnostics",
+      "type": "gui",
+      "command": "msinfo32",
+      "short_description": "Ouvre l'outil Informations système.",
+      "description": "Inventaire complet : résumé système (BIOS, mode de démarrage, Secure Boot, Hyper-V), ressources matérielles, composants, environnement logiciel.",
+      "syntax": "msinfo32",
+      "parameters": [],
+      "example": "msinfo32",
+      "expected_result": "La fenêtre Informations système s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools",
+        "system",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "msinfo32.exe"
+        ]
+      },
+      "aliases": [
+        "infos système"
+      ],
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "diag.dxdiag-gui",
+      "name": "Outil de diagnostic DirectX",
+      "category": "diagnostics",
+      "type": "gui",
+      "command": "dxdiag",
+      "short_description": "Ouvre l'outil de diagnostic DirectX.",
+      "description": "Onglets Système, Affichage, Son et Entrée : version de DirectX, mémoire vidéo, pilotes, problèmes détectés.",
+      "syntax": "dxdiag",
+      "parameters": [],
+      "example": "dxdiag",
+      "expected_result": "La fenêtre DirectX s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "dxdiag.exe"
+        ]
+      },
+      "aliases": [
+        "directx"
+      ],
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "diag.driverquery",
+      "name": "driverquery",
+      "category": "diagnostics",
+      "type": "cmd",
+      "command": "driverquery /fo table",
+      "short_description": "Liste les pilotes installés (module, nom, type, date de liaison).",
+      "description": "Énumère les pilotes chargés ou installés. /v ajoute l'état et le chemin, /si les informations de signature.",
+      "syntax": "driverquery [/s système] [/fo {TABLE | LIST | CSV}] [/nh] [/v | /si]",
+      "parameters": [
+        {
+          "name": "/v",
+          "description": "Détails (état, mode de démarrage, chemin)."
+        },
+        {
+          "name": "/si",
+          "description": "Signature des pilotes."
+        },
+        {
+          "name": "/fo",
+          "description": "Format."
+        }
+      ],
+      "example": "driverquery /si",
+      "expected_result": "Nom du module / Nom complet / Type de pilote / Date de liaison.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "drivers",
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "driverquery.exe"
+        ]
+      },
+      "aliases": [
+        "pilotes"
+      ],
+      "tags": [
+        "diagnostic"
+      ]
+    }
+  ]
+}
