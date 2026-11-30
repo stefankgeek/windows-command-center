@@ -2,7 +2,7 @@
 
 | Étape | Description | Statut |
 |---|---|---|
-| 0 | Environnement, venv, arborescence, dépôt GitHub privé + sauvegarde auto | 🔄 En cours : venv/dépendances/arborescence/dépôt local OK — reste : GitHub CLI, `gh auth login`, dépôt distant, tag |
+| 0 | Environnement, venv, arborescence, dépôt GitHub privé + sauvegarde auto | ✅ Terminé (venv Python 3.12 + PySide6, arborescence, dépôt privé stefankgeek/windows-command-center, sauvegarde auto vérifiée) |
 | 1 | Moteur (catalogue, détection, exécuteur QProcess, sécurité, logs) | ⏳ À faire |
 | 2 | Catalogue JSON (400+ commandes) | ⏳ À faire |
 | 3 | Interface PySide6 complète | ⏳ À faire |
