@@ -35,6 +35,29 @@ def test_powershell_output_and_error(qtbot):
     assert "Terminée" in done["label"]
 
 
+def test_powershell_streams_are_plain_text(qtbot):
+    out, err, done = run_and_collect(
+        qtbot, "Write-Warning 'attention'; Write-Host 'hôte'; Get-Item 'C:\\inexistant-wcc'; Write-Output 'fin'",
+        Shell.POWERSHELL)
+    assert "CLIXML" not in err and "<Objs" not in err
+    assert "Get-Item : " in err and "inexistant-wcc" in err
+    assert "AVERTISSEMENT : attention" in out and "hôte" in out and "fin" in out
+    assert done["code"] == 1                      # une erreur PowerShell -> code 1
+
+
+def test_powershell_native_exit_code_and_tables(qtbot):
+    _, _, done = run_and_collect(qtbot, "cmd /c exit 5", Shell.POWERSHELL)
+    assert done["code"] == 5
+    out, err, done = run_and_collect(qtbot, "Get-Service | Select-Object -First 3 Name, Status", Shell.POWERSHELL)
+    assert done["code"] == 0 and not err and "Name" in out and "Status" in out
+
+
+def test_powershell_terminating_error(qtbot):
+    _, err, done = run_and_collect(qtbot, "throw 'arrêt volontaire'", Shell.POWERSHELL)
+    assert "arrêt volontaire" in err and "CLIXML" not in err
+    assert done["code"] == 1
+
+
 def test_exit_code(qtbot):
     _, _, done = run_and_collect(qtbot, "exit /b 3", Shell.CMD)
     assert done["code"] == 3
