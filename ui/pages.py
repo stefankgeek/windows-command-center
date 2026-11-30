@@ -161,6 +161,16 @@ QUICK_ACCESS = (
 class DashboardPage(BasePage):
     def __init__(self, controller, parent: QWidget | None = None) -> None:
         super().__init__(controller, parent)
+        # Contenu dans une zone défilante : les tuiles gardent leur hauteur quand la fenêtre est petite.
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        inner = QWidget()
+        self.layout_.addWidget(scroll)
+        self.layout_.setContentsMargins(0, 0, 0, 0)
+        self.layout_ = QVBoxLayout(inner)
+        self.layout_.setContentsMargins(20, 16, 20, 10)
+        self.layout_.setSpacing(10)
+        scroll.setWidget(inner)
         header, self.subtitle = page_header("Tableau de bord", "Informations collectées en lecture seule sur ce PC", "dashboard")
         self.refresh_button = QPushButton(theme.icon("refresh"), "Actualiser")
         self.refresh_button.setToolTip("Collecter à nouveau les informations du système")
