@@ -143,6 +143,18 @@ class SearchPage(BasePage):
                               else f"Aucun résultat pour « {query} »{filt}. Essayez un autre mot ou le filtre « Toutes les commandes ».")
         return len(results)
 
+    def show_filter(self, filter_id: str) -> int:
+        """Affiche toutes les commandes d'un filtre (choix dans le menu, sans texte de recherche)."""
+        self.query, self.filter_id = "", filter_id
+        self.grid.clear()
+        commands = self.ctl.search_index().filter_only(filter_id)
+        for cmd in commands:
+            self.grid.add_card(self.ctl.make_card(cmd))
+        self._apply_visibility(self.grid)
+        self.subtitle.setText(f"{len(commands)} commande(s) — filtre : {FILTERS[filter_id]}. "
+                              "Tapez un mot dans la recherche pour affiner.")
+        return len(commands)
+
 
 # ================================ TABLEAU DE BORD ==================================
 QUICK_ACCESS = (
