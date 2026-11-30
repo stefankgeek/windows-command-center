@@ -167,11 +167,15 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
 
 _COMPILED = [(lvl, re.compile(rx, re.IGNORECASE | re.MULTILINE)) for lvl, rx in _PATTERNS]
 _NUL_REDIRECT = re.compile(r"\d?>{1,2}\s*nul\b|\d>&\d", re.IGNORECASE)
+# Paramètre à remplacer dans le catalogue, ex. <NomService> ou <programme ou fichier>.
+# Une vraie redirection (« sort < a.txt > b.txt ») a un espace après < ou avant > : non concernée.
+_PLACEHOLDER = re.compile(r"<[^\s<>](?:[^<>\r\n]{0,60}[^\s<>])?>")
 
 
 def classify_text(text: str) -> RiskLevel:
     """Niveau de risque détecté dans le texte d'une commande (ou d'un script)."""
-    cleaned = _NUL_REDIRECT.sub(" ", text or "")
+    cleaned = _PLACEHOLDER.sub("X", text or "")
+    cleaned = _NUL_REDIRECT.sub(" ", cleaned)
     level = RiskLevel.INFORMATION
     for lvl, rx in _COMPILED:
         if lvl > level and rx.search(cleaned):
