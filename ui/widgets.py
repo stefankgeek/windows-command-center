@@ -172,7 +172,7 @@ class CommandCard(QFrame):
         if availability is not None and availability.reason:
             color = theme.ERROR if unavailable else theme.WARNING
             prefix = "Indisponible : " if unavailable else ""
-            tip += f"<br><span style='color:{color}'>{prefix}{availability.reason}</span>"
+            tip += f"<br><span style='color:{color}'>{prefix}{html.escape(availability.reason)}</span>"
         self.setToolTip(tip)
         self.style().unpolish(self)
         self.style().polish(self)
