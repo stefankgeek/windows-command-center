@@ -4,7 +4,11 @@ from src import logger as wlog
 
 
 def test_setup_logging_writes_file(tmp_path, monkeypatch):
+    import sys
+    import threading
     monkeypatch.setattr(wlog, "_configured", False)
+    monkeypatch.setattr(sys, "excepthook", sys.excepthook)
+    monkeypatch.setattr(threading, "excepthook", threading.excepthook)
     root = logging.getLogger(wlog.LOGGER_NAME)
     before = list(root.handlers)
     try:
