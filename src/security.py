@@ -167,7 +167,7 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
     # --- Standard ---
     (_ST, r"\bipconfig\b.*\s/(flushdns|registerdns)\b"),
     (_ST, r"\b(copy|xcopy|robocopy|mkdir|md|attrib|setx|start-process)\b"),
-    (_ST, r"(?<!\bnet )(?<!\bnet\.exe )\bstart\b"),
+    (_ST, r"(?<!\bnet )(?<!\bnet\.exe )\bstart\b(?!-)"),   # commande cmd « start », pas Start-Xxx
     (_ST, r"\b(new|add|set|start|copy|enable|install|update)-(?!sleep\b)[a-z]+"),
 ]
 # Redirection vers un fichier (« > fichier ») : recherchée hors texte entre guillemets,
