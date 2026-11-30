@@ -76,10 +76,17 @@ class FlowLayout(QLayout):
         return y + line_height - rect.y() + m.bottom()
 
 
+def rgba(hex_color: str, alpha: float) -> str:
+    """« #rrggbb » + opacité → « rgba(r, g, b, a) » (Qt lit #aarrggbb, pas #rrggbbaa)."""
+    h = hex_color.lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return f"rgba({r}, {g}, {b}, {int(alpha * 255)})"
+
+
 def badge(text: str, color: str, tooltip: str = "") -> QLabel:
     lbl = QLabel(text)
     lbl.setObjectName("Badge")
-    lbl.setStyleSheet(f"color: {color}; background: {color}26; border: 1px solid {color}55;")
+    lbl.setStyleSheet(f"color: {color}; background: {rgba(color, 0.15)}; border: 1px solid {rgba(color, 0.35)};")
     if tooltip:
         lbl.setToolTip(tooltip)
     lbl.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
