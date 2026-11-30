@@ -533,13 +533,13 @@
         }
       ],
       "example": "netsh wlan show profile name=\"MaBox\" key=clear",
-      "expected_result": "Le résultat de la commande s'affiche dans le terminal.",
+      "expected_result": "Paramètres de sécurité : Contenu de la clé : ********",
       "privilege": "admin",
       "compatibility": {
         "windows10": true,
         "windows11": true
       },
-      "risk": "information",
+      "risk": "sensitive",
       "risks": "Affiche un mot de passe Wi-Fi en clair : ne partagez pas cette sortie ni l'export TXT.",
       "also_in": [
         "security",

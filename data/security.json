@@ -403,7 +403,7 @@
         "windows10": true,
         "windows11": true
       },
-      "risk": "information",
+      "risk": "sensitive",
       "risks": "Affiche la clé de récupération BitLocker en clair : ne partagez ni la sortie ni l'export.",
       "editions": [
         "Professional",
