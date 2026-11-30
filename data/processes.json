@@ -741,18 +741,12 @@
       "privilege": "user",
       "compatibility": {
         "windows10": true,
-        "windows11": true,
-        "notes": "query.exe n'est pas fourni avec l'édition Famille."
+        "windows11": true
       },
       "risk": "information",
       "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
       "also_in": [
         "users"
-      ],
-      "editions": [
-        "Professional",
-        "Enterprise",
-        "Education"
       ],
       "requires": {
         "executables": [
@@ -783,18 +777,12 @@
       "privilege": "user",
       "compatibility": {
         "windows10": true,
-        "windows11": true,
-        "notes": "query.exe n'est pas fourni avec l'édition Famille."
+        "windows11": true
       },
       "risk": "information",
       "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
       "also_in": [
         "users"
-      ],
-      "editions": [
-        "Professional",
-        "Enterprise",
-        "Education"
       ],
       "requires": {
         "executables": [
