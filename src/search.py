@@ -105,6 +105,11 @@ class SearchIndex:
                 terms.extend(values)
         return list(dict.fromkeys(terms))
 
+    def filter_only(self, filter_id: str) -> list:
+        """Toutes les commandes d'un filtre (sans texte de recherche), triées par nom."""
+        cmds = [cmd for cmd, _f in self._entries if matches_filter(cmd, filter_id)]
+        return sorted(cmds, key=lambda c: c.name.lower())
+
     def search(self, query: str, filter_id: str = "all", limit: int = 200) -> list[SearchResult]:
         q = normalize(query).strip()
         if not q:
