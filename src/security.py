@@ -150,7 +150,7 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
     (_S, r"\bgpupdate\b.*\s/(force|boot|logoff)\b"),
     (_S, r"\bmountvol\b.*\s/(d|p|r|n|e)\b"),
     (_S, r"\b(move|ren|rename)\s"),
-    (_S, r"\bmove-item\b"),
+    (_S, r"\b(move|rename)-item\b"),
     (_S, r"\b(lodctr|unlodctr)\b"),
     (_S, r"\bvssadmin\b.*\b(add|create)\b"),
     (_S, r"\bsfc(\.exe)?\b.*\s/(scannow|scanfile|offbootdir)"),
