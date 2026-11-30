@@ -164,7 +164,8 @@ QUICK_ACCESS = (
     ("Gestionnaire des tâches", "taskmgr", "processes"),
     ("Observateur d'événements", "eventvwr.msc", "diagnostics"),
     ("Services Windows", "services.msc", "services"),
-    ("Gestion du réseau", "ncpa.cpl", "network"),
+    # Les .cpl passent par control.exe : sur certains PC, l'association des fichiers .cpl est absente.
+    ("Gestion du réseau", "control ncpa.cpl", "network"),
     ("PowerShell", "__powershell__", "powershell"),
     ("CMD", "__cmd__", "cmd"),
 )
