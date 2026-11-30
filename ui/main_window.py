@@ -197,11 +197,17 @@ class MainWindow(QMainWindow):
     def run_search(self) -> None:
         self._search_timer.stop()
         text = self.search.text().strip()
+        filter_id = self.search_filter.currentData()
         if not text:
-            if self.stack.currentWidget() is self.search_page:
+            if filter_id != "all":
+                # Filtre choisi sans texte : on affiche toutes les commandes de ce filtre.
+                n = self.search_page.show_filter(filter_id)
+                self.stack.setCurrentWidget(self.search_page)
+                self.set_status(f"Filtre « {FILTERS[filter_id]} » : {n} commande(s)")
+            elif self.stack.currentWidget() is self.search_page:
                 self._on_sidebar(self.sidebar.currentRow())
             return
-        n = self.search_page.show_results(text, self.search_filter.currentData())
+        n = self.search_page.show_results(text, filter_id)
         self.stack.setCurrentWidget(self.search_page)
         self.set_status(f"Recherche « {text} » : {n} résultat(s)")
 
