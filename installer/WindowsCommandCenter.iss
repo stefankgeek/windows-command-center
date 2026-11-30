@@ -97,7 +97,10 @@ var
   ResultCode, I: Integer;
 begin
   if not IsAppRunning() then
+  begin
+    Log('Windows Command Center n''est pas ouvert.');
     Exit;
+  end;
   Log('Windows Command Center est ouvert : demande de fermeture normale.');
   Exec(ExpandConstant('{sys}\taskkill.exe'), '/IM "' + AppExeName + '"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   for I := 1 to 10 do
