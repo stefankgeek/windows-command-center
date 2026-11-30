@@ -1,0 +1,1139 @@
+{
+  "file_version": 1,
+  "description": "Sécurité : Microsoft Defender, BitLocker, EFS, certificats, signatures, audit, stratégies.",
+  "commands": [
+    {
+      "id": "sec.mp-status",
+      "name": "Get-MpComputerStatus",
+      "category": "security",
+      "type": "powershell",
+      "command": "Get-MpComputerStatus | Select-Object AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, BehaviorMonitorEnabled, IsTamperProtected, AntivirusSignatureLastUpdated, AntivirusSignatureVersion, QuickScanEndTime, FullScanEndTime",
+      "short_description": "Affiche l'état de Microsoft Defender (protection en temps réel, signatures, dernières analyses).",
+      "description": "Indique si l'antivirus et la protection en temps réel sont actifs, la protection contre les falsifications, la date des signatures et des dernières analyses. Si un autre antivirus est installé, Defender peut être en mode passif.",
+      "syntax": "Get-MpComputerStatus",
+      "parameters": [],
+      "example": "Get-MpComputerStatus",
+      "expected_result": "Liste Propriété : True/False et dates.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-MpComputerStatus"
+        ],
+        "ps_modules": [
+          "Defender"
+        ]
+      },
+      "aliases": [
+        "antivirus",
+        "defender",
+        "windows security"
+      ],
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.mp-update",
+      "name": "Update-MpSignature",
+      "category": "security",
+      "type": "powershell",
+      "command": "Update-MpSignature",
+      "short_description": "Met à jour les définitions de virus de Microsoft Defender.",
+      "description": "Télécharge les dernières signatures (Internet requis).",
+      "syntax": "Update-MpSignature [-UpdateSource {InternalDefinitionUpdateServer | MicrosoftUpdateServer | MMPC | FileShares}]",
+      "parameters": [
+        {
+          "name": "-UpdateSource",
+          "description": "Source des mises à jour."
+        }
+      ],
+      "example": "Update-MpSignature",
+      "expected_result": "Aucun affichage ; la date des signatures change.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Sans danger.",
+      "requires": {
+        "ps_commands": [
+          "Update-MpSignature"
+        ],
+        "ps_modules": [
+          "Defender"
+        ]
+      },
+      "aliases": [
+        "mettre à jour antivirus"
+      ],
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.mp-quickscan",
+      "name": "Start-MpScan (rapide)",
+      "category": "security",
+      "type": "powershell",
+      "command": "Start-MpScan -ScanType QuickScan",
+      "short_description": "Lance une analyse antivirus rapide avec Microsoft Defender.",
+      "description": "Analyse les emplacements où les logiciels malveillants se cachent le plus souvent (quelques minutes). Les menaces trouvées sont traitées selon la configuration de Defender.",
+      "syntax": "Start-MpScan [-ScanType {QuickScan | FullScan | CustomScan}] [-ScanPath <String>]",
+      "parameters": [
+        {
+          "name": "-ScanType",
+          "description": "QuickScan, FullScan ou CustomScan."
+        },
+        {
+          "name": "-ScanPath",
+          "description": "Dossier à analyser (CustomScan)."
+        }
+      ],
+      "example": "Start-MpScan -ScanType QuickScan",
+      "expected_result": "Progression puis fin (les détections apparaissent avec Get-MpThreatDetection).",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Les fichiers détectés peuvent être mis en quarantaine.",
+      "requires": {
+        "ps_commands": [
+          "Start-MpScan"
+        ],
+        "ps_modules": [
+          "Defender"
+        ]
+      },
+      "aliases": [
+        "analyse antivirus",
+        "scan virus"
+      ],
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.mp-fullscan",
+      "name": "Start-MpScan (complète)",
+      "category": "security",
+      "type": "powershell",
+      "command": "Start-MpScan -ScanType FullScan",
+      "short_description": "Lance une analyse antivirus complète (longue).",
+      "description": "Analyse tous les fichiers et programmes en cours d'exécution : peut durer plus d'une heure.",
+      "syntax": "Start-MpScan -ScanType FullScan",
+      "parameters": [],
+      "example": "Start-MpScan -ScanType FullScan",
+      "expected_result": "Progression puis fin.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Ralentit l'ordinateur pendant l'analyse ; les fichiers détectés peuvent être mis en quarantaine.",
+      "requires": {
+        "ps_commands": [
+          "Start-MpScan"
+        ],
+        "ps_modules": [
+          "Defender"
+        ]
+      },
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.mp-customscan",
+      "name": "Start-MpScan (dossier)",
+      "category": "security",
+      "type": "powershell",
+      "command": "Start-MpScan -ScanType CustomScan -ScanPath \"<dossier ou fichier>\"",
+      "short_description": "Analyse un dossier ou un fichier précis avec Defender.",
+      "description": "Analyse uniquement le chemin indiqué (par exemple un téléchargement ou une clé USB).",
+      "syntax": "Start-MpScan -ScanType CustomScan -ScanPath <chemin>",
+      "parameters": [
+        {
+          "name": "-ScanPath",
+          "description": "Dossier, fichier ou lecteur."
+        }
+      ],
+      "example": "Start-MpScan -ScanType CustomScan -ScanPath E:\\",
+      "expected_result": "Fin de l'analyse.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Les fichiers détectés peuvent être mis en quarantaine.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Start-MpScan"
+        ],
+        "ps_modules": [
+          "Defender"
+        ]
+      },
+      "aliases": [
+        "analyser clé usb"
+      ],
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.mp-offline",
+      "name": "Start-MpWDOScan",
+      "category": "security",
+      "type": "powershell",
+      "command": "Start-MpWDOScan",
+      "short_description": "Redémarre et lance l'analyse hors ligne de Microsoft Defender.",
+      "description": "Redémarre l'ordinateur dans un environnement dédié pour détecter les logiciels malveillants qui se cachent pendant que Windows fonctionne (environ 15 minutes).",
+      "syntax": "Start-MpWDOScan",
+      "parameters": [],
+      "example": "Start-MpWDOScan",
+      "expected_result": "Redémarrage immédiat vers l'analyse hors ligne.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Redémarre l'ordinateur sans délai : enregistrez vos documents.",
+      "requires": {
+        "ps_commands": [
+          "Start-MpWDOScan"
+        ],
+        "ps_modules": [
+          "Defender"
+        ]
+      },
+      "aliases": [
+        "analyse hors ligne",
+        "rootkit"
+      ],
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.mp-threats",
+      "name": "Get-MpThreatDetection",
+      "category": "security",
+      "type": "powershell",
+      "command": "Get-MpThreatDetection | Sort-Object InitialDetectionTime -Descending | Select-Object InitialDetectionTime, ThreatID, ActionSuccess, Resources",
+      "short_description": "Affiche l'historique des menaces détectées par Defender.",
+      "description": "Liste les détections avec la date, l'identifiant de la menace, le résultat de l'action et les fichiers concernés. Get-MpThreat donne le nom des menaces.",
+      "syntax": "Get-MpThreatDetection [-ThreatID <Int64[]>]",
+      "parameters": [],
+      "example": "Get-MpThreat",
+      "expected_result": "Liste des détections (vide si aucune).",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-MpThreatDetection",
+          "Sort-Object"
+        ],
+        "ps_modules": [
+          "Defender"
+        ]
+      },
+      "aliases": [
+        "virus détectés",
+        "quarantaine"
+      ],
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.mp-preferences",
+      "name": "Get-MpPreference",
+      "category": "security",
+      "type": "powershell",
+      "command": "Get-MpPreference | Select-Object ExclusionPath, ExclusionExtension, ExclusionProcess, EnableControlledFolderAccess, PUAProtection, DisableRealtimeMonitoring",
+      "short_description": "Affiche la configuration de Defender (exclusions, accès contrôlé aux dossiers, PUA).",
+      "description": "Montre les exclusions (dossiers, extensions, processus non analysés) et les principales options. Des exclusions inconnues peuvent être le signe d'un logiciel malveillant. La lecture des exclusions demande les droits administrateur.",
+      "syntax": "Get-MpPreference",
+      "parameters": [],
+      "example": "Get-MpPreference",
+      "expected_result": "Liste des réglages.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-MpPreference"
+        ],
+        "ps_modules": [
+          "Defender"
+        ]
+      },
+      "aliases": [
+        "exclusions antivirus"
+      ],
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.mpcmdrun-signatures",
+      "name": "MpCmdRun -SignatureUpdate",
+      "category": "security",
+      "type": "cmd",
+      "command": "\"%ProgramFiles%\\Windows Defender\\MpCmdRun.exe\" -SignatureUpdate",
+      "short_description": "Met à jour les signatures Defender (outil en ligne de commande).",
+      "description": "MpCmdRun.exe est l'outil en ligne de commande de Defender : -SignatureUpdate, -Scan -ScanType 1|2|3, -RemoveDefinitions -DynamicSignatures...",
+      "syntax": "MpCmdRun.exe -SignatureUpdate [-MMPC]\nMpCmdRun.exe -Scan -ScanType {0|1|2|3} [-File chemin]",
+      "parameters": [
+        {
+          "name": "-SignatureUpdate",
+          "description": "Met à jour les définitions."
+        },
+        {
+          "name": "-Scan -ScanType 1",
+          "description": "Analyse rapide (2 = complète, 3 = fichier/dossier avec -File)."
+        }
+      ],
+      "example": "\"%ProgramFiles%\\Windows Defender\\MpCmdRun.exe\" -Scan -ScanType 3 -File C:\\Temp",
+      "expected_result": "Signature update finished...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Sans danger.",
+      "tags": [
+        "sécurité",
+        "Defender"
+      ]
+    },
+    {
+      "id": "sec.bitlocker-status",
+      "name": "manage-bde -status",
+      "category": "security",
+      "type": "cmd",
+      "command": "manage-bde -status",
+      "short_description": "Affiche l'état du chiffrement BitLocker de chaque volume.",
+      "description": "Indique pour chaque lecteur : état de conversion (entièrement chiffré...), pourcentage chiffré, méthode, protection activée, protecteurs de clé.",
+      "syntax": "manage-bde -status [volume] [-protectionaswitherrorcode]",
+      "parameters": [
+        {
+          "name": "volume",
+          "description": "Lecteur précis."
+        }
+      ],
+      "example": "manage-bde -status C:",
+      "expected_result": "Volume C: ... État de conversion : Chiffrement intégral, Statut de la protection : Protection activée.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "notes": "BitLocker complet : éditions Pro, Entreprise et Éducation (Famille : chiffrement de l'appareil sur certains PC)."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education"
+      ],
+      "requires": {
+        "executables": [
+          "manage-bde.exe"
+        ]
+      },
+      "aliases": [
+        "bitlocker",
+        "chiffrement"
+      ],
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.bitlocker-recovery",
+      "name": "manage-bde -protectors -get",
+      "category": "security",
+      "type": "cmd",
+      "command": "manage-bde -protectors -get C:",
+      "short_description": "Affiche les protecteurs BitLocker, dont la clé de récupération.",
+      "description": "Liste les protecteurs du volume (TPM, mot de passe numérique = clé de récupération de 48 chiffres). Notez la clé en lieu sûr.",
+      "syntax": "manage-bde -protectors -get volume [-type type]",
+      "parameters": [
+        {
+          "name": "-type",
+          "description": "TPM, RecoveryPassword..."
+        }
+      ],
+      "example": "manage-bde -protectors -get C:",
+      "expected_result": "Mot de passe numérique : ID : {...} Mot de passe : 123456-...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Affiche la clé de récupération BitLocker en clair : ne partagez ni la sortie ni l'export.",
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education"
+      ],
+      "requires": {
+        "executables": [
+          "manage-bde.exe"
+        ]
+      },
+      "aliases": [
+        "clé de récupération bitlocker"
+      ],
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.bitlocker-ps",
+      "name": "Get-BitLockerVolume",
+      "category": "security",
+      "type": "powershell",
+      "command": "Get-BitLockerVolume | Format-Table MountPoint, VolumeStatus, ProtectionStatus, EncryptionPercentage, EncryptionMethod -AutoSize",
+      "short_description": "Affiche l'état BitLocker des volumes (PowerShell).",
+      "description": "État de chiffrement, protection et méthode pour chaque volume.",
+      "syntax": "Get-BitLockerVolume [[-MountPoint] <String[]>]",
+      "parameters": [],
+      "example": "Get-BitLockerVolume -MountPoint C:",
+      "expected_result": "Tableau MountPoint / VolumeStatus / ProtectionStatus / %.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-BitLockerVolume"
+        ]
+      },
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.cipher-efs",
+      "name": "cipher",
+      "category": "security",
+      "type": "cmd",
+      "command": "cipher",
+      "short_description": "Affiche l'état de chiffrement EFS des fichiers du dossier courant.",
+      "description": "Sans paramètre, indique pour chaque fichier s'il est chiffré (E) ou non (U) avec EFS. /e chiffre, /d déchiffre. EFS n'est pas disponible sur Windows Famille.",
+      "syntax": "cipher [/e | /d | /c] [/s:dossier] [/a] [/i] [/f] [/q] [/h] [chemin]\ncipher /w:dossier",
+      "parameters": [
+        {
+          "name": "/e",
+          "description": "Chiffre."
+        },
+        {
+          "name": "/d",
+          "description": "Déchiffre."
+        },
+        {
+          "name": "/s:dossier",
+          "description": "Récursif."
+        },
+        {
+          "name": "/w:dossier",
+          "description": "Écrase l'espace libre du volume."
+        }
+      ],
+      "example": "cipher /s:%USERPROFILE%\\Documents",
+      "expected_result": "Liste des fichiers marqués U ou E.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "cipher.exe"
+        ]
+      },
+      "aliases": [
+        "efs"
+      ],
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.cipher-wipe",
+      "name": "cipher /w",
+      "category": "security",
+      "type": "cmd",
+      "command": "cipher /w:<lecteur:\\>",
+      "short_description": "Efface définitivement l'espace libre d'un volume (fichiers supprimés irrécupérables).",
+      "description": "Écrit des zéros, puis des 0xFF, puis des données aléatoires dans l'espace libre : les fichiers déjà supprimés ne peuvent plus être récupérés. Les fichiers existants ne sont pas touchés. Long.",
+      "syntax": "cipher /w:répertoire",
+      "parameters": [
+        {
+          "name": "/w:",
+          "description": "Dossier du volume à traiter (ex. C:\\)."
+        }
+      ],
+      "example": "cipher /w:D:\\",
+      "expected_result": "Écriture de 0x00 ... 0xFF ... nombres aléatoires.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Opération longue qui sollicite fortement le disque ; inutile et déconseillée sur un SSD.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "cipher.exe"
+        ]
+      },
+      "aliases": [
+        "effacement sécurisé"
+      ],
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.certutil-store",
+      "name": "certutil -store",
+      "category": "security",
+      "type": "cmd",
+      "command": "certutil -store -user My",
+      "short_description": "Liste les certificats d'un magasin (personnel de l'utilisateur par défaut).",
+      "description": "Affiche les certificats du magasin : sujet, émetteur, dates de validité, empreinte. « -store Root » liste les autorités racines de l'ordinateur.",
+      "syntax": "certutil [-user] -store [nom_magasin [id_certificat]]",
+      "parameters": [
+        {
+          "name": "-user",
+          "description": "Magasin de l'utilisateur."
+        },
+        {
+          "name": "nom_magasin",
+          "description": "My, Root, CA, TrustedPublisher..."
+        }
+      ],
+      "example": "certutil -store Root",
+      "expected_result": "Liste des certificats.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "certutil.exe"
+        ]
+      },
+      "aliases": [
+        "certificats"
+      ],
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.certutil-verify",
+      "name": "certutil -verify",
+      "category": "security",
+      "type": "cmd",
+      "command": "certutil -verify -urlfetch \"<fichier.cer>\"",
+      "short_description": "Vérifie un certificat et sa chaîne de confiance.",
+      "description": "Contrôle la validité d'un certificat, sa chaîne et (avec -urlfetch) la révocation en ligne.",
+      "syntax": "certutil -verify [-urlfetch] fichier",
+      "parameters": [
+        {
+          "name": "-urlfetch",
+          "description": "Télécharge les listes de révocation."
+        }
+      ],
+      "example": "certutil -verify C:\\Temp\\site.cer",
+      "expected_result": "Résultat de la vérification de la chaîne.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "certutil.exe"
+        ]
+      },
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.ps-signature",
+      "name": "Get-AuthenticodeSignature",
+      "category": "security",
+      "type": "powershell",
+      "command": "Get-AuthenticodeSignature -FilePath \"<fichier>\" | Format-List Status, StatusMessage, SignerCertificate",
+      "short_description": "Vérifie la signature numérique d'un programme.",
+      "description": "Indique si un exécutable est signé, par qui, et si la signature est valide (Valid, NotSigned, HashMismatch...).",
+      "syntax": "Get-AuthenticodeSignature [-FilePath] <String[]>",
+      "parameters": [],
+      "example": "Get-AuthenticodeSignature C:\\Windows\\explorer.exe",
+      "expected_result": "Status : Valid, SignerCertificate : CN=Microsoft Windows...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-AuthenticodeSignature"
+        ]
+      },
+      "aliases": [
+        "signature numérique",
+        "programme signé"
+      ],
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.sigverif",
+      "name": "Vérification des signatures (sigverif)",
+      "category": "security",
+      "type": "gui",
+      "command": "sigverif",
+      "short_description": "Recherche les fichiers système non signés.",
+      "description": "Outil graphique qui analyse les fichiers système et pilotes et signale ceux qui ne sont pas signés numériquement.",
+      "syntax": "sigverif",
+      "parameters": [],
+      "example": "sigverif",
+      "expected_result": "La fenêtre de vérification des signatures s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools",
+        "drivers"
+      ],
+      "requires": {
+        "executables": [
+          "sigverif.exe"
+        ]
+      },
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.auditpol",
+      "name": "auditpol /get",
+      "category": "security",
+      "type": "cmd",
+      "command": "auditpol /get /category:*",
+      "short_description": "Affiche la stratégie d'audit de sécurité.",
+      "description": "Liste les événements audités (ouvertures de session, accès aux objets, changements de stratégie...) et leur niveau (Succès/Échec).",
+      "syntax": "auditpol /get {/user[:nom] | /category:* | /subcategory:*} [/r]",
+      "parameters": [
+        {
+          "name": "/category:*",
+          "description": "Toutes les catégories."
+        },
+        {
+          "name": "/r",
+          "description": "Format CSV."
+        }
+      ],
+      "example": "auditpol /get /category:\"Ouverture/Fermeture de session\"",
+      "expected_result": "Catégorie / Sous-catégorie / Paramètre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "auditpol.exe"
+        ]
+      },
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.secedit-export",
+      "name": "secedit /export",
+      "category": "security",
+      "type": "cmd",
+      "command": "secedit /export /cfg \"%TEMP%\\secpol.inf\" & type \"%TEMP%\\secpol.inf\"",
+      "short_description": "Exporte et affiche la stratégie de sécurité locale.",
+      "description": "Écrit la configuration de sécurité locale (mots de passe, verrouillage, droits utilisateur, options de sécurité) dans un fichier .inf et l'affiche.",
+      "syntax": "secedit /export /cfg fichier.inf [/areas SECURITYPOLICY | USER_RIGHTS | REGKEYS | FILESTORE | SERVICES]",
+      "parameters": [
+        {
+          "name": "/cfg",
+          "description": "Fichier de sortie."
+        },
+        {
+          "name": "/areas",
+          "description": "Zones exportées."
+        }
+      ],
+      "example": "secedit /export /cfg C:\\Temp\\secpol.inf /areas USER_RIGHTS",
+      "expected_result": "La tâche s'est terminée avec succès, puis le contenu du fichier.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un fichier.",
+      "requires": {
+        "executables": [
+          "secedit.exe"
+        ]
+      },
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.klist",
+      "name": "klist",
+      "category": "security",
+      "type": "cmd",
+      "command": "klist",
+      "short_description": "Affiche les tickets Kerberos de la session (réseau d'entreprise).",
+      "description": "Liste les tickets Kerberos en cache. « klist purge » les supprime (utile après un changement d'appartenance à un groupe).",
+      "syntax": "klist [-lh valeur -li valeur] [tickets | tgt | purge | sessions | kcd_cache | get service | add_bind domaine kdc]",
+      "parameters": [
+        {
+          "name": "tickets",
+          "description": "Tickets en cache."
+        },
+        {
+          "name": "tgt",
+          "description": "Ticket d'octroi."
+        },
+        {
+          "name": "purge",
+          "description": "Supprime les tickets."
+        }
+      ],
+      "example": "klist",
+      "expected_result": "Liste des tickets (vide hors domaine).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "users"
+      ],
+      "requires": {
+        "executables": [
+          "klist.exe"
+        ]
+      },
+      "aliases": [
+        "kerberos"
+      ],
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.gpresult",
+      "name": "gpresult /r",
+      "category": "security",
+      "type": "cmd",
+      "command": "gpresult /r",
+      "short_description": "Affiche les stratégies de groupe appliquées (utilisateur et ordinateur).",
+      "description": "Résumé du jeu de stratégie résultant : objets de stratégie appliqués ou filtrés, groupes de sécurité. La partie « ordinateur » nécessite les droits administrateur. /h génère un rapport HTML.",
+      "syntax": "gpresult [/s système] [/scope {user | computer}] {/r | /v | /z | /h fichier [/f]}",
+      "parameters": [
+        {
+          "name": "/r",
+          "description": "Résumé."
+        },
+        {
+          "name": "/v",
+          "description": "Détaillé."
+        },
+        {
+          "name": "/scope",
+          "description": "user ou computer."
+        },
+        {
+          "name": "/h fichier",
+          "description": "Rapport HTML."
+        },
+        {
+          "name": "/f",
+          "description": "Écrase le fichier."
+        }
+      ],
+      "example": "gpresult /h C:\\Temp\\gp.html /f",
+      "expected_result": "Paramètres de l'utilisateur... Objets Stratégie de groupe appliqués.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "gpresult.exe"
+        ]
+      },
+      "aliases": [
+        "gpo",
+        "stratégie de groupe"
+      ],
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.gpupdate",
+      "name": "gpupdate /force",
+      "category": "security",
+      "type": "cmd",
+      "command": "gpupdate /force",
+      "short_description": "Applique immédiatement les stratégies de groupe.",
+      "description": "Réapplique toutes les stratégies (locales et de domaine) sans attendre le cycle automatique.",
+      "syntax": "gpupdate [/target:{computer | user}] [/force] [/wait:secondes] [/logoff] [/boot]",
+      "parameters": [
+        {
+          "name": "/force",
+          "description": "Réapplique tous les paramètres."
+        },
+        {
+          "name": "/target",
+          "description": "computer ou user."
+        },
+        {
+          "name": "/logoff",
+          "description": "Ferme la session si nécessaire."
+        },
+        {
+          "name": "/boot",
+          "description": "Redémarre si nécessaire."
+        }
+      ],
+      "example": "gpupdate /target:computer /force",
+      "expected_result": "La mise à jour de la stratégie d'ordinateur s'est terminée sans erreur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Peut appliquer des paramètres qui modifient la configuration ; /boot et /logoff peuvent fermer la session ou redémarrer.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "gpupdate.exe"
+        ]
+      },
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.execution-policy",
+      "name": "Get-ExecutionPolicy",
+      "category": "security",
+      "type": "powershell",
+      "command": "Get-ExecutionPolicy -List",
+      "short_description": "Affiche la stratégie d'exécution des scripts PowerShell.",
+      "description": "Indique à chaque niveau (MachinePolicy, UserPolicy, Process, CurrentUser, LocalMachine) si les scripts .ps1 sont autorisés (Restricted, AllSigned, RemoteSigned, Unrestricted, Bypass).",
+      "syntax": "Get-ExecutionPolicy [[-Scope] <ExecutionPolicyScope>] [-List]",
+      "parameters": [
+        {
+          "name": "-List",
+          "description": "Tous les niveaux."
+        }
+      ],
+      "example": "Get-ExecutionPolicy -List",
+      "expected_result": "Scope / ExecutionPolicy.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-ExecutionPolicy"
+        ]
+      },
+      "aliases": [
+        "stratégie d'exécution",
+        "scripts désactivés"
+      ],
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.set-execution-policy",
+      "name": "Set-ExecutionPolicy",
+      "category": "security",
+      "type": "powershell",
+      "command": "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser",
+      "short_description": "Autorise l'exécution des scripts PowerShell locaux pour l'utilisateur.",
+      "description": "RemoteSigned autorise les scripts locaux et exige une signature pour les scripts téléchargés. -Scope CurrentUser ne nécessite pas de droits administrateur.",
+      "syntax": "Set-ExecutionPolicy [-ExecutionPolicy] {Restricted | AllSigned | RemoteSigned | Unrestricted | Bypass | Undefined} [-Scope <ExecutionPolicyScope>] [-Force]",
+      "parameters": [
+        {
+          "name": "-ExecutionPolicy",
+          "description": "Niveau souhaité."
+        },
+        {
+          "name": "-Scope",
+          "description": "CurrentUser, LocalMachine, Process."
+        }
+      ],
+      "example": "Set-ExecutionPolicy RemoteSigned -Scope CurrentUser",
+      "expected_result": "Demande de confirmation dans une console ; aucun affichage ici.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "N'utilisez pas Unrestricted ou Bypass de façon permanente : un script malveillant pourrait s'exécuter.",
+      "also_in": [
+        "powershell"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Set-ExecutionPolicy"
+        ]
+      },
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.unblock",
+      "name": "Unblock-File",
+      "category": "security",
+      "type": "powershell",
+      "command": "Unblock-File -Path \"<fichier>\"",
+      "short_description": "Débloque un fichier téléchargé depuis Internet.",
+      "description": "Supprime la marque « provenant d'Internet » (Zone.Identifier) qui déclenche les avertissements SmartScreen et bloque les scripts.",
+      "syntax": "Unblock-File [-Path] <String[]> [-WhatIf]",
+      "parameters": [],
+      "example": "Get-ChildItem C:\\Temp\\outils | Unblock-File",
+      "expected_result": "Aucun affichage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Ne débloquez que des fichiers dont vous connaissez la provenance.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Unblock-File"
+        ]
+      },
+      "tags": [
+        "sécurité",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sec.windowsdefender",
+      "name": "Sécurité Windows",
+      "category": "security",
+      "type": "gui",
+      "command": "windowsdefender:",
+      "short_description": "Ouvre l'application Sécurité Windows.",
+      "description": "Tableau de bord de la protection : virus et menaces, pare-feu, contrôle des applications, sécurité de l'appareil, historique de protection.",
+      "syntax": "windowsdefender:",
+      "parameters": [],
+      "example": "windowsdefender:",
+      "expected_result": "L'application Sécurité Windows s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "aliases": [
+        "defender",
+        "antivirus"
+      ],
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.secpol",
+      "name": "Stratégie de sécurité locale",
+      "category": "security",
+      "type": "gui",
+      "command": "secpol.msc",
+      "short_description": "Ouvre la Stratégie de sécurité locale.",
+      "description": "Console des stratégies de comptes, stratégies locales (audit, droits, options de sécurité), pare-feu, AppLocker. Non disponible sur Windows Famille.",
+      "syntax": "secpol.msc",
+      "parameters": [],
+      "example": "secpol.msc",
+      "expected_result": "La console s'ouvre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education"
+      ],
+      "requires": {
+        "executables": [
+          "secpol.msc"
+        ]
+      },
+      "tags": [
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sec.mrt",
+      "name": "Outil de suppression de logiciels malveillants (MRT)",
+      "category": "security",
+      "type": "gui",
+      "command": "mrt",
+      "short_description": "Lance l'Outil de suppression de logiciels malveillants de Microsoft.",
+      "description": "Outil mis à jour chaque mois par Windows Update, qui recherche des familles de logiciels malveillants répandues.",
+      "syntax": "mrt [/q] [/n] [/f[:y]]",
+      "parameters": [
+        {
+          "name": "/q",
+          "description": "Mode silencieux."
+        },
+        {
+          "name": "/n",
+          "description": "Détection seulement."
+        },
+        {
+          "name": "/f",
+          "description": "Analyse complète."
+        }
+      ],
+      "example": "mrt",
+      "expected_result": "L'assistant MRT s'ouvre (confirmation UAC).",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "mrt.exe"
+        ]
+      },
+      "aliases": [
+        "anti malware"
+      ],
+      "tags": [
+        "sécurité"
+      ]
+    }
+  ]
+}

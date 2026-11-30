@@ -1,0 +1,1185 @@
+{
+  "file_version": 1,
+  "description": "Réparation Windows : SFC, DISM, démarrage (BCD, bootrec), WinRE, restauration, Store.",
+  "commands": [
+    {
+      "id": "rep.sfc",
+      "name": "sfc /scannow",
+      "category": "repair",
+      "type": "cmd",
+      "command": "sfc /scannow",
+      "short_description": "Analyse et répare les fichiers système de Windows.",
+      "description": "Vérifie l'intégrité de tous les fichiers système protégés et remplace les versions corrompues par une copie saine (dossier WinSxS). Durée : 5 à 20 minutes. Si sfc ne peut pas tout réparer, lancez DISM /RestoreHealth puis sfc à nouveau.",
+      "syntax": "sfc [/scannow] [/verifyonly] [/scanfile=fichier] [/verifyfile=fichier] [/offwindir=dossier /offbootdir=dossier [/offlogfile=fichier]]",
+      "parameters": [
+        {
+          "name": "/scannow",
+          "description": "Analyse et répare."
+        },
+        {
+          "name": "/verifyonly",
+          "description": "Analyse sans réparer."
+        },
+        {
+          "name": "/scanfile",
+          "description": "Analyse et répare un fichier."
+        },
+        {
+          "name": "/offwindir /offbootdir",
+          "description": "Réparation hors ligne (depuis WinRE)."
+        }
+      ],
+      "example": "sfc /scannow",
+      "expected_result": "« La protection des ressources Windows n'a trouvé aucune violation d'intégrité » ou « ... a trouvé des fichiers corrompus et les a réparés ».",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Réparation sûre ; ne pas interrompre. Journal : C:\\Windows\\Logs\\CBS\\CBS.log.",
+      "also_in": [
+        "cmd",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "sfc.exe"
+        ]
+      },
+      "aliases": [
+        "réparer windows",
+        "fichiers système corrompus",
+        "system file checker"
+      ],
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.sfc-verify",
+      "name": "sfc /verifyonly",
+      "category": "repair",
+      "type": "cmd",
+      "command": "sfc /verifyonly",
+      "short_description": "Vérifie les fichiers système sans les réparer.",
+      "description": "Analyse l'intégrité des fichiers protégés et indique s'il y a des problèmes, sans rien modifier.",
+      "syntax": "sfc /verifyonly",
+      "parameters": [],
+      "example": "sfc /verifyonly",
+      "expected_result": "Résultat de la vérification.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "sfc.exe"
+        ]
+      },
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.sfc-log",
+      "name": "Résultats de sfc (CBS.log)",
+      "category": "repair",
+      "type": "cmd",
+      "command": "findstr /c:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log",
+      "short_description": "Extrait du journal CBS les lignes concernant sfc.",
+      "description": "Filtre le journal CBS.log pour n'afficher que les lignes marquées [SR] (System Repair) : fichiers vérifiés, corrompus, réparés.",
+      "syntax": "findstr /c:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log",
+      "parameters": [],
+      "example": "findstr /c:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log",
+      "expected_result": "Lignes du journal sfc.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "findstr.exe"
+        ]
+      },
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.dism-checkhealth",
+      "name": "DISM /CheckHealth",
+      "category": "repair",
+      "type": "cmd",
+      "command": "DISM /Online /Cleanup-Image /CheckHealth",
+      "short_description": "Vérifie rapidement si l'image Windows est marquée comme endommagée.",
+      "description": "Contrôle instantané : indique si une corruption a déjà été détectée. Ne lance aucune analyse approfondie ni réparation.",
+      "syntax": "DISM /Online /Cleanup-Image /CheckHealth",
+      "parameters": [
+        {
+          "name": "/Online",
+          "description": "Système en cours d'exécution."
+        }
+      ],
+      "example": "DISM /Online /Cleanup-Image /CheckHealth",
+      "expected_result": "« Aucun endommagement du magasin des composants n'a été détecté. »",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "DISM.exe"
+        ]
+      },
+      "aliases": [
+        "dism"
+      ],
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.dism-scanhealth",
+      "name": "DISM /ScanHealth",
+      "category": "repair",
+      "type": "cmd",
+      "command": "DISM /Online /Cleanup-Image /ScanHealth",
+      "short_description": "Analyse en profondeur le magasin de composants Windows.",
+      "description": "Recherche les corruptions du magasin de composants (WinSxS) — utilisé par sfc pour réparer. Durée : quelques minutes. Aucune réparation.",
+      "syntax": "DISM /Online /Cleanup-Image /ScanHealth",
+      "parameters": [],
+      "example": "DISM /Online /Cleanup-Image /ScanHealth",
+      "expected_result": "« Le magasin des composants peut être réparé » ou « Aucun endommagement... ».",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "DISM.exe"
+        ]
+      },
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.dism-restorehealth",
+      "name": "DISM /RestoreHealth",
+      "category": "repair",
+      "type": "cmd",
+      "command": "DISM /Online /Cleanup-Image /RestoreHealth",
+      "short_description": "Répare l'image Windows à l'aide de Windows Update.",
+      "description": "Répare le magasin de composants en téléchargeant les fichiers sains depuis Windows Update (Internet requis) ou depuis une source /Source:. À lancer quand sfc échoue, puis relancer sfc /scannow. Durée : 10 à 30 minutes ; la progression peut rester longtemps à 62 %.",
+      "syntax": "DISM /Online /Cleanup-Image /RestoreHealth [/Source:chemin] [/LimitAccess]",
+      "parameters": [
+        {
+          "name": "/Source:",
+          "description": "Image de référence, ex. wim:D:\\sources\\install.wim:1 ou esd:..."
+        },
+        {
+          "name": "/LimitAccess",
+          "description": "N'utilise pas Windows Update."
+        }
+      ],
+      "example": "DISM /Online /Cleanup-Image /RestoreHealth /Source:wim:D:\\sources\\install.wim:1 /LimitAccess",
+      "expected_result": "« L'opération de restauration s'est terminée correctement. »",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Réparation sûre ; ne pas interrompre. Journal : C:\\Windows\\Logs\\DISM\\dism.log.",
+      "also_in": [
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "DISM.exe"
+        ]
+      },
+      "aliases": [
+        "réparer windows",
+        "restorehealth"
+      ],
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.dism-analyze",
+      "name": "DISM /AnalyzeComponentStore",
+      "category": "repair",
+      "type": "cmd",
+      "command": "DISM /Online /Cleanup-Image /AnalyzeComponentStore",
+      "short_description": "Indique la taille réelle du dossier WinSxS et si un nettoyage est recommandé.",
+      "description": "Analyse le magasin de composants : taille réelle, sauvegardes, composants partagés, date du dernier nettoyage et recommandation.",
+      "syntax": "DISM /Online /Cleanup-Image /AnalyzeComponentStore",
+      "parameters": [],
+      "example": "DISM /Online /Cleanup-Image /AnalyzeComponentStore",
+      "expected_result": "Taille du magasin des composants... Nettoyage du magasin des composants recommandé : Oui/Non.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks"
+      ],
+      "requires": {
+        "executables": [
+          "DISM.exe"
+        ]
+      },
+      "aliases": [
+        "winsxs"
+      ],
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.dism-cleanup",
+      "name": "DISM /StartComponentCleanup",
+      "category": "repair",
+      "type": "cmd",
+      "command": "DISM /Online /Cleanup-Image /StartComponentCleanup",
+      "short_description": "Nettoie les anciennes versions des composants Windows (libère de l'espace).",
+      "description": "Supprime les versions remplacées des composants mis à jour. Avec /ResetBase, plus aucune mise à jour installée ne pourra être désinstallée.",
+      "syntax": "DISM /Online /Cleanup-Image /StartComponentCleanup [/ResetBase]",
+      "parameters": [
+        {
+          "name": "/ResetBase",
+          "description": "Rend les mises à jour actuelles permanentes."
+        }
+      ],
+      "example": "DISM /Online /Cleanup-Image /StartComponentCleanup",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les anciennes versions supprimées ne permettent plus de revenir en arrière sur certaines mises à jour.",
+      "also_in": [
+        "disks"
+      ],
+      "requires": {
+        "executables": [
+          "DISM.exe"
+        ]
+      },
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.dism-packages",
+      "name": "DISM /Get-Packages",
+      "category": "repair",
+      "type": "cmd",
+      "command": "DISM /Online /Get-Packages /Format:Table",
+      "short_description": "Liste les paquets (mises à jour) installés dans Windows.",
+      "description": "Affiche l'identité, l'état et la date d'installation des paquets : utile pour identifier une mise à jour problématique.",
+      "syntax": "DISM /Online /Get-Packages [/Format:Table]",
+      "parameters": [],
+      "example": "DISM /Online /Get-Packages /Format:Table",
+      "expected_result": "Tableau Identité / État / Type / Heure d'installation.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "DISM.exe"
+        ]
+      },
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.dism-drivers",
+      "name": "DISM /Get-Drivers",
+      "category": "repair",
+      "type": "cmd",
+      "command": "DISM /Online /Get-Drivers /Format:Table",
+      "short_description": "Liste les pilotes tiers installés (DISM).",
+      "description": "Affiche les pilotes non fournis avec Windows : nom publié (oemXX.inf), fournisseur, classe, date, version.",
+      "syntax": "DISM /Online /Get-Drivers [/All] [/Format:Table]",
+      "parameters": [
+        {
+          "name": "/All",
+          "description": "Inclut les pilotes intégrés à Windows."
+        }
+      ],
+      "example": "DISM /Online /Get-Drivers /Format:Table",
+      "expected_result": "Tableau Nom publié / Nom de fichier d'origine / Fournisseur / Classe / Date / Version.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "drivers"
+      ],
+      "requires": {
+        "executables": [
+          "DISM.exe"
+        ]
+      },
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.dism-export-drivers",
+      "name": "DISM /Export-Driver",
+      "category": "repair",
+      "type": "cmd",
+      "command": "DISM /Online /Export-Driver /Destination:\"<dossier>\"",
+      "short_description": "Sauvegarde tous les pilotes tiers dans un dossier.",
+      "description": "Copie tous les pilotes tiers installés pour les réinstaller après une réinstallation de Windows (pnputil /add-driver *.inf /subdirs /install).",
+      "syntax": "DISM /Online /Export-Driver /Destination:dossier",
+      "parameters": [
+        {
+          "name": "/Destination",
+          "description": "Dossier existant."
+        }
+      ],
+      "example": "DISM /Online /Export-Driver /Destination:D:\\SauvegardePilotes",
+      "expected_result": "Exportation de x sur y... L'opération a réussi.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Copie seulement des fichiers.",
+      "also_in": [
+        "drivers"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "DISM.exe"
+        ]
+      },
+      "aliases": [
+        "sauvegarde pilotes"
+      ],
+      "tags": [
+        "réparation",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "rep.chkdsk-spotfix",
+      "name": "chkdsk /spotfix",
+      "category": "repair",
+      "type": "cmd",
+      "command": "chkdsk <lecteur:> /spotfix",
+      "short_description": "Corrige rapidement les erreurs NTFS détectées par chkdsk /scan.",
+      "description": "Applique en quelques secondes les corrections mises en file d'attente par l'analyse en ligne (démontage bref du volume).",
+      "syntax": "chkdsk volume /spotfix",
+      "parameters": [],
+      "example": "chkdsk D: /spotfix",
+      "expected_result": "Rapport de correction.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Le volume est démonté brièvement ; sur C:, la correction a lieu au redémarrage.",
+      "also_in": [
+        "disks"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "chkdsk.exe"
+        ]
+      },
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.bcdedit-enum",
+      "name": "bcdedit /enum",
+      "category": "repair",
+      "type": "cmd",
+      "command": "bcdedit /enum",
+      "short_description": "Affiche la configuration de démarrage (BCD).",
+      "description": "Liste le gestionnaire de démarrage et les entrées de chargement de Windows : périphérique, chemin, options (safeboot, timeout...). « bcdedit /enum all » affiche toutes les entrées.",
+      "syntax": "bcdedit [/store fichier] /enum [{all | bootmgr | osloader | firmware | identifiant}] [/v]",
+      "parameters": [
+        {
+          "name": "all",
+          "description": "Toutes les entrées."
+        },
+        {
+          "name": "/v",
+          "description": "Identifiants complets (GUID)."
+        },
+        {
+          "name": "firmware",
+          "description": "Entrées du firmware UEFI."
+        }
+      ],
+      "example": "bcdedit /enum all",
+      "expected_result": "Gestionnaire de démarrage Windows / Chargeur de démarrage Windows...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "bcdedit.exe"
+        ]
+      },
+      "aliases": [
+        "démarrage",
+        "bcd",
+        "boot"
+      ],
+      "tags": [
+        "réparation",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "rep.bcdedit-safeboot",
+      "name": "bcdedit safeboot (mode sans échec)",
+      "category": "repair",
+      "type": "cmd",
+      "command": "bcdedit /set {current} safeboot minimal",
+      "short_description": "Programme le démarrage en mode sans échec au prochain redémarrage.",
+      "description": "Le PC redémarrera en mode sans échec tant que l'option n'est pas retirée avec « bcdedit /deletevalue {current} safeboot ». Variantes : safeboot network (avec réseau).",
+      "syntax": "bcdedit /set {current} safeboot {minimal | network | alternateshell}\nbcdedit /deletevalue {current} safeboot",
+      "parameters": [
+        {
+          "name": "minimal",
+          "description": "Mode sans échec."
+        },
+        {
+          "name": "network",
+          "description": "Avec prise en charge réseau."
+        },
+        {
+          "name": "/deletevalue",
+          "description": "Retour au démarrage normal."
+        }
+      ],
+      "example": "bcdedit /set {current} safeboot network",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Le PC restera en mode sans échec à chaque démarrage tant que vous n'exécutez pas « bcdedit /deletevalue {current} safeboot ». Avec BitLocker, la clé de récupération peut être demandée.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "bcdedit.exe"
+        ]
+      },
+      "aliases": [
+        "mode sans échec"
+      ],
+      "tags": [
+        "réparation",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "rep.bcdedit-normal",
+      "name": "bcdedit (retour au démarrage normal)",
+      "category": "repair",
+      "type": "cmd",
+      "command": "bcdedit /deletevalue {current} safeboot",
+      "short_description": "Annule le démarrage forcé en mode sans échec.",
+      "description": "Supprime l'option safeboot : le PC redémarrera normalement.",
+      "syntax": "bcdedit /deletevalue {current} safeboot",
+      "parameters": [],
+      "example": "bcdedit /deletevalue {current} safeboot",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Modifie la configuration de démarrage ; sans danger si safeboot avait été ajouté volontairement.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "bcdedit.exe"
+        ]
+      },
+      "tags": [
+        "réparation",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "rep.bcdedit-export",
+      "name": "bcdedit /export",
+      "category": "repair",
+      "type": "cmd",
+      "command": "bcdedit /export \"<fichier>\"",
+      "short_description": "Sauvegarde la configuration de démarrage (BCD).",
+      "description": "Exporte le magasin BCD dans un fichier, restaurable avec bcdedit /import en cas de problème de démarrage.",
+      "syntax": "bcdedit /export fichier",
+      "parameters": [],
+      "example": "bcdedit /export C:\\Temp\\bcd-sauvegarde",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un fichier de sauvegarde.",
+      "also_in": [
+        "system"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "bcdedit.exe"
+        ]
+      },
+      "tags": [
+        "réparation",
+        "démarrage",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "rep.bcdboot",
+      "name": "bcdboot",
+      "category": "repair",
+      "type": "cmd",
+      "command": "bcdboot C:\\Windows /s <lettre de la partition EFI>: /f UEFI",
+      "short_description": "Recrée les fichiers de démarrage de Windows sur la partition système.",
+      "description": "Copie les fichiers de démarrage et recrée le magasin BCD. Utilisé pour réparer un démarrage UEFI cassé (la partition EFI doit être montée, ex. mountvol S: /s). Habituellement exécuté depuis WinRE.",
+      "syntax": "bcdboot dossier_windows [/l langue] [/s lettre] [/f {UEFI | BIOS | ALL}] [/v] [/m [{GUID}]] [/addlast] [/p] [/c]",
+      "parameters": [
+        {
+          "name": "dossier_windows",
+          "description": "Dossier Windows (C:\\Windows, ou autre lettre dans WinRE)."
+        },
+        {
+          "name": "/s",
+          "description": "Lettre de la partition système (EFI)."
+        },
+        {
+          "name": "/f",
+          "description": "UEFI, BIOS ou ALL."
+        },
+        {
+          "name": "/l",
+          "description": "Langue du gestionnaire de démarrage (fr-fr)."
+        },
+        {
+          "name": "/v",
+          "description": "Mode détaillé."
+        }
+      ],
+      "example": "bcdboot C:\\Windows /s S: /f UEFI /l fr-fr",
+      "expected_result": "Fichiers de démarrage créés.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Écrase la configuration de démarrage. Une mauvaise lettre peut rendre un autre système non démarrable. Sauvegardez le BCD avant (bcdedit /export).",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "bcdboot.exe"
+        ]
+      },
+      "aliases": [
+        "réparer démarrage",
+        "efi"
+      ],
+      "tags": [
+        "réparation",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "rep.bootrec-fixmbr",
+      "name": "bootrec /fixmbr",
+      "category": "repair",
+      "type": "cmd",
+      "command": "bootrec /fixmbr",
+      "short_description": "Réécrit le MBR (secteur de démarrage principal) du disque système.",
+      "description": "Écrit un nouveau code MBR compatible Windows sans toucher à la table des partitions (systèmes BIOS/MBR). Disponible uniquement dans l'invite de commandes de l'environnement de récupération (WinRE) : Paramètres > Récupération > Démarrage avancé > Dépannage > Options avancées > Invite de commandes.",
+      "syntax": "bootrec {/fixmbr | /fixboot | /scanos | /rebuildbcd}",
+      "parameters": [
+        {
+          "name": "/fixmbr",
+          "description": "Réécrit le MBR (secteur de démarrage principal) du disque système."
+        }
+      ],
+      "example": "bootrec /fixmbr",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Modifie le démarrage : une erreur peut rendre Windows (ou un autre système en double démarrage) non démarrable.",
+      "environment": "winre",
+      "requires": {
+        "executables": [
+          "bootrec.exe"
+        ]
+      },
+      "aliases": [
+        "réparer démarrage",
+        "mbr"
+      ],
+      "tags": [
+        "réparation",
+        "démarrage",
+        "winre"
+      ]
+    },
+    {
+      "id": "rep.bootrec-fixboot",
+      "name": "bootrec /fixboot",
+      "category": "repair",
+      "type": "cmd",
+      "command": "bootrec /fixboot",
+      "short_description": "Écrit un nouveau secteur de démarrage sur la partition système.",
+      "description": "Réécrit le secteur de démarrage de la partition système (Accès refusé fréquent sur UEFI : utilisez alors bcdboot). Disponible uniquement dans l'invite de commandes de l'environnement de récupération (WinRE) : Paramètres > Récupération > Démarrage avancé > Dépannage > Options avancées > Invite de commandes.",
+      "syntax": "bootrec {/fixmbr | /fixboot | /scanos | /rebuildbcd}",
+      "parameters": [
+        {
+          "name": "/fixboot",
+          "description": "Écrit un nouveau secteur de démarrage sur la partition système."
+        }
+      ],
+      "example": "bootrec /fixboot",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Modifie le démarrage : une erreur peut rendre Windows (ou un autre système en double démarrage) non démarrable.",
+      "environment": "winre",
+      "requires": {
+        "executables": [
+          "bootrec.exe"
+        ]
+      },
+      "aliases": [
+        "réparer démarrage",
+        "mbr"
+      ],
+      "tags": [
+        "réparation",
+        "démarrage",
+        "winre"
+      ]
+    },
+    {
+      "id": "rep.bootrec-scanos",
+      "name": "bootrec /scanos",
+      "category": "repair",
+      "type": "cmd",
+      "command": "bootrec /scanos",
+      "short_description": "Recherche les installations de Windows présentes sur les disques.",
+      "description": "Analyse les disques pour trouver les installations Windows absentes du BCD (sans rien modifier). Disponible uniquement dans l'invite de commandes de l'environnement de récupération (WinRE) : Paramètres > Récupération > Démarrage avancé > Dépannage > Options avancées > Invite de commandes.",
+      "syntax": "bootrec {/fixmbr | /fixboot | /scanos | /rebuildbcd}",
+      "parameters": [
+        {
+          "name": "/scanos",
+          "description": "Recherche les installations de Windows présentes sur les disques."
+        }
+      ],
+      "example": "bootrec /scanos",
+      "expected_result": "Nombre total d'installations Windows identifiées : 1",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "environment": "winre",
+      "requires": {
+        "executables": [
+          "bootrec.exe"
+        ]
+      },
+      "aliases": [
+        "réparer démarrage",
+        "mbr"
+      ],
+      "tags": [
+        "réparation",
+        "démarrage",
+        "winre"
+      ]
+    },
+    {
+      "id": "rep.bootrec-rebuildbcd",
+      "name": "bootrec /rebuildbcd",
+      "category": "repair",
+      "type": "cmd",
+      "command": "bootrec /rebuildbcd",
+      "short_description": "Reconstruit le magasin de configuration de démarrage (BCD).",
+      "description": "Recherche les installations de Windows et propose de les ajouter au BCD. Disponible uniquement dans l'invite de commandes de l'environnement de récupération (WinRE) : Paramètres > Récupération > Démarrage avancé > Dépannage > Options avancées > Invite de commandes.",
+      "syntax": "bootrec {/fixmbr | /fixboot | /scanos | /rebuildbcd}",
+      "parameters": [
+        {
+          "name": "/rebuildbcd",
+          "description": "Reconstruit le magasin de configuration de démarrage (BCD)."
+        }
+      ],
+      "example": "bootrec /rebuildbcd",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Modifie le démarrage : une erreur peut rendre Windows (ou un autre système en double démarrage) non démarrable.",
+      "environment": "winre",
+      "requires": {
+        "executables": [
+          "bootrec.exe"
+        ]
+      },
+      "aliases": [
+        "réparer démarrage",
+        "mbr"
+      ],
+      "tags": [
+        "réparation",
+        "démarrage",
+        "winre"
+      ]
+    },
+    {
+      "id": "rep.reagentc",
+      "name": "reagentc /info",
+      "category": "repair",
+      "type": "cmd",
+      "command": "reagentc /info",
+      "short_description": "Indique si l'environnement de récupération Windows (WinRE) est activé.",
+      "description": "Affiche l'état de WinRE, son emplacement (partition de récupération) et sa version. « reagentc /enable » le réactive.",
+      "syntax": "reagentc {/info | /enable | /disable | /boottore | /setreimage /path chemin}",
+      "parameters": [
+        {
+          "name": "/info",
+          "description": "État."
+        },
+        {
+          "name": "/enable",
+          "description": "Active WinRE."
+        },
+        {
+          "name": "/disable",
+          "description": "Désactive WinRE."
+        },
+        {
+          "name": "/boottore",
+          "description": "Démarre dans WinRE au prochain redémarrage."
+        }
+      ],
+      "example": "reagentc /info",
+      "expected_result": "État de l'environnement de récupération Windows : Enabled.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "reagentc.exe"
+        ]
+      },
+      "aliases": [
+        "winre",
+        "récupération"
+      ],
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.reagentc-boottore",
+      "name": "reagentc /boottore",
+      "category": "repair",
+      "type": "cmd",
+      "command": "reagentc /boottore",
+      "short_description": "Démarre dans l'environnement de récupération au prochain redémarrage.",
+      "description": "Programme un démarrage unique dans WinRE (le redémarrage doit être fait ensuite).",
+      "syntax": "reagentc /boottore",
+      "parameters": [],
+      "example": "reagentc /boottore",
+      "expected_result": "Opération réussie.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Au prochain redémarrage, Windows ouvrira WinRE au lieu du bureau.",
+      "requires": {
+        "executables": [
+          "reagentc.exe"
+        ]
+      },
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.rstrui",
+      "name": "Restauration du système",
+      "category": "repair",
+      "type": "gui",
+      "command": "rstrui",
+      "short_description": "Ouvre l'assistant de Restauration du système.",
+      "description": "Ramène les fichiers système, pilotes et programmes à l'état d'un point de restauration antérieur (vos documents ne sont pas touchés).",
+      "syntax": "rstrui",
+      "parameters": [],
+      "example": "rstrui",
+      "expected_result": "L'assistant de restauration s'ouvre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "rstrui.exe"
+        ]
+      },
+      "aliases": [
+        "point de restauration",
+        "restaurer"
+      ],
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.restorepoint-list",
+      "name": "Get-ComputerRestorePoint",
+      "category": "repair",
+      "type": "powershell",
+      "command": "Get-ComputerRestorePoint",
+      "short_description": "Liste les points de restauration existants.",
+      "description": "Affiche les points de restauration (date, description, type).",
+      "syntax": "Get-ComputerRestorePoint [[-RestorePoint] <Int32[]>]",
+      "parameters": [],
+      "example": "Get-ComputerRestorePoint",
+      "expected_result": "CreationTime / Description / SequenceNumber / EventType.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-ComputerRestorePoint"
+        ]
+      },
+      "tags": [
+        "réparation",
+        "powershell"
+      ]
+    },
+    {
+      "id": "rep.restorepoint-create",
+      "name": "Checkpoint-Computer",
+      "category": "repair",
+      "type": "powershell",
+      "command": "Checkpoint-Computer -Description \"<description>\" -RestorePointType MODIFY_SETTINGS",
+      "short_description": "Crée un point de restauration.",
+      "description": "Crée un point de restauration système (la protection du système doit être activée sur C:). Windows limite à un point par 24 h par défaut.",
+      "syntax": "Checkpoint-Computer [-Description] <String> [[-RestorePointType] {APPLICATION_INSTALL | APPLICATION_UNINSTALL | DEVICE_DRIVER_INSTALL | MODIFY_SETTINGS | CANCELLED_OPERATION}]",
+      "parameters": [
+        {
+          "name": "-Description",
+          "description": "Nom du point."
+        },
+        {
+          "name": "-RestorePointType",
+          "description": "Type de point."
+        }
+      ],
+      "example": "Checkpoint-Computer -Description \"Avant modification\" -RestorePointType MODIFY_SETTINGS",
+      "expected_result": "Progression puis aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Utilise de l'espace disque réservé à la protection du système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Checkpoint-Computer"
+        ]
+      },
+      "aliases": [
+        "point de restauration"
+      ],
+      "tags": [
+        "réparation",
+        "powershell",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "rep.systempropertiesprotection",
+      "name": "Protection du système",
+      "category": "repair",
+      "type": "gui",
+      "command": "SystemPropertiesProtection",
+      "short_description": "Ouvre l'onglet Protection du système (activer, créer des points de restauration).",
+      "description": "Permet d'activer la protection du système par disque, de régler l'espace utilisé et de créer un point de restauration.",
+      "syntax": "SystemPropertiesProtection",
+      "parameters": [],
+      "example": "SystemPropertiesProtection",
+      "expected_result": "La fenêtre Propriétés système s'ouvre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "SystemPropertiesProtection.exe"
+        ]
+      },
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.wsreset",
+      "name": "wsreset",
+      "category": "repair",
+      "type": "cmd",
+      "command": "wsreset",
+      "short_description": "Réinitialise le cache du Microsoft Store.",
+      "description": "Vide le cache du Store sans supprimer les applications ; le Store s'ouvre à la fin. Corrige des téléchargements bloqués.",
+      "syntax": "wsreset [-i]",
+      "parameters": [
+        {
+          "name": "-i",
+          "description": "Réinstalle le Microsoft Store s'il est absent (Windows 11)."
+        }
+      ],
+      "example": "wsreset",
+      "expected_result": "Le Store s'ouvre après quelques secondes.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Sans danger pour les applications installées.",
+      "requires": {
+        "executables": [
+          "wsreset.exe"
+        ]
+      },
+      "aliases": [
+        "microsoft store"
+      ],
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.appx-reregister",
+      "name": "Réenregistrer les applications du Store",
+      "category": "repair",
+      "type": "powershell",
+      "command": "Get-AppxPackage -AllUsers | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" -ErrorAction SilentlyContinue }",
+      "short_description": "Réenregistre toutes les applications intégrées (menu Démarrer, Paramètres, Store qui ne s'ouvrent plus).",
+      "description": "Réinscrit chaque application moderne à partir de son manifeste. Long ; des erreurs pour certaines applications en cours d'utilisation sont normales.",
+      "syntax": "Get-AppxPackage -AllUsers | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register ... }",
+      "parameters": [],
+      "example": "Get-AppxPackage *WindowsStore* | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register \"$($_.InstallLocation)\\AppXManifest.xml\" }",
+      "expected_result": "Messages de progression.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Peut réinitialiser certaines données d'applications.",
+      "requires": {
+        "ps_commands": [
+          "Get-AppxPackage",
+          "Add-AppxPackage"
+        ]
+      },
+      "tags": [
+        "réparation",
+        "powershell"
+      ]
+    },
+    {
+      "id": "rep.msdt-legacy",
+      "name": "Utilitaires de résolution des problèmes",
+      "category": "repair",
+      "type": "gui",
+      "command": "ms-settings:troubleshoot",
+      "short_description": "Ouvre la page Résolution des problèmes des Paramètres.",
+      "description": "Accès aux utilitaires de résolution des problèmes (réseau, audio, Windows Update, imprimante...).",
+      "syntax": "ms-settings:troubleshoot",
+      "parameters": [],
+      "example": "ms-settings:troubleshoot",
+      "expected_result": "La page Résolution des problèmes s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools",
+        "diagnostics"
+      ],
+      "aliases": [
+        "dépanner",
+        "résolution des problèmes"
+      ],
+      "tags": [
+        "réparation"
+      ]
+    },
+    {
+      "id": "rep.reset-pc",
+      "name": "Réinitialiser ce PC",
+      "category": "repair",
+      "type": "gui",
+      "command": "systemreset",
+      "short_description": "Ouvre l'assistant « Réinitialiser ce PC » (réinstallation de Windows).",
+      "description": "Permet de réinstaller Windows en conservant ou non vos fichiers personnels. Les applications installées sont supprimées dans tous les cas.",
+      "syntax": "systemreset [-factoryreset | -cleanpc]",
+      "parameters": [
+        {
+          "name": "-factoryreset",
+          "description": "Assistant de réinitialisation."
+        },
+        {
+          "name": "-cleanpc",
+          "description": "Nouveau départ (supprime les applications tierces)."
+        }
+      ],
+      "example": "systemreset",
+      "expected_result": "L'assistant s'ouvre (rien n'est effacé avant validation dans l'assistant).",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Ouvre seulement l'assistant ; la réinitialisation elle-même supprime toutes les applications et éventuellement vos fichiers.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "systemreset.exe"
+        ]
+      },
+      "aliases": [
+        "réinstaller windows",
+        "remise à zéro"
+      ],
+      "tags": [
+        "réparation"
+      ]
+    }
+  ]
+}

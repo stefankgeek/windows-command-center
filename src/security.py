@@ -94,7 +94,7 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
     (_D, r"\bcipher(\.exe)?\b.*\s/w"),
     (_D, r"\bbcdedit(\.exe)?\b.*\s/(delete|deletevalue|set|import|createstore|default|bootsequence)\b"),
     (_D, r"\bbcdboot\b"),
-    (_D, r"\bbootrec\b"),
+    (_D, r"\bbootrec(\.exe)?\b.*/(fixmbr|fixboot|rebuildbcd)\b"),
     (_D, r"\bbootsect\b"),
     (_D, r"\bvssadmin\b.*\b(delete|resize)\b"),
     (_D, r"\bwmic\b.*\bshadowcopy\b.*\bdelete\b"),
