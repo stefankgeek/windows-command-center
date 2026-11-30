@@ -130,6 +130,26 @@ def test_search_repair_windows(window):
     assert window.stack.currentWidget() is not window.search_page
 
 
+def test_filter_menu_without_search_text(window, catalog):
+    """Choisir CMD / PowerShell / Administration... dans le menu affiche les commandes, même sans texte."""
+    window.show_category("network")
+    assert window.search.text() == ""
+    expected = {"cmd": lambda c: c.type in ("cmd", "diskpart"), "powershell": lambda c: c.type == "powershell",
+                "admin": lambda c: c.privilege == "admin"}
+    for filter_id, check in expected.items():
+        window.search_filter.setCurrentIndex(window.search_filter.findData(filter_id))
+        assert window.stack.currentWidget() is window.search_page
+        cards = window.search_page.grid.cards
+        assert len(cards) == sum(1 for c in catalog.all() if check(c)) > 0
+        assert all(check(c.cmd) for c in cards)
+    window.search_filter.setCurrentIndex(window.search_filter.findData("all"))   # retour à la page
+    assert window.stack.currentWidget() is window.page("network")
+    window.search_filter.setCurrentIndex(window.search_filter.findData("security"))
+    window.show_category("disks")                                                # clic dans la barre latérale
+    assert window.stack.currentWidget() is window.page("disks")
+    assert window.search_filter.currentData() == "all"
+
+
 def test_execute_information_command(qtbot, window, catalog, calls):
     run_and_wait(qtbot, window, lambda: window.execute_command(catalog.get("cmd.ver")))
     assert "Windows" in window.terminal.output.toPlainText()
