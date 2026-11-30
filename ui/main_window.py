@@ -37,7 +37,7 @@ class MainWindow(QMainWindow):
         self._pages: dict[str, QWidget] = {}
         self._detail: CommandDetailDialog | None = None
         self.setWindowTitle(f"{APP_DISPLAY_NAME} {__version__}" + (" — Administrateur" if self.sysinfo.is_admin else ""))
-        self.setWindowIcon(theme.category_icon("cmd", theme.ACCENT))
+        self.setWindowIcon(theme.app_icon())
         self.setMinimumSize(QSize(980, 640))
         self._build()
         self._connect_detector()
