@@ -40,6 +40,8 @@ I, ST, S, D = RiskLevel.INFORMATION, RiskLevel.STANDARD, RiskLevel.SENSITIVE, Ri
     ("net start", I),                              # liste des services démarrés
     ("net start Spooler", S),
     ("start \"\" notepad.exe", ST),
+    ("Get-CimInstance -Query \"SELECT * FROM Win32_Process WHERE WorkingSetSize > 100\"", I),
+    ("ipconfig /all > \"C:\\Temp\\ip.txt\"", ST),
 ])
 def test_classification(text, level):
     assert classify_text(text) == level
