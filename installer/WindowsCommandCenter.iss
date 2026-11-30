@@ -79,13 +79,15 @@ const
   AppExeName = '{#AppExe}';
   UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F0B7C52-3C1E-4C3B-9E6A-1D2C3B4A5E60}_is1';
 
-{ Vrai si au moins un processus « Windows Command Center.exe » tourne (tous utilisateurs). }
+{ Vrai si au moins un processus « Windows Command Center.exe » tourne (tous utilisateurs).
+  Format CSV obligatoire : en tableau, tasklist tronque les noms à 25 caractères
+  (« Windows Command Center.ex »). }
 function IsAppRunning(): Boolean;
 var
   ResultCode: Integer;
 begin
   Result := Exec(ExpandConstant('{cmd}'),
-    '/C tasklist /FI "IMAGENAME eq ' + AppExeName + '" /NH | find /I "' + AppExeName + '" >nul',
+    '/C tasklist /FI "IMAGENAME eq ' + AppExeName + '" /FO CSV /NH | find /I "' + AppExeName + '" >nul',
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode) and (ResultCode = 0);
 end;
 
