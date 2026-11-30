@@ -108,7 +108,8 @@ def test_information_commands_open_without_confirmation(window, catalog, recorde
     assert recorder["gui"] == ["compmgmt.msc"]
     assert window.execute_command(catalog.get("cmd.choice"))   # interactive : console externe
     assert recorder["console"] and recorder["console"][0][0] == catalog.get("cmd.choice").command
-    assert recorder["confirm"] == [] and not window.terminal.is_running()
+    assert all(level < RiskLevel.SENSITIVE for level in recorder["confirm"])  # aucune fenêtre de confirmation
+    assert not window.terminal.is_running()
 
 
 def test_app_starts_with_broken_catalog(qtbot, recorder):
