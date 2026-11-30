@@ -22,10 +22,10 @@ class ConfirmDialog(QDialog):
     """Confirmation avant exécution. Destructif : il faut taper le mot demandé."""
 
     def __init__(self, command_text: str, level: RiskLevel, title: str = "", risks: str = "",
-                 parent: QWidget | None = None) -> None:
+                 parent: QWidget | None = None, word: str | None = None) -> None:
         super().__init__(parent)
         self.level = level
-        self.word = confirmation_word(command_text)
+        self.word = (word or confirmation_word(command_text)).upper()
         self.setWindowTitle("Confirmation requise")
         self.setMinimumWidth(560)
         lay = QVBoxLayout(self)
