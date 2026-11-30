@@ -37,6 +37,9 @@ I, ST, S, D = RiskLevel.INFORMATION, RiskLevel.STANDARD, RiskLevel.SENSITIVE, Ri
     ("type \"<fichier>\"", I),                     # paramètre à remplacer, pas une redirection
     ("sort < entree.txt > sortie.txt", ST),        # vraie redirection
     ("sc stop <NomService>", S),
+    ("net start", I),                              # liste des services démarrés
+    ("net start Spooler", S),
+    ("start \"\" notepad.exe", ST),
 ])
 def test_classification(text, level):
     assert classify_text(text) == level
