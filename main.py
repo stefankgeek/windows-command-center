@@ -72,9 +72,11 @@ def main() -> int:
     app.setApplicationName(APP_NAME)   # (pas de setApplicationDisplayName : Qt l'ajouterait au titre)
     app.setApplicationVersion(__version__)
     try:
-        # Identifiant propre à l'application : icône correcte dans la barre des tâches.
         import ctypes
+        # Identifiant propre à l'application : icône correcte dans la barre des tâches.
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(f"WindowsCommandCenter.{__version__}")
+        # Signale à l'installateur (AppMutex) que le programme est ouvert. Libéré à la fin du processus.
+        app._wcc_mutex = ctypes.windll.kernel32.CreateMutexW(None, False, "WindowsCommandCenterRunning")
     except (AttributeError, OSError):
         pass
 
