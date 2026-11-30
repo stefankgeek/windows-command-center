@@ -1,6 +1,8 @@
 """Composants réutilisables : disposition fluide, badges, cartes de commande, tuiles."""
 from __future__ import annotations
 
+import html
+
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
 from PySide6.QtWidgets import (QFrame, QHBoxLayout, QLabel, QLayout, QMenu, QScrollArea, QSizePolicy,
                                QVBoxLayout, QWidget)
