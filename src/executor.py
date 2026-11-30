@@ -78,10 +78,10 @@ class StreamDecoder:
             return ""
         if self.mode is None and self._looks_utf16(self._pending + data):
             self.mode = "utf-16-le"
-            self._u16 = codecs.getincrementaldecoder("utf-16")(errors="replace")
+            self._u16 = codecs.getincrementaldecoder("utf-16-le")(errors="replace")
         if self.mode == "utf-16-le":
             data, self._pending = self._pending + data, b""
-            return self._u16.decode(data)  # type: ignore[union-attr]
+            return self._u16.decode(data).lstrip("﻿")  # type: ignore[union-attr]
         if self.mode not in (None, "utf-8"):
             return (self._pending + data).decode(self.mode, errors="replace")
 
