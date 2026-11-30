@@ -75,6 +75,22 @@ def test_every_graphical_tool_resolves_to_a_program(catalog):
     assert not missing, missing
 
 
+def test_quick_access_targets_exist_and_avoid_bare_cpl():
+    """Un .cpl lancé directement échoue si son association est absente : toujours passer par control."""
+    from ui.pages import QUICK_ACCESS
+    for _name, target, _glyph in QUICK_ACCESS:
+        if target.startswith("__"):
+            continue
+        program, params = split_program(target)
+        assert not program.lower().endswith(".cpl"), target
+        assert find_executable(program), target
+        for p in params.split():
+            if p.lower().endswith((".cpl", ".msc")):
+                assert find_executable(p), target
+    graphical = [c for c in load_catalog(paths.data_dir()).all() if c.type == "gui"]
+    assert not [c.id for c in graphical if split_program(c.command)[0].lower().endswith(".cpl")]
+
+
 def test_no_sensitive_command_runs_without_confirmation(window, catalog, recorder):
     risky = [c for c in catalog.all() if c.effective_risk >= RiskLevel.SENSITIVE and not c.needs_input]
     assert len(risky) > 40
