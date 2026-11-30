@@ -101,6 +101,7 @@ class Command:
             risks=d["risks"],
             also_in=list(d.get("also_in", [])),
             needs_input=bool(d.get("needs_input", False)),
+            interactive=bool(d.get("interactive", False)),
             editions=list(d.get("editions", [])),
             optional_feature=d.get("optional_feature", ""),
             environment=d.get("environment", "windows"),
