@@ -76,6 +76,15 @@ class FlowLayout(QLayout):
         return y + line_height - rect.y() + m.bottom()
 
 
+def shorten(text: str, limit: int) -> str:
+    """Coupe un texte trop long au dernier mot entier et ajoute « … »."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:")
+    return cut + "…"
+
+
 def rgba(hex_color: str, alpha: float) -> str:
     """« #rrggbb » + opacité → « rgba(r, g, b, a) » (Qt lit #aarrggbb, pas #rrggbbaa)."""
     h = hex_color.lstrip("#")
