@@ -8,3 +8,9 @@
 | 3 | Interface PySide6 complète | ⏳ À faire |
 | 4 | Tests (catalogue, UI, commandes réelles en lecture seule) | ⏳ À faire |
 | 5 | Build EXE, icône, README, scripts | ⏳ À faire |
+
+## Notes pour l'étape 3 (interface)
+- `needs_input` : la commande contient des `<paramètres>` → l'envoyer dans le terminal pour édition, jamais l'exécuter telle quelle.
+- `interactive` : la commande attend une saisie clavier → proposer « Ouvrir dans une console » (fenêtre cmd/PowerShell externe).
+- Recherche : utiliser `data/synonyms.json` (clés sans accents, en minuscules).
+- Commandes Wi-Fi : sur un PC sans Wi-Fi, netsh renvoie « wlansvc n'est pas en cours d'exécution » (message affiché tel quel).
