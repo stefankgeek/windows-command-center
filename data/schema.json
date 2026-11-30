@@ -32,6 +32,7 @@
         "type": {"enum": ["cmd", "powershell", "gui", "diskpart"]},
         "command": {"$ref": "#/$defs/text"},
         "needs_input": {"type": "boolean"},
+        "interactive": {"type": "boolean"},
         "short_description": {"$ref": "#/$defs/text"},
         "description": {"$ref": "#/$defs/text"},
         "syntax": {"$ref": "#/$defs/text"},
