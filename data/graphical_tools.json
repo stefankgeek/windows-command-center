@@ -1,0 +1,2910 @@
+{
+  "file_version": 1,
+  "description": "Outils graphiques : consoles MMC, panneaux de configuration, outils d'administration, pages des Paramètres.",
+  "commands": [
+    {
+      "id": "gui.compmgmt",
+      "name": "Gestion de l'ordinateur",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "compmgmt.msc",
+      "short_description": "Ouvre la Gestion de l'ordinateur (outils système, stockage, services).",
+      "description": "Console regroupant le Planificateur de tâches, l'Observateur d'événements, les dossiers partagés, les utilisateurs locaux, les performances, le Gestionnaire de périphériques, la Gestion des disques et les services.",
+      "syntax": "compmgmt.msc",
+      "parameters": [],
+      "example": "compmgmt.msc",
+      "expected_result": "« Gestion de l'ordinateur » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "compmgmt.msc"
+        ]
+      },
+      "aliases": [
+        "gestion de l'ordinateur"
+      ],
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.gpedit",
+      "name": "Éditeur de stratégie de groupe locale",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "gpedit.msc",
+      "short_description": "Ouvre l'Éditeur de stratégie de groupe locale.",
+      "description": "Configure les stratégies de l'ordinateur et de l'utilisateur (modèles d'administration, sécurité, scripts). Non disponible sur Windows Famille.",
+      "syntax": "gpedit.msc",
+      "parameters": [],
+      "example": "gpedit.msc",
+      "expected_result": "« Éditeur de stratégie de groupe locale » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security",
+        "system"
+      ],
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education"
+      ],
+      "requires": {
+        "executables": [
+          "gpedit.msc"
+        ]
+      },
+      "aliases": [
+        "gpedit",
+        "stratégie de groupe"
+      ],
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.rsop",
+      "name": "Jeu de stratégie résultant",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "rsop.msc",
+      "short_description": "Affiche les stratégies de groupe réellement appliquées (RSoP).",
+      "description": "Console en lecture des paramètres de stratégie effectifs pour l'utilisateur et l'ordinateur. Non disponible sur Windows Famille.",
+      "syntax": "rsop.msc",
+      "parameters": [],
+      "example": "rsop.msc",
+      "expected_result": "« Jeu de stratégie résultant » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education"
+      ],
+      "requires": {
+        "executables": [
+          "rsop.msc"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.certmgr",
+      "name": "Certificats - Utilisateur actuel",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "certmgr.msc",
+      "short_description": "Ouvre le magasin de certificats de l'utilisateur.",
+      "description": "Gestion des certificats personnels, autorités de confiance et éditeurs approuvés de l'utilisateur courant.",
+      "syntax": "certmgr.msc",
+      "parameters": [],
+      "example": "certmgr.msc",
+      "expected_result": "« Certificats - Utilisateur actuel » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "certmgr.msc"
+        ]
+      },
+      "aliases": [
+        "certificats"
+      ],
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.certlm",
+      "name": "Certificats - Ordinateur local",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "certlm.msc",
+      "short_description": "Ouvre le magasin de certificats de l'ordinateur.",
+      "description": "Gestion des certificats du compte ordinateur (serveurs, autorités racines de confiance pour tous les utilisateurs).",
+      "syntax": "certlm.msc",
+      "parameters": [],
+      "example": "certlm.msc",
+      "expected_result": "« Certificats - Ordinateur local » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "certlm.msc"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.fsmgmt",
+      "name": "Dossiers partagés",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "fsmgmt.msc",
+      "short_description": "Ouvre la console Dossiers partagés (partages, sessions, fichiers ouverts).",
+      "description": "Liste les partages de l'ordinateur, les utilisateurs connectés et les fichiers ouverts à distance.",
+      "syntax": "fsmgmt.msc",
+      "parameters": [],
+      "example": "fsmgmt.msc",
+      "expected_result": "« Dossiers partagés » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network",
+        "files"
+      ],
+      "requires": {
+        "executables": [
+          "fsmgmt.msc"
+        ]
+      },
+      "aliases": [
+        "partages",
+        "fichiers ouverts"
+      ],
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.printmanagement",
+      "name": "Gestion de l'impression",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "printmanagement.msc",
+      "short_description": "Ouvre la console Gestion de l'impression.",
+      "description": "Gestion avancée des imprimantes, pilotes d'impression, ports et files d'attente. Non disponible sur Windows Famille.",
+      "syntax": "printmanagement.msc",
+      "parameters": [],
+      "example": "printmanagement.msc",
+      "expected_result": "« Gestion de l'impression » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware",
+        "drivers"
+      ],
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education"
+      ],
+      "requires": {
+        "executables": [
+          "printmanagement.msc"
+        ]
+      },
+      "aliases": [
+        "imprimantes"
+      ],
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.tpm",
+      "name": "Gestion du TPM",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "tpm.msc",
+      "short_description": "Ouvre la console de gestion du module de plateforme sécurisée (TPM).",
+      "description": "Affiche l'état et la version du TPM, le fabricant, et permet de le préparer ou de l'effacer.",
+      "syntax": "tpm.msc",
+      "parameters": [],
+      "example": "tpm.msc",
+      "expected_result": "« Gestion du TPM » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "tpm.msc"
+        ]
+      },
+      "aliases": [
+        "tpm"
+      ],
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.azman",
+      "name": "Gestionnaire d'autorisations",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "azman.msc",
+      "short_description": "Ouvre le Gestionnaire d'autorisations (rôles des applications).",
+      "description": "Console de gestion des magasins d'autorisations basés sur les rôles utilisés par certaines applications.",
+      "syntax": "azman.msc",
+      "parameters": [],
+      "example": "azman.msc",
+      "expected_result": "« Gestionnaire d'autorisations » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "azman.msc"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.comexp",
+      "name": "Services de composants",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "comexp.msc",
+      "short_description": "Ouvre les Services de composants (COM+, DCOM, MSDTC).",
+      "description": "Configuration des applications COM+, de la sécurité DCOM et du coordinateur de transactions distribuées. Équivalent de dcomcnfg.",
+      "syntax": "comexp.msc",
+      "parameters": [],
+      "example": "comexp.msc",
+      "expected_result": "« Services de composants » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "comexp.msc"
+        ]
+      },
+      "aliases": [
+        "dcomcnfg",
+        "dcom"
+      ],
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.mmc",
+      "name": "Console MMC vide",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "mmc",
+      "short_description": "Ouvre une console MMC vide pour composer ses propres outils.",
+      "description": "Fichier > Ajouter/Supprimer un composant logiciel enfichable permet de créer une console personnalisée.",
+      "syntax": "mmc",
+      "parameters": [],
+      "example": "mmc",
+      "expected_result": "« Console MMC vide » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "mmc.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "console msc"
+      ]
+    },
+    {
+      "id": "gui.cpl-appwiz",
+      "name": "Programmes et fonctionnalités",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control appwiz.cpl",
+      "short_description": "Ouvre « Programmes et fonctionnalités » (désinstaller un programme).",
+      "description": "Liste des programmes installés avec désinstallation, modification et réparation ; accès aux mises à jour installées et aux fonctionnalités Windows. (fichier appwiz.cpl)",
+      "syntax": "control appwiz.cpl",
+      "parameters": [],
+      "example": "control appwiz.cpl",
+      "expected_result": "« Programmes et fonctionnalités » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "appwiz.cpl"
+        ]
+      },
+      "aliases": [
+        "désinstaller",
+        "ajout suppression de programmes"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-ncpa",
+      "name": "Connexions réseau",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control ncpa.cpl",
+      "short_description": "Ouvre « Connexions réseau » (cartes réseau, propriétés IPv4).",
+      "description": "Liste des cartes réseau : activer/désactiver, état, propriétés TCP/IPv4 (adresse fixe, DNS). (fichier ncpa.cpl)",
+      "syntax": "control ncpa.cpl",
+      "parameters": [],
+      "example": "control ncpa.cpl",
+      "expected_result": "« Connexions réseau » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "ncpa.cpl"
+        ]
+      },
+      "aliases": [
+        "cartes réseau",
+        "ip fixe",
+        "dns"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-sysdm",
+      "name": "Propriétés système",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control sysdm.cpl",
+      "short_description": "Ouvre les Propriétés système (nom du PC, performances, variables, restauration).",
+      "description": "Onglets Nom de l'ordinateur, Matériel, Paramètres système avancés (performances, profils, démarrage et récupération, variables d'environnement), Protection du système et Utilisation à distance. (fichier sysdm.cpl)",
+      "syntax": "control sysdm.cpl",
+      "parameters": [],
+      "example": "control sysdm.cpl",
+      "expected_result": "« Propriétés système » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "sysdm.cpl"
+        ]
+      },
+      "aliases": [
+        "variables d'environnement",
+        "renommer pc"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-mmsys",
+      "name": "Son",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control mmsys.cpl",
+      "short_description": "Ouvre les paramètres audio classiques (lecture, enregistrement).",
+      "description": "Périphériques de lecture et d'enregistrement, périphérique par défaut, niveaux, améliorations, sons système. (fichier mmsys.cpl)",
+      "syntax": "control mmsys.cpl",
+      "parameters": [],
+      "example": "control mmsys.cpl",
+      "expected_result": "« Son » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "mmsys.cpl"
+        ]
+      },
+      "aliases": [
+        "audio",
+        "micro",
+        "haut-parleurs"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-main",
+      "name": "Souris",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control main.cpl",
+      "short_description": "Ouvre les propriétés de la souris.",
+      "description": "Boutons, double-clic, pointeurs, vitesse et précision du pointeur, molette. (fichier main.cpl)",
+      "syntax": "control main.cpl",
+      "parameters": [],
+      "example": "control main.cpl",
+      "expected_result": "« Souris » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "main.cpl"
+        ]
+      },
+      "aliases": [
+        "souris",
+        "pointeur"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-desk",
+      "name": "Affichage",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control desk.cpl",
+      "short_description": "Ouvre les paramètres d'affichage.",
+      "description": "Résolution, échelle, écrans multiples (redirige vers les Paramètres sur Windows 10/11). (fichier desk.cpl)",
+      "syntax": "control desk.cpl",
+      "parameters": [],
+      "example": "control desk.cpl",
+      "expected_result": "« Affichage » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "desk.cpl"
+        ]
+      },
+      "aliases": [
+        "résolution",
+        "écran"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-powercfg",
+      "name": "Options d'alimentation",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control powercfg.cpl",
+      "short_description": "Ouvre les Options d'alimentation.",
+      "description": "Choix du mode d'alimentation, action des boutons, démarrage rapide, paramètres avancés. (fichier powercfg.cpl)",
+      "syntax": "control powercfg.cpl",
+      "parameters": [],
+      "example": "control powercfg.cpl",
+      "expected_result": "« Options d'alimentation » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "powercfg.cpl"
+        ]
+      },
+      "aliases": [
+        "alimentation",
+        "démarrage rapide",
+        "veille"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-timedate",
+      "name": "Date et heure",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control timedate.cpl",
+      "short_description": "Ouvre la fenêtre Date et heure.",
+      "description": "Date, heure, fuseau horaire, horloges supplémentaires et synchronisation avec un serveur de temps Internet. (fichier timedate.cpl)",
+      "syntax": "control timedate.cpl",
+      "parameters": [],
+      "example": "control timedate.cpl",
+      "expected_result": "« Date et heure » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "timedate.cpl"
+        ]
+      },
+      "aliases": [
+        "heure",
+        "fuseau horaire"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-intl",
+      "name": "Région",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control intl.cpl",
+      "short_description": "Ouvre les paramètres régionaux (formats, emplacement, langue des programmes non Unicode).",
+      "description": "Formats de date, heure et nombres, emplacement, langue pour les programmes non Unicode, copie des paramètres vers l'écran d'accueil. (fichier intl.cpl)",
+      "syntax": "control intl.cpl",
+      "parameters": [],
+      "example": "control intl.cpl",
+      "expected_result": "« Région » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "intl.cpl"
+        ]
+      },
+      "aliases": [
+        "format date",
+        "langue"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-inetcpl",
+      "name": "Options Internet",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control inetcpl.cpl",
+      "short_description": "Ouvre les Options Internet (proxy, sécurité, certificats).",
+      "description": "Paramètres réseau hérités utilisés par Windows et certaines applications : proxy (Connexions > Paramètres réseau), zones de sécurité, certificats, TLS. (fichier inetcpl.cpl)",
+      "syntax": "control inetcpl.cpl",
+      "parameters": [],
+      "example": "control inetcpl.cpl",
+      "expected_result": "« Options Internet » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network",
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "inetcpl.cpl"
+        ]
+      },
+      "aliases": [
+        "proxy",
+        "internet explorer"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-wscui",
+      "name": "Sécurité et maintenance",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control wscui.cpl",
+      "short_description": "Ouvre « Sécurité et maintenance ».",
+      "description": "Messages de sécurité et de maintenance, historique de fiabilité, paramètres du contrôle de compte d'utilisateur (UAC). (fichier wscui.cpl)",
+      "syntax": "control wscui.cpl",
+      "parameters": [],
+      "example": "control wscui.cpl",
+      "expected_result": "« Sécurité et maintenance » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "wscui.cpl"
+        ]
+      },
+      "aliases": [
+        "centre de maintenance",
+        "uac"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-bthprops",
+      "name": "Périphériques Bluetooth",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control bthprops.cpl",
+      "short_description": "Ouvre la liste des périphériques Bluetooth.",
+      "description": "Ajout et gestion des périphériques Bluetooth. (fichier bthprops.cpl)",
+      "syntax": "control bthprops.cpl",
+      "parameters": [],
+      "example": "control bthprops.cpl",
+      "expected_result": "« Périphériques Bluetooth » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "bthprops.cpl"
+        ]
+      },
+      "aliases": [
+        "bluetooth"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-joy",
+      "name": "Contrôleurs de jeu",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control joy.cpl",
+      "short_description": "Ouvre les Contrôleurs de jeu (manettes, joysticks).",
+      "description": "Test et étalonnage des manettes et joysticks. (fichier joy.cpl)",
+      "syntax": "control joy.cpl",
+      "parameters": [],
+      "example": "control joy.cpl",
+      "expected_result": "« Contrôleurs de jeu » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "joy.cpl"
+        ]
+      },
+      "aliases": [
+        "manette",
+        "joystick"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-telephon",
+      "name": "Options modems et téléphonie",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control telephon.cpl",
+      "short_description": "Ouvre les options de modems et de téléphonie.",
+      "description": "Règles de numérotation, modems installés, fournisseurs de téléphonie. (fichier telephon.cpl)",
+      "syntax": "control telephon.cpl",
+      "parameters": [],
+      "example": "control telephon.cpl",
+      "expected_result": "« Options modems et téléphonie » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "telephon.cpl"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-tabletpc",
+      "name": "Paramètres du Tablet PC",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control TabletPC.cpl",
+      "short_description": "Ouvre les paramètres du stylet et de l'écran tactile.",
+      "description": "Étalonnage de l'écran tactile ou du stylet, orientation, options du stylet. (fichier TabletPC.cpl)",
+      "syntax": "control TabletPC.cpl",
+      "parameters": [],
+      "example": "control TabletPC.cpl",
+      "expected_result": "« Paramètres du Tablet PC » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "TabletPC.cpl"
+        ]
+      },
+      "aliases": [
+        "tactile",
+        "stylet"
+      ],
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-irprops",
+      "name": "Infrarouge",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control irprops.cpl",
+      "short_description": "Ouvre les propriétés de communication infrarouge.",
+      "description": "Paramètres des transferts par infrarouge (nécessite un port infrarouge). (fichier irprops.cpl)",
+      "syntax": "control irprops.cpl",
+      "parameters": [],
+      "example": "control irprops.cpl",
+      "expected_result": "« Infrarouge » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "irprops.cpl"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.cpl-hdwwiz",
+      "name": "Gestionnaire de périphériques (panneau)",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control hdwwiz.cpl",
+      "short_description": "Ouvre le Gestionnaire de périphériques via son panneau.",
+      "description": "Ouvre le Gestionnaire de périphériques. (fichier hdwwiz.cpl)",
+      "syntax": "control hdwwiz.cpl",
+      "parameters": [],
+      "example": "control hdwwiz.cpl",
+      "expected_result": "« Gestionnaire de périphériques (panneau) » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "drivers"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe",
+          "hdwwiz.cpl"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "panneau cpl"
+      ]
+    },
+    {
+      "id": "gui.control",
+      "name": "Panneau de configuration",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control",
+      "short_description": "Ouvre le Panneau de configuration.",
+      "description": "Accès à tous les panneaux classiques de configuration.",
+      "syntax": "control",
+      "parameters": [],
+      "example": "control",
+      "expected_result": "« Panneau de configuration » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe"
+        ]
+      },
+      "aliases": [
+        "panneau de configuration"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.admintools",
+      "name": "Outils d'administration",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control admintools",
+      "short_description": "Ouvre le dossier « Outils Windows / Outils d'administration ».",
+      "description": "Raccourcis vers toutes les consoles d'administration installées.",
+      "syntax": "control admintools",
+      "parameters": [],
+      "example": "control admintools",
+      "expected_result": "« Outils d'administration » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "control.exe"
+        ]
+      },
+      "aliases": [
+        "outils windows"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.printers",
+      "name": "Périphériques et imprimantes",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control printers",
+      "short_description": "Ouvre « Périphériques et imprimantes ».",
+      "description": "Imprimantes, scanners et périphériques connectés, avec accès aux files d'impression.",
+      "syntax": "control printers",
+      "parameters": [],
+      "example": "control printers",
+      "expected_result": "« Périphériques et imprimantes » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe"
+        ]
+      },
+      "aliases": [
+        "imprimantes"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.userpasswords",
+      "name": "Comptes d'utilisateurs (panneau)",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control userpasswords",
+      "short_description": "Ouvre « Comptes d'utilisateurs » du Panneau de configuration.",
+      "description": "Type de compte, contrôle de compte d'utilisateur, Gestionnaire d'identification.",
+      "syntax": "control userpasswords",
+      "parameters": [],
+      "example": "control userpasswords",
+      "expected_result": "« Comptes d'utilisateurs (panneau) » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "users"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.credman",
+      "name": "Gestionnaire d'identification",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control /name Microsoft.CredentialManager",
+      "short_description": "Ouvre le Gestionnaire d'identification (mots de passe Windows et web enregistrés).",
+      "description": "Consultation et suppression des identifiants mémorisés pour les sites, partages réseau et applications.",
+      "syntax": "control /name Microsoft.CredentialManager",
+      "parameters": [],
+      "example": "control /name Microsoft.CredentialManager",
+      "expected_result": "« Gestionnaire d'identification » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security",
+        "users"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe"
+        ]
+      },
+      "aliases": [
+        "mots de passe enregistrés"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.deviceprinters",
+      "name": "Programmes par défaut",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "control /name Microsoft.DefaultPrograms",
+      "short_description": "Ouvre « Programmes par défaut ».",
+      "description": "Associer des types de fichiers et des protocoles à des programmes.",
+      "syntax": "control /name Microsoft.DefaultPrograms",
+      "parameters": [],
+      "example": "control /name Microsoft.DefaultPrograms",
+      "expected_result": "« Programmes par défaut » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "control.exe"
+        ]
+      },
+      "aliases": [
+        "application par défaut"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.msconfig",
+      "name": "Configuration du système",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "msconfig",
+      "short_description": "Ouvre la Configuration du système (démarrage sélectif, mode sans échec, services).",
+      "description": "Onglets Général (démarrage normal, diagnostic, sélectif), Démarrage (mode sans échec, délai), Services (masquer les services Microsoft) et Outils.",
+      "syntax": "msconfig",
+      "parameters": [],
+      "example": "msconfig",
+      "expected_result": "« Configuration du système » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system",
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "msconfig.exe"
+        ]
+      },
+      "aliases": [
+        "msconfig",
+        "démarrage minimal",
+        "mode sans échec"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.optionalfeatures",
+      "name": "Fonctionnalités de Windows",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "optionalfeatures",
+      "short_description": "Ouvre « Activer ou désactiver des fonctionnalités Windows ».",
+      "description": "Cases à cocher pour .NET Framework 3.5, Hyper-V, WSL, Bac à sable Windows, SMB 1.0, client Telnet...",
+      "syntax": "optionalfeatures",
+      "parameters": [],
+      "example": "optionalfeatures",
+      "expected_result": "« Fonctionnalités de Windows » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "optionalfeatures.exe"
+        ]
+      },
+      "aliases": [
+        "hyper-v",
+        "wsl",
+        "fonctionnalités"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.sysprop-advanced",
+      "name": "Paramètres système avancés",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "SystemPropertiesAdvanced",
+      "short_description": "Ouvre l'onglet Paramètres système avancés.",
+      "description": "Performances (effets visuels, mémoire virtuelle), profils utilisateurs, démarrage et récupération, variables d'environnement.",
+      "syntax": "SystemPropertiesAdvanced",
+      "parameters": [],
+      "example": "SystemPropertiesAdvanced",
+      "expected_result": "« Paramètres système avancés » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "SystemPropertiesAdvanced.exe"
+        ]
+      },
+      "aliases": [
+        "mémoire virtuelle",
+        "variables d'environnement"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.sysprop-performance",
+      "name": "Options de performances",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "SystemPropertiesPerformance",
+      "short_description": "Ouvre les Options de performances (effets visuels, mémoire virtuelle).",
+      "description": "Réglage des effets visuels, de la planification du processeur, du fichier d'échange et de la prévention de l'exécution des données.",
+      "syntax": "SystemPropertiesPerformance",
+      "parameters": [],
+      "example": "SystemPropertiesPerformance",
+      "expected_result": "« Options de performances » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "SystemPropertiesPerformance.exe"
+        ]
+      },
+      "aliases": [
+        "fichier d'échange",
+        "pagefile",
+        "effets visuels"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.sysprop-remote",
+      "name": "Utilisation à distance",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "SystemPropertiesRemote",
+      "short_description": "Ouvre l'onglet Utilisation à distance (Assistance et Bureau à distance).",
+      "description": "Autorise les connexions d'assistance à distance et de Bureau à distance (Bureau à distance entrant : éditions Pro et supérieures).",
+      "syntax": "SystemPropertiesRemote",
+      "parameters": [],
+      "example": "SystemPropertiesRemote",
+      "expected_result": "« Utilisation à distance » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network",
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "SystemPropertiesRemote.exe"
+        ]
+      },
+      "aliases": [
+        "bureau à distance",
+        "rdp"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.sysprop-name",
+      "name": "Nom de l'ordinateur",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "SystemPropertiesComputerName",
+      "short_description": "Ouvre l'onglet Nom de l'ordinateur (renommer, groupe de travail, domaine).",
+      "description": "Modification du nom de l'ordinateur et de l'appartenance à un groupe de travail ou un domaine.",
+      "syntax": "SystemPropertiesComputerName",
+      "parameters": [],
+      "example": "SystemPropertiesComputerName",
+      "expected_result": "« Nom de l'ordinateur » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system",
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "SystemPropertiesComputerName.exe"
+        ]
+      },
+      "aliases": [
+        "renommer pc"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.sysprop-hardware",
+      "name": "Paramètres d'installation des périphériques",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "SystemPropertiesHardware",
+      "short_description": "Ouvre l'onglet Matériel des Propriétés système.",
+      "description": "Accès au Gestionnaire de périphériques et aux paramètres de téléchargement automatique des applications des fabricants.",
+      "syntax": "SystemPropertiesHardware",
+      "parameters": [],
+      "example": "SystemPropertiesHardware",
+      "expected_result": "« Paramètres d'installation des périphériques » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "drivers"
+      ],
+      "requires": {
+        "executables": [
+          "SystemPropertiesHardware.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.mstsc",
+      "name": "Connexion Bureau à distance",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "mstsc",
+      "short_description": "Ouvre le client Connexion Bureau à distance.",
+      "description": "Se connecter à un autre ordinateur (Bureau à distance doit y être activé). /v:ordinateur ouvre directement la connexion.",
+      "syntax": "mstsc",
+      "parameters": [],
+      "example": "mstsc",
+      "expected_result": "« Connexion Bureau à distance » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "mstsc.exe"
+        ]
+      },
+      "aliases": [
+        "bureau à distance",
+        "rdp",
+        "remote desktop"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.msra",
+      "name": "Assistance à distance Windows",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "msra",
+      "short_description": "Ouvre l'Assistance à distance Windows (inviter ou aider quelqu'un).",
+      "description": "Permet d'inviter une personne de confiance à voir et contrôler votre écran, ou d'aider quelqu'un.",
+      "syntax": "msra",
+      "parameters": [],
+      "example": "msra",
+      "expected_result": "« Assistance à distance Windows » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "msra.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.quickassist",
+      "name": "Assistance rapide",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "quickassist",
+      "short_description": "Ouvre l'Assistance rapide (aide à distance via un code).",
+      "description": "Partage d'écran et prise de contrôle à distance avec un code de sécurité (compte Microsoft requis pour aider). N'acceptez jamais une session proposée par un inconnu au téléphone.",
+      "syntax": "quickassist",
+      "parameters": [],
+      "example": "quickassist",
+      "expected_result": "« Assistance rapide » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "quickassist.exe"
+        ]
+      },
+      "aliases": [
+        "aide à distance"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.dfrgui",
+      "name": "Optimiser les lecteurs",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "dfrgui",
+      "short_description": "Ouvre « Défragmenter et optimiser les lecteurs ».",
+      "description": "État des lecteurs, optimisation (défragmentation ou TRIM) et planification.",
+      "syntax": "dfrgui",
+      "parameters": [],
+      "example": "dfrgui",
+      "expected_result": "« Optimiser les lecteurs » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks"
+      ],
+      "requires": {
+        "executables": [
+          "dfrgui.exe"
+        ]
+      },
+      "aliases": [
+        "défragmenter",
+        "trim"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.cleanmgr-sys",
+      "name": "Nettoyage de disque (système)",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "cleanmgr /d C:",
+      "short_description": "Ouvre le Nettoyage de disque sur C:.",
+      "description": "Choisissez « Nettoyer les fichiers système » pour inclure les mises à jour et anciennes installations.",
+      "syntax": "cleanmgr /d C:",
+      "parameters": [],
+      "example": "cleanmgr /d C:",
+      "expected_result": "« Nettoyage de disque (système) » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les éléments cochés sont supprimés définitivement.",
+      "also_in": [
+        "disks",
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "cleanmgr.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.recoverydrive",
+      "name": "Créer un lecteur de récupération",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "RecoveryDrive",
+      "short_description": "Ouvre l'assistant de création d'un lecteur de récupération USB.",
+      "description": "Crée une clé USB permettant de démarrer en WinRE et de réinstaller Windows. La clé sera effacée (l'assistant le confirme).",
+      "syntax": "RecoveryDrive",
+      "parameters": [],
+      "example": "RecoveryDrive",
+      "expected_result": "« Créer un lecteur de récupération » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "RecoveryDrive.exe"
+        ]
+      },
+      "aliases": [
+        "clé de récupération",
+        "lecteur de récupération"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.recdisc",
+      "name": "Disque de réparation système",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "recdisc",
+      "short_description": "Ouvre l'assistant de création d'un disque de réparation (CD/DVD).",
+      "description": "Crée un disque optique démarrable donnant accès aux outils de récupération.",
+      "syntax": "recdisc",
+      "parameters": [],
+      "example": "recdisc",
+      "expected_result": "« Disque de réparation système » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "recdisc.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.iscsicpl",
+      "name": "Initiateur iSCSI",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "iscsicpl",
+      "short_description": "Ouvre l'initiateur iSCSI (connexion à des disques réseau iSCSI).",
+      "description": "Configuration des cibles iSCSI (NAS, SAN).",
+      "syntax": "iscsicpl",
+      "parameters": [],
+      "example": "iscsicpl",
+      "expected_result": "« Initiateur iSCSI » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks",
+        "network"
+      ],
+      "requires": {
+        "executables": [
+          "iscsicpl.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.odbc",
+      "name": "Sources de données ODBC (64 bits)",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "odbcad32",
+      "short_description": "Ouvre l'Administrateur de sources de données ODBC.",
+      "description": "Gestion des connexions de bases de données (DSN) et des pilotes ODBC 64 bits.",
+      "syntax": "odbcad32",
+      "parameters": [],
+      "example": "odbcad32",
+      "expected_result": "« Sources de données ODBC (64 bits) » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "odbcad32.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.colorcpl",
+      "name": "Gestion des couleurs",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "colorcpl",
+      "short_description": "Ouvre la Gestion des couleurs (profils ICC des écrans et imprimantes).",
+      "description": "Associe des profils de couleur aux périphériques.",
+      "syntax": "colorcpl",
+      "parameters": [],
+      "example": "colorcpl",
+      "expected_result": "« Gestion des couleurs » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "colorcpl.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.cttune",
+      "name": "Ajusteur de texte ClearType",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "cttune",
+      "short_description": "Ouvre l'assistant de réglage ClearType.",
+      "description": "Améliore la lisibilité du texte à l'écran par une série de choix visuels.",
+      "syntax": "cttune",
+      "parameters": [],
+      "example": "cttune",
+      "expected_result": "« Ajusteur de texte ClearType » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "cttune.exe"
+        ]
+      },
+      "aliases": [
+        "texte flou"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.dpiscaling",
+      "name": "Paramètres d'affichage (échelle)",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "dpiscaling",
+      "short_description": "Ouvre les paramètres d'affichage (échelle et disposition).",
+      "description": "Mise à l'échelle du texte et des applications, résolution.",
+      "syntax": "dpiscaling",
+      "parameters": [],
+      "example": "dpiscaling",
+      "expected_result": "« Paramètres d'affichage (échelle) » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "dpiscaling.exe"
+        ]
+      },
+      "aliases": [
+        "échelle",
+        "dpi"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.rekeywiz",
+      "name": "Certificats de chiffrement de fichiers (EFS)",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "rekeywiz",
+      "short_description": "Ouvre l'assistant de gestion des certificats EFS.",
+      "description": "Sauvegarde du certificat EFS et de sa clé (indispensable pour relire des fichiers chiffrés après réinstallation).",
+      "syntax": "rekeywiz",
+      "parameters": [],
+      "example": "rekeywiz",
+      "expected_result": "« Certificats de chiffrement de fichiers (EFS) » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "rekeywiz.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.credwiz",
+      "name": "Sauvegarde des identifiants",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "credwiz",
+      "short_description": "Ouvre l'assistant de sauvegarde/restauration des noms d'utilisateur et mots de passe enregistrés.",
+      "description": "Exporte les identifiants Windows mémorisés dans un fichier protégé par mot de passe.",
+      "syntax": "credwiz",
+      "parameters": [],
+      "example": "credwiz",
+      "expected_result": "« Sauvegarde des identifiants » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "credwiz.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.sndvol",
+      "name": "Mélangeur de volume",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "sndvol",
+      "short_description": "Ouvre le Mélangeur de volume (volume par application).",
+      "description": "Réglage du volume de chaque application et périphérique.",
+      "syntax": "sndvol",
+      "parameters": [],
+      "example": "sndvol",
+      "expected_result": "« Mélangeur de volume » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "sndvol.exe"
+        ]
+      },
+      "aliases": [
+        "volume"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.charmap",
+      "name": "Table des caractères",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "charmap",
+      "short_description": "Ouvre la Table des caractères (symboles, caractères spéciaux).",
+      "description": "Recherche et copie de caractères spéciaux de chaque police.",
+      "syntax": "charmap",
+      "parameters": [],
+      "example": "charmap",
+      "expected_result": "« Table des caractères » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "charmap.exe"
+        ]
+      },
+      "aliases": [
+        "caractères spéciaux"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.eudcedit",
+      "name": "Éditeur de caractères privés",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "eudcedit",
+      "short_description": "Ouvre l'Éditeur de caractères privés (créer ses propres glyphes).",
+      "description": "Dessin de caractères personnalisés utilisables dans les polices.",
+      "syntax": "eudcedit",
+      "parameters": [],
+      "example": "eudcedit",
+      "expected_result": "« Éditeur de caractères privés » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "eudcedit.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.osk",
+      "name": "Clavier visuel",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "osk",
+      "short_description": "Ouvre le clavier visuel.",
+      "description": "Clavier à l'écran utilisable à la souris (clavier physique en panne, accessibilité).",
+      "syntax": "osk",
+      "parameters": [],
+      "example": "osk",
+      "expected_result": "« Clavier visuel » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "osk.exe"
+        ]
+      },
+      "aliases": [
+        "clavier virtuel"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.magnify",
+      "name": "Loupe",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "magnify",
+      "short_description": "Ouvre la Loupe.",
+      "description": "Agrandit une partie de l'écran (accessibilité). Windows + Échap pour quitter.",
+      "syntax": "magnify",
+      "parameters": [],
+      "example": "magnify",
+      "expected_result": "« Loupe » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "magnify.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.narrator",
+      "name": "Narrateur",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "narrator",
+      "short_description": "Démarre le Narrateur (lecture d'écran).",
+      "description": "Lecteur d'écran intégré. Ctrl + Windows + Entrée pour l'arrêter.",
+      "syntax": "narrator",
+      "parameters": [],
+      "example": "narrator",
+      "expected_result": "« Narrateur » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "narrator.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.snippingtool",
+      "name": "Outil Capture d'écran",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "SnippingTool",
+      "short_description": "Ouvre l'outil Capture d'écran.",
+      "description": "Capture d'une zone, d'une fenêtre ou de tout l'écran. Raccourci : Windows + Maj + S.",
+      "syntax": "SnippingTool",
+      "parameters": [],
+      "example": "SnippingTool",
+      "expected_result": "« Outil Capture d'écran » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "SnippingTool.exe"
+        ]
+      },
+      "aliases": [
+        "capture d'écran"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.psr",
+      "name": "Enregistreur d'actions utilisateur",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "psr",
+      "short_description": "Ouvre l'Enregistreur d'actions (capture pas à pas d'un problème).",
+      "description": "Enregistre les clics et captures d'écran pour décrire un problème au support. Retiré des versions récentes de Windows 11.",
+      "syntax": "psr",
+      "parameters": [],
+      "example": "psr",
+      "expected_result": "« Enregistreur d'actions utilisateur » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "notes": "Supprimé à partir de Windows 11 24H2."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "psr.exe"
+        ]
+      },
+      "aliases": [
+        "steps recorder"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.mobsync",
+      "name": "Centre de synchronisation",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "mobsync",
+      "short_description": "Ouvre le Centre de synchronisation (fichiers hors connexion).",
+      "description": "Gestion de la synchronisation des fichiers hors connexion des partages réseau.",
+      "syntax": "mobsync",
+      "parameters": [],
+      "example": "mobsync",
+      "expected_result": "« Centre de synchronisation » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network",
+        "files"
+      ],
+      "requires": {
+        "executables": [
+          "mobsync.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.wfs",
+      "name": "Télécopie et numérisation Windows",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "WFS",
+      "short_description": "Ouvre Télécopie et numérisation Windows.",
+      "description": "Numérisation de documents et envoi de télécopies.",
+      "syntax": "WFS",
+      "parameters": [],
+      "example": "WFS",
+      "expected_result": "« Télécopie et numérisation Windows » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "WFS.exe"
+        ]
+      },
+      "aliases": [
+        "scanner",
+        "fax"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.explorer-startup",
+      "name": "Dossier Démarrage",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "explorer shell:startup",
+      "short_description": "Ouvre le dossier Démarrage de l'utilisateur.",
+      "description": "Les raccourcis placés dans ce dossier sont lancés à l'ouverture de session (shell:common startup pour tous les utilisateurs).",
+      "syntax": "explorer shell:startup",
+      "parameters": [],
+      "example": "explorer shell:startup",
+      "expected_result": "« Dossier Démarrage » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "automation",
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "explorer.exe"
+        ]
+      },
+      "aliases": [
+        "shell:startup",
+        "lancement au démarrage"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.explorer-sendto",
+      "name": "Dossier Envoyer vers",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "explorer shell:sendto",
+      "short_description": "Ouvre le dossier du menu « Envoyer vers ».",
+      "description": "Ajoutez-y des raccourcis pour personnaliser le menu contextuel Envoyer vers.",
+      "syntax": "explorer shell:sendto",
+      "parameters": [],
+      "example": "explorer shell:sendto",
+      "expected_result": "« Dossier Envoyer vers » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "requires": {
+        "executables": [
+          "explorer.exe"
+        ]
+      },
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.explorer-temp",
+      "name": "Dossier temporaire",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "explorer %TEMP%",
+      "short_description": "Ouvre le dossier des fichiers temporaires de l'utilisateur.",
+      "description": "Dossier %TEMP% : les fichiers anciens peuvent généralement être supprimés.",
+      "syntax": "explorer %TEMP%",
+      "parameters": [],
+      "example": "explorer %TEMP%",
+      "expected_result": "« Dossier temporaire » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files",
+        "disks"
+      ],
+      "requires": {
+        "executables": [
+          "explorer.exe"
+        ]
+      },
+      "aliases": [
+        "fichiers temporaires",
+        "temp"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.explorer-hosts",
+      "name": "Dossier du fichier hosts",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "explorer %SystemRoot%\\System32\\drivers\\etc",
+      "short_description": "Ouvre le dossier contenant le fichier hosts.",
+      "description": "Le fichier hosts associe des noms à des adresses IP en priorité sur le DNS (le modifier nécessite les droits administrateur).",
+      "syntax": "explorer %SystemRoot%\\System32\\drivers\\etc",
+      "parameters": [],
+      "example": "explorer %SystemRoot%\\System32\\drivers\\etc",
+      "expected_result": "« Dossier du fichier hosts » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network",
+        "files"
+      ],
+      "requires": {
+        "executables": [
+          "explorer.exe"
+        ]
+      },
+      "aliases": [
+        "hosts"
+      ],
+      "tags": [
+        "outil graphique",
+        "outil"
+      ]
+    },
+    {
+      "id": "gui.settings-home",
+      "name": "Paramètres",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:",
+      "short_description": "Ouvre l'application Paramètres.",
+      "description": "Ouvre l'application Paramètres. (URI ms-settings:)",
+      "syntax": "ms-settings:",
+      "parameters": [],
+      "example": "ms-settings:",
+      "expected_result": "« Paramètres » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-about",
+      "name": "Paramètres > Informations système",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:about",
+      "short_description": "Ouvre la page « Informations » (spécifications de l'appareil et de Windows).",
+      "description": "Ouvre la page « Informations » (spécifications de l'appareil et de Windows). (URI ms-settings:about)",
+      "syntax": "ms-settings:about",
+      "parameters": [],
+      "example": "ms-settings:about",
+      "expected_result": "« Paramètres > Informations système » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "aliases": [
+        "à propos"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-network",
+      "name": "Paramètres > Réseau",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:network-status",
+      "short_description": "Ouvre l'état du réseau (et la réinitialisation réseau).",
+      "description": "Ouvre l'état du réseau (et la réinitialisation réseau). (URI ms-settings:network-status)",
+      "syntax": "ms-settings:network-status",
+      "parameters": [],
+      "example": "ms-settings:network-status",
+      "expected_result": "« Paramètres > Réseau » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "aliases": [
+        "réinitialisation réseau"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-apps",
+      "name": "Paramètres > Applications",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:appsfeatures",
+      "short_description": "Ouvre la liste des applications installées.",
+      "description": "Ouvre la liste des applications installées. (URI ms-settings:appsfeatures)",
+      "syntax": "ms-settings:appsfeatures",
+      "parameters": [],
+      "example": "ms-settings:appsfeatures",
+      "expected_result": "« Paramètres > Applications » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "aliases": [
+        "désinstaller application"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-startupapps",
+      "name": "Paramètres > Applications au démarrage",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:startupapps",
+      "short_description": "Ouvre la gestion des applications lancées au démarrage.",
+      "description": "Ouvre la gestion des applications lancées au démarrage. (URI ms-settings:startupapps)",
+      "syntax": "ms-settings:startupapps",
+      "parameters": [],
+      "example": "ms-settings:startupapps",
+      "expected_result": "« Paramètres > Applications au démarrage » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system",
+        "automation"
+      ],
+      "aliases": [
+        "démarrage"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-storage",
+      "name": "Paramètres > Stockage",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:storagesense",
+      "short_description": "Ouvre le stockage et l'Assistant Stockage.",
+      "description": "Ouvre le stockage et l'Assistant Stockage. (URI ms-settings:storagesense)",
+      "syntax": "ms-settings:storagesense",
+      "parameters": [],
+      "example": "ms-settings:storagesense",
+      "expected_result": "« Paramètres > Stockage » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks"
+      ],
+      "aliases": [
+        "espace disque",
+        "assistant stockage"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-recovery",
+      "name": "Paramètres > Récupération",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:recovery",
+      "short_description": "Ouvre la récupération (réinitialiser ce PC, démarrage avancé).",
+      "description": "Ouvre la récupération (réinitialiser ce PC, démarrage avancé). (URI ms-settings:recovery)",
+      "syntax": "ms-settings:recovery",
+      "parameters": [],
+      "example": "ms-settings:recovery",
+      "expected_result": "« Paramètres > Récupération » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "repair"
+      ],
+      "aliases": [
+        "démarrage avancé",
+        "réinitialiser"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-display",
+      "name": "Paramètres > Affichage",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:display",
+      "short_description": "Ouvre les paramètres d'affichage.",
+      "description": "Ouvre les paramètres d'affichage. (URI ms-settings:display)",
+      "syntax": "ms-settings:display",
+      "parameters": [],
+      "example": "ms-settings:display",
+      "expected_result": "« Paramètres > Affichage » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-sound",
+      "name": "Paramètres > Son",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:sound",
+      "short_description": "Ouvre les paramètres audio.",
+      "description": "Ouvre les paramètres audio. (URI ms-settings:sound)",
+      "syntax": "ms-settings:sound",
+      "parameters": [],
+      "example": "ms-settings:sound",
+      "expected_result": "« Paramètres > Son » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-bluetooth",
+      "name": "Paramètres > Bluetooth et appareils",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:bluetooth",
+      "short_description": "Ouvre les paramètres Bluetooth et périphériques.",
+      "description": "Ouvre les paramètres Bluetooth et périphériques. (URI ms-settings:bluetooth)",
+      "syntax": "ms-settings:bluetooth",
+      "parameters": [],
+      "example": "ms-settings:bluetooth",
+      "expected_result": "« Paramètres > Bluetooth et appareils » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-privacy",
+      "name": "Paramètres > Confidentialité",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:privacy",
+      "short_description": "Ouvre les paramètres de confidentialité.",
+      "description": "Ouvre les paramètres de confidentialité. (URI ms-settings:privacy)",
+      "syntax": "ms-settings:privacy",
+      "parameters": [],
+      "example": "ms-settings:privacy",
+      "expected_result": "« Paramètres > Confidentialité » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-defender",
+      "name": "Paramètres > Sécurité Windows",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:windowsdefender",
+      "short_description": "Ouvre la page Sécurité Windows des Paramètres.",
+      "description": "Ouvre la page Sécurité Windows des Paramètres. (URI ms-settings:windowsdefender)",
+      "syntax": "ms-settings:windowsdefender",
+      "parameters": [],
+      "example": "ms-settings:windowsdefender",
+      "expected_result": "« Paramètres > Sécurité Windows » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-activation",
+      "name": "Paramètres > Activation",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:activation",
+      "short_description": "Ouvre l'état d'activation de Windows.",
+      "description": "Ouvre l'état d'activation de Windows. (URI ms-settings:activation)",
+      "syntax": "ms-settings:activation",
+      "parameters": [],
+      "example": "ms-settings:activation",
+      "expected_result": "« Paramètres > Activation » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "aliases": [
+        "licence",
+        "clé produit"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-power",
+      "name": "Paramètres > Alimentation",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:powersleep",
+      "short_description": "Ouvre les paramètres d'alimentation et de mise en veille.",
+      "description": "Ouvre les paramètres d'alimentation et de mise en veille. (URI ms-settings:powersleep)",
+      "syntax": "ms-settings:powersleep",
+      "parameters": [],
+      "example": "ms-settings:powersleep",
+      "expected_result": "« Paramètres > Alimentation » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "aliases": [
+        "veille"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-developers",
+      "name": "Paramètres > Espace développeurs",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:developers",
+      "short_description": "Ouvre les paramètres pour les développeurs (mode développeur).",
+      "description": "Ouvre les paramètres pour les développeurs (mode développeur). (URI ms-settings:developers)",
+      "syntax": "ms-settings:developers",
+      "parameters": [],
+      "example": "ms-settings:developers",
+      "expected_result": "« Paramètres > Espace développeurs » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "aliases": [
+        "mode développeur"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-dateandtime",
+      "name": "Paramètres > Date et heure",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:dateandtime",
+      "short_description": "Ouvre les paramètres de date et d'heure.",
+      "description": "Ouvre les paramètres de date et d'heure. (URI ms-settings:dateandtime)",
+      "syntax": "ms-settings:dateandtime",
+      "parameters": [],
+      "example": "ms-settings:dateandtime",
+      "expected_result": "« Paramètres > Date et heure » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    },
+    {
+      "id": "gui.settings-optionalfeatures",
+      "name": "Paramètres > Fonctionnalités facultatives",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "ms-settings:optionalfeatures",
+      "short_description": "Ouvre les fonctionnalités facultatives (OpenSSH, RSAT, outils...).",
+      "description": "Ouvre les fonctionnalités facultatives (OpenSSH, RSAT, outils...). (URI ms-settings:optionalfeatures)",
+      "syntax": "ms-settings:optionalfeatures",
+      "parameters": [],
+      "example": "ms-settings:optionalfeatures",
+      "expected_result": "« Paramètres > Fonctionnalités facultatives » s'ouvre dans une nouvelle fenêtre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "aliases": [
+        "rsat",
+        "openssh"
+      ],
+      "tags": [
+        "outil graphique",
+        "paramètres"
+      ]
+    }
+  ]
+}
