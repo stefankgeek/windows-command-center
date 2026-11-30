@@ -91,14 +91,14 @@
       "id": "rep.sfc-log",
       "name": "Résultats de sfc (CBS.log)",
       "category": "repair",
-      "type": "cmd",
-      "command": "findstr /c:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log",
+      "type": "powershell",
+      "command": "$l = Select-String -Path \"$env:windir\\Logs\\CBS\\CBS.log\" -Pattern '[SR]' -SimpleMatch; if ($l) { $l.Line } else { 'Aucune entrée de sfc dans CBS.log : sfc n''a pas été exécuté depuis la dernière rotation du journal.' }",
       "short_description": "Extrait du journal CBS les lignes concernant sfc.",
       "description": "Filtre le journal CBS.log pour n'afficher que les lignes marquées [SR] (System Repair) : fichiers vérifiés, corrompus, réparés.",
-      "syntax": "findstr /c:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log",
+      "syntax": "Select-String -Path $env:windir\\Logs\\CBS\\CBS.log -Pattern '[SR]' -SimpleMatch",
       "parameters": [],
-      "example": "findstr /c:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log",
-      "expected_result": "Lignes du journal sfc.",
+      "example": "findstr /c:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log > \"%USERPROFILE%\\Desktop\\sfcdetails.txt\"",
+      "expected_result": "Les lignes [SR] du journal (fichiers vérifiés, corrompus, réparés), ou un message indiquant qu'aucune analyse sfc récente n'y figure.",
       "privilege": "admin",
       "compatibility": {
         "windows10": true,
@@ -110,8 +110,8 @@
         "diagnostics"
       ],
       "requires": {
-        "executables": [
-          "findstr.exe"
+        "ps_commands": [
+          "Select-String"
         ]
       },
       "tags": [

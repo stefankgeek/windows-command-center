@@ -1177,7 +1177,7 @@
         }
       ],
       "example": "compact /compactos:query",
-      "expected_result": "Le système n'est pas à l'état compact...",
+      "expected_result": "« Le système n'est pas dans l'état Compact... » (code de sortie 102) ou « Le système est dans l'état Compact » : les deux sont des réponses normales, le code de sortie indique simplement l'état.",
       "privilege": "admin",
       "compatibility": {
         "windows10": true,
