@@ -123,12 +123,14 @@ class SearchIndex:
                     all_found = False
                     break
                 base += best
-                if fields["name"] == tok or fields["command"] == tok:
-                    base += 15  # correspondance exacte
-                elif fields["name"].startswith(tok):
+                if fields["name"].startswith(tok):
                     base += 4
             if not all_found:
                 base = 0.0
+            elif fields["name"] == q or fields["command"] == q:
+                base += 40  # la requête entière correspond exactement à la commande
+            elif q in fields["name"]:
+                base += 10
             syn = 0.0
             for term in extra:
                 if term in fields["name"] or term in fields["aliases"]:
