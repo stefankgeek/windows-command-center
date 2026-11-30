@@ -128,7 +128,10 @@ var
   ResultCode, I: Integer;
 begin
   if not RegQueryStringValue(RootKey, UninstallKey, 'UninstallString', Cmd) then
+  begin
+    Log('Aucune version précédente installée (' + ScopeName + ').');
     Exit;
+  end;
   Cmd := RemoveQuotes(Cmd);
   if not FileExists(Cmd) then
     Exit;
