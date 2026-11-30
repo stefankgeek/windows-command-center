@@ -82,7 +82,9 @@ def _empty_favorites() -> dict[str, Any]:
 
 def write_json_atomic(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.stem + "_", suffix=".tmp")
+    # Nom unique et une seule tentative (tempfile boucle indéfiniment sur un dossier protégé).
+    tmp = str(path.parent / f"{path.stem}_{os.getpid()}_{uuid.uuid4().hex}.tmp")
+    fd = os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             json.dump(data, fh, ensure_ascii=False, indent=2)
