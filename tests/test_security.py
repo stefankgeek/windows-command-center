@@ -34,6 +34,9 @@ I, ST, S, D = RiskLevel.INFORMATION, RiskLevel.STANDARD, RiskLevel.SENSITIVE, Ri
     ("vssadmin delete shadows /all", D),
     ("robocopy C:\\A D:\\B /MIR", D),
     ("wevtutil cl System", D),
+    ("type \"<fichier>\"", I),                     # paramètre à remplacer, pas une redirection
+    ("sort < entree.txt > sortie.txt", ST),        # vraie redirection
+    ("sc stop <NomService>", S),
 ])
 def test_classification(text, level):
     assert classify_text(text) == level
