@@ -1,0 +1,723 @@
+{
+  "file_version": 1,
+  "description": "Automatisation : tâches planifiées, scripts, tâches PowerShell en arrière-plan.",
+  "commands": [
+    {
+      "id": "auto.schtasks-query",
+      "name": "schtasks /query",
+      "category": "automation",
+      "type": "cmd",
+      "command": "schtasks /query /fo table",
+      "short_description": "Liste les tâches planifiées.",
+      "description": "Affiche les tâches du Planificateur : nom, prochaine exécution, état. /v ajoute tous les détails (programme lancé, compte, déclencheurs).",
+      "syntax": "schtasks /query [/s système] [/fo {TABLE | LIST | CSV}] [/nh] [/v] [/tn nom] [/xml]",
+      "parameters": [
+        {
+          "name": "/tn",
+          "description": "Nom de la tâche (chemin, ex. \\Microsoft\\Windows\\Defrag\\ScheduledDefrag)."
+        },
+        {
+          "name": "/v",
+          "description": "Mode détaillé."
+        },
+        {
+          "name": "/fo",
+          "description": "Format."
+        },
+        {
+          "name": "/xml",
+          "description": "Définition XML de la tâche."
+        }
+      ],
+      "example": "schtasks /query /tn \"\\Microsoft\\Windows\\Defrag\\ScheduledDefrag\" /v /fo list",
+      "expected_result": "Dossier / Nom de la tâche / Prochaine exécution / Statut.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd",
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "schtasks.exe"
+        ]
+      },
+      "aliases": [
+        "tâches planifiées",
+        "cron"
+      ],
+      "tags": [
+        "automatisation"
+      ]
+    },
+    {
+      "id": "auto.schtasks-query-v",
+      "name": "Tâches planifiées (détail CSV)",
+      "category": "automation",
+      "type": "cmd",
+      "command": "schtasks /query /v /fo csv",
+      "short_description": "Exporte la liste détaillée des tâches planifiées au format CSV.",
+      "description": "Toutes les propriétés de toutes les tâches (programme lancé, auteur, compte). Redirigez vers un fichier .csv pour l'ouvrir dans Excel.",
+      "syntax": "schtasks /query /v /fo csv",
+      "parameters": [],
+      "example": "schtasks /query /v /fo csv > C:\\Temp\\taches.csv",
+      "expected_result": "Lignes CSV.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "schtasks.exe"
+        ]
+      },
+      "tags": [
+        "automatisation"
+      ]
+    },
+    {
+      "id": "auto.schtasks-create",
+      "name": "schtasks /create",
+      "category": "automation",
+      "type": "cmd",
+      "command": "schtasks /create /tn \"<nom>\" /tr \"<programme ou script>\" /sc daily /st 09:00",
+      "short_description": "Crée une tâche planifiée.",
+      "description": "Planifie un programme : /sc minute, hourly, daily, weekly, monthly, once, onstart, onlogon, onidle. /ru SYSTEM et /rl highest pour les droits élevés (administrateur).",
+      "syntax": "schtasks /create /tn nom /tr commande /sc planification [/mo modificateur] [/d jours] [/st heure] [/sd date] [/ru compte] [/rl {limited | highest}] [/f]",
+      "parameters": [
+        {
+          "name": "/tn",
+          "description": "Nom de la tâche."
+        },
+        {
+          "name": "/tr",
+          "description": "Programme à lancer."
+        },
+        {
+          "name": "/sc",
+          "description": "Fréquence."
+        },
+        {
+          "name": "/mo",
+          "description": "Intervalle (ex. /sc hourly /mo 2)."
+        },
+        {
+          "name": "/d",
+          "description": "Jours (MON,TUE... pour weekly)."
+        },
+        {
+          "name": "/st",
+          "description": "Heure de début HH:mm."
+        },
+        {
+          "name": "/ru",
+          "description": "Compte d'exécution (SYSTEM...)."
+        },
+        {
+          "name": "/rl highest",
+          "description": "Privilèges les plus élevés."
+        },
+        {
+          "name": "/f",
+          "description": "Remplace une tâche existante."
+        }
+      ],
+      "example": "schtasks /create /tn \"Sauvegarde Documents\" /tr \"robocopy C:\\Users\\Moi\\Documents D:\\Sauvegarde /e\" /sc daily /st 20:00",
+      "expected_result": "OPÉRATION RÉUSSIE : la tâche planifiée « ... » a été créée.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une tâche planifiée s'exécute sans intervention ; une tâche mal configurée peut lancer un programme à répétition. Notez son nom pour la retirer.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "schtasks.exe"
+        ]
+      },
+      "tags": [
+        "automatisation"
+      ]
+    },
+    {
+      "id": "auto.schtasks-run",
+      "name": "schtasks /run",
+      "category": "automation",
+      "type": "cmd",
+      "command": "schtasks /run /tn \"<nom>\"",
+      "short_description": "Exécute immédiatement une tâche planifiée.",
+      "description": "Lance la tâche sans attendre son déclencheur.",
+      "syntax": "schtasks /run /tn nom [/i]",
+      "parameters": [
+        {
+          "name": "/i",
+          "description": "Ignore les contraintes."
+        }
+      ],
+      "example": "schtasks /run /tn \"Sauvegarde Documents\"",
+      "expected_result": "OPÉRATION RÉUSSIE : tentative d'exécution de la tâche planifiée.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "La tâche s'exécute avec ses propres droits.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "schtasks.exe"
+        ]
+      },
+      "tags": [
+        "automatisation"
+      ]
+    },
+    {
+      "id": "auto.schtasks-change",
+      "name": "schtasks /change",
+      "category": "automation",
+      "type": "cmd",
+      "command": "schtasks /change /tn \"<nom>\" /disable",
+      "short_description": "Désactive (ou réactive) une tâche planifiée.",
+      "description": "Modifie une tâche : /disable, /enable, /st nouvelle heure, /tr nouveau programme...",
+      "syntax": "schtasks /change /tn nom [/tr commande] [/st heure] [/enable | /disable] [/ru compte]",
+      "parameters": [
+        {
+          "name": "/disable",
+          "description": "Désactive."
+        },
+        {
+          "name": "/enable",
+          "description": "Active."
+        },
+        {
+          "name": "/st",
+          "description": "Nouvelle heure."
+        }
+      ],
+      "example": "schtasks /change /tn \"\\Microsoft\\Office\\OfficeTelemetryAgentLogOn2016\" /disable",
+      "expected_result": "OPÉRATION RÉUSSIE : les paramètres de la tâche ont été modifiés.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une tâche planifiée s'exécute sans intervention ; une tâche mal configurée peut lancer un programme à répétition. Notez son nom pour la retirer.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "schtasks.exe"
+        ]
+      },
+      "tags": [
+        "automatisation"
+      ]
+    },
+    {
+      "id": "auto.schtasks-delete",
+      "name": "schtasks /delete",
+      "category": "automation",
+      "type": "cmd",
+      "command": "schtasks /delete /tn \"<nom>\" /f",
+      "short_description": "Supprime une tâche planifiée.",
+      "description": "Supprime définitivement la tâche (/f sans confirmation).",
+      "syntax": "schtasks /delete /tn nom [/f]",
+      "parameters": [
+        {
+          "name": "/f",
+          "description": "Sans confirmation."
+        }
+      ],
+      "example": "schtasks /delete /tn \"Sauvegarde Documents\" /f",
+      "expected_result": "OPÉRATION RÉUSSIE : la tâche planifiée a été supprimée.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Les tâches de Windows (\\Microsoft\\...) sont nécessaires à la maintenance : ne les supprimez pas.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "schtasks.exe"
+        ]
+      },
+      "tags": [
+        "automatisation"
+      ]
+    },
+    {
+      "id": "auto.ps-scheduledtask",
+      "name": "Get-ScheduledTask",
+      "category": "automation",
+      "type": "powershell",
+      "command": "Get-ScheduledTask | Where-Object State -ne Disabled | Where-Object TaskPath -notlike '\\Microsoft\\*' | Format-Table TaskPath, TaskName, State -AutoSize",
+      "short_description": "Liste les tâches planifiées actives hors tâches Microsoft.",
+      "description": "Les tâches hors \\Microsoft\\ sont ajoutées par des logiciels (mises à jour, agents) ou par vous : un bon point de contrôle de sécurité.",
+      "syntax": "Get-ScheduledTask [[-TaskName] <String[]>] [[-TaskPath] <String[]>]",
+      "parameters": [
+        {
+          "name": "-TaskName",
+          "description": "Nom."
+        },
+        {
+          "name": "-TaskPath",
+          "description": "Dossier."
+        }
+      ],
+      "example": "Get-ScheduledTask -TaskPath \\Microsoft\\Windows\\Defrag\\",
+      "expected_result": "Tableau TaskPath / TaskName / State.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-ScheduledTask",
+          "Where-Object"
+        ]
+      },
+      "aliases": [
+        "tâches tierces"
+      ],
+      "tags": [
+        "automatisation",
+        "powershell",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "auto.ps-taskinfo",
+      "name": "Get-ScheduledTaskInfo",
+      "category": "automation",
+      "type": "powershell",
+      "command": "Get-ScheduledTask -TaskName \"<nom>\" | Get-ScheduledTaskInfo",
+      "short_description": "Affiche la dernière et la prochaine exécution d'une tâche, et son résultat.",
+      "description": "LastRunTime, LastTaskResult (0 = succès), NextRunTime, NumberOfMissedRuns.",
+      "syntax": "Get-ScheduledTaskInfo [-TaskName] <String>",
+      "parameters": [],
+      "example": "Get-ScheduledTask -TaskName ScheduledDefrag | Get-ScheduledTaskInfo",
+      "expected_result": "LastRunTime / LastTaskResult / NextRunTime.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-ScheduledTask",
+          "Get-ScheduledTaskInfo"
+        ]
+      },
+      "tags": [
+        "automatisation",
+        "powershell"
+      ]
+    },
+    {
+      "id": "auto.ps-register-task",
+      "name": "Register-ScheduledTask",
+      "category": "automation",
+      "type": "powershell",
+      "command": "Register-ScheduledTask -TaskName \"<nom>\" -Action (New-ScheduledTaskAction -Execute \"<programme>\" -Argument \"<arguments>\") -Trigger (New-ScheduledTaskTrigger -Daily -At 9am)",
+      "short_description": "Crée une tâche planifiée (PowerShell).",
+      "description": "Combine une action (New-ScheduledTaskAction) et un déclencheur (New-ScheduledTaskTrigger : -Daily, -Weekly, -AtLogOn, -AtStartup, -Once).",
+      "syntax": "Register-ScheduledTask [-TaskName] <String> -Action <CimInstance[]> [-Trigger <CimInstance[]>] [-Principal <CimInstance>] [-Settings <CimInstance>]",
+      "parameters": [
+        {
+          "name": "-Action",
+          "description": "Programme et arguments."
+        },
+        {
+          "name": "-Trigger",
+          "description": "Déclencheur."
+        },
+        {
+          "name": "-Principal",
+          "description": "Compte et niveau d'exécution."
+        }
+      ],
+      "example": "Register-ScheduledTask -TaskName \"Nettoyage\" -Action (New-ScheduledTaskAction -Execute cleanmgr.exe -Argument \"/sagerun:1\") -Trigger (New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 10am)",
+      "expected_result": "TaskPath / TaskName / State : Ready.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une tâche planifiée s'exécute sans intervention ; une tâche mal configurée peut lancer un programme à répétition. Notez son nom pour la retirer.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Register-ScheduledTask",
+          "New-ScheduledTaskAction",
+          "New-ScheduledTaskTrigger"
+        ]
+      },
+      "tags": [
+        "automatisation",
+        "powershell"
+      ]
+    },
+    {
+      "id": "auto.ps-disable-task",
+      "name": "Disable-ScheduledTask",
+      "category": "automation",
+      "type": "powershell",
+      "command": "Disable-ScheduledTask -TaskName \"<nom>\"",
+      "short_description": "Désactive une tâche planifiée (PowerShell).",
+      "description": "Désactive la tâche ; Enable-ScheduledTask la réactive.",
+      "syntax": "Disable-ScheduledTask [-TaskName] <String> [[-TaskPath] <String>]",
+      "parameters": [],
+      "example": "Disable-ScheduledTask -TaskName \"Nettoyage\"",
+      "expected_result": "TaskPath / TaskName / State : Disabled.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une tâche planifiée s'exécute sans intervention ; une tâche mal configurée peut lancer un programme à répétition. Notez son nom pour la retirer.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Disable-ScheduledTask"
+        ]
+      },
+      "tags": [
+        "automatisation",
+        "powershell"
+      ]
+    },
+    {
+      "id": "auto.taskschd",
+      "name": "Planificateur de tâches",
+      "category": "automation",
+      "type": "gui",
+      "command": "taskschd.msc",
+      "short_description": "Ouvre le Planificateur de tâches.",
+      "description": "Console graphique pour créer, modifier, lancer et consulter l'historique des tâches planifiées.",
+      "syntax": "taskschd.msc",
+      "parameters": [],
+      "example": "taskschd.msc",
+      "expected_result": "La console s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "taskschd.msc"
+        ]
+      },
+      "aliases": [
+        "tâches planifiées"
+      ],
+      "tags": [
+        "automatisation"
+      ]
+    },
+    {
+      "id": "auto.shutdown-timer",
+      "name": "Arrêt programmé",
+      "category": "automation",
+      "type": "cmd",
+      "command": "shutdown /s /t <secondes>",
+      "short_description": "Programme l'arrêt de l'ordinateur dans un délai (minuterie).",
+      "description": "Exemple : 3600 secondes = 1 heure. shutdown /a annule.",
+      "syntax": "shutdown /s /t secondes",
+      "parameters": [
+        {
+          "name": "/t",
+          "description": "Délai en secondes."
+        }
+      ],
+      "example": "shutdown /s /t 3600",
+      "expected_result": "Notification « Windows va s'arrêter ».",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les documents non enregistrés seront perdus.",
+      "also_in": [
+        "system"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "shutdown.exe"
+        ]
+      },
+      "aliases": [
+        "minuterie arrêt",
+        "éteindre dans 1 heure"
+      ],
+      "tags": [
+        "automatisation"
+      ]
+    },
+    {
+      "id": "auto.ps-jobs",
+      "name": "Start-Job",
+      "category": "automation",
+      "type": "powershell",
+      "command": "Start-Job -ScriptBlock { <commandes> }",
+      "short_description": "Exécute des commandes PowerShell en arrière-plan (tâche).",
+      "description": "Lance un bloc de script dans un processus séparé ; Get-Job liste les tâches, Receive-Job récupère le résultat, Remove-Job les supprime. Les tâches disparaissent quand la session PowerShell se termine.",
+      "syntax": "Start-Job [-ScriptBlock] <ScriptBlock> [-Name <String>] [-ArgumentList <Object[]>]",
+      "parameters": [
+        {
+          "name": "-ScriptBlock",
+          "description": "Commandes."
+        },
+        {
+          "name": "-Name",
+          "description": "Nom de la tâche."
+        }
+      ],
+      "example": "$j = Start-Job { Get-ChildItem C:\\Windows -Recurse -ErrorAction SilentlyContinue | Measure-Object }; Wait-Job $j | Receive-Job",
+      "expected_result": "Id / Name / State / HasMoreData.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "powershell"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Start-Job"
+        ]
+      },
+      "tags": [
+        "automatisation",
+        "powershell",
+        "script"
+      ]
+    },
+    {
+      "id": "auto.ps-foreach",
+      "name": "ForEach-Object",
+      "category": "automation",
+      "type": "powershell",
+      "command": "1..5 | ForEach-Object { \"Élément $_\" }",
+      "short_description": "Exécute une action pour chaque objet du pipeline.",
+      "description": "$_ représente l'objet courant. Alias : foreach, %. Exemple : Get-ChildItem *.log | ForEach-Object { $_.Name }.",
+      "syntax": "ForEach-Object [-Process] <ScriptBlock[]> [-Begin <ScriptBlock>] [-End <ScriptBlock>]",
+      "parameters": [
+        {
+          "name": "-Process",
+          "description": "Action par objet."
+        },
+        {
+          "name": "-Begin / -End",
+          "description": "Avant / après le traitement."
+        }
+      ],
+      "example": "Get-Service -Name w* | ForEach-Object { \"$($_.Name) : $($_.Status)\" }",
+      "expected_result": "Élément 1 ... Élément 5",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "aliases": [
+        "boucle",
+        "%"
+      ],
+      "tags": [
+        "automatisation",
+        "powershell",
+        "script"
+      ]
+    },
+    {
+      "id": "auto.ps-sleep",
+      "name": "Start-Sleep",
+      "category": "automation",
+      "type": "powershell",
+      "command": "Start-Sleep -Seconds <secondes>",
+      "short_description": "Met en pause un script PowerShell.",
+      "description": "Attend le nombre de secondes (ou -Milliseconds) indiqué.",
+      "syntax": "Start-Sleep [-Seconds] <Double> | -Milliseconds <Int32>",
+      "parameters": [],
+      "example": "Start-Sleep -Seconds 5",
+      "expected_result": "Aucun affichage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Start-Sleep"
+        ]
+      },
+      "tags": [
+        "automatisation",
+        "powershell",
+        "script"
+      ]
+    },
+    {
+      "id": "auto.ps-transcript",
+      "name": "Start-Transcript",
+      "category": "automation",
+      "type": "powershell",
+      "command": "Start-Transcript -Path \"$env:USERPROFILE\\Documents\\session.txt\" -Append",
+      "short_description": "Enregistre toute une session PowerShell dans un fichier texte.",
+      "description": "Écrit les commandes et leurs résultats dans un fichier jusqu'à Stop-Transcript (dans une console PowerShell).",
+      "syntax": "Start-Transcript [[-Path] <String>] [-Append] [-IncludeInvocationHeader]\nStop-Transcript",
+      "parameters": [
+        {
+          "name": "-Append",
+          "description": "Ajoute au fichier existant."
+        }
+      ],
+      "example": "Start-Transcript -Path C:\\Temp\\journal.txt",
+      "expected_result": "Transcription démarrée, le fichier de sortie est ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "requires": {
+        "ps_commands": [
+          "Start-Transcript"
+        ]
+      },
+      "tags": [
+        "automatisation",
+        "powershell",
+        "script"
+      ]
+    },
+    {
+      "id": "auto.bat-run",
+      "name": "Exécuter un script .bat",
+      "category": "automation",
+      "type": "cmd",
+      "command": "call \"<script.bat>\"",
+      "short_description": "Exécute un fichier de commandes (.bat / .cmd).",
+      "description": "Lance un script batch ; call permet de revenir au script appelant à la fin.",
+      "syntax": "call [lecteur:][chemin]fichier [paramètres]",
+      "parameters": [
+        {
+          "name": "paramètres",
+          "description": "Arguments (%1, %2... dans le script)."
+        }
+      ],
+      "example": "call C:\\Scripts\\sauvegarde.bat",
+      "expected_result": "Sortie du script.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Un script peut contenir n'importe quelle commande : lisez-le avant de l'exécuter.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "tags": [
+        "automatisation",
+        "script"
+      ]
+    },
+    {
+      "id": "auto.ps1-run",
+      "name": "Exécuter un script .ps1",
+      "category": "automation",
+      "type": "cmd",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<script.ps1>\"",
+      "short_description": "Exécute un script PowerShell sans modifier la stratégie d'exécution.",
+      "description": "-ExecutionPolicy Bypass s'applique seulement à ce lancement. -NoProfile ignore le profil utilisateur.",
+      "syntax": "powershell [-NoProfile] [-ExecutionPolicy stratégie] [-File script.ps1 [arguments]] [-Command commandes]",
+      "parameters": [
+        {
+          "name": "-File",
+          "description": "Script à exécuter."
+        },
+        {
+          "name": "-Command",
+          "description": "Commandes en ligne."
+        },
+        {
+          "name": "-NoProfile",
+          "description": "Sans profil."
+        },
+        {
+          "name": "-ExecutionPolicy",
+          "description": "Stratégie pour ce lancement."
+        }
+      ],
+      "example": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Scripts\\rapport.ps1",
+      "expected_result": "Sortie du script.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Un script peut contenir n'importe quelle commande : lisez-le avant de l'exécuter.",
+      "also_in": [
+        "powershell"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "powershell.exe"
+        ]
+      },
+      "tags": [
+        "automatisation",
+        "script"
+      ]
+    }
+  ]
+}

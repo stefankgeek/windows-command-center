@@ -169,8 +169,11 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
     (_ST, r"\b(copy|xcopy|robocopy|mkdir|md|attrib|setx|start-process)\b"),
     (_ST, r"(?<!\bnet )(?<!\bnet\.exe )\bstart\b"),
     (_ST, r"\b(new|add|set|start|copy|enable|install|update)-[a-z]+"),
-    (_ST, r"(^|[^>])>{1,2}\s*[^&\s]"),           # redirection vers un fichier
 ]
+# Redirection vers un fichier (« > fichier ») : recherchée hors texte entre guillemets,
+# pour ne pas confondre avec une comparaison dans une requête (« WHERE x > 5 »).
+_REDIRECT = re.compile(r"(^|[^>-])>{1,2}\s*[^&\s]")
+_QUOTED = re.compile(r"\"[^\"]*\"|'[^']*'")
 
 _COMPILED = [(lvl, re.compile(rx, re.IGNORECASE | re.MULTILINE)) for lvl, rx in _PATTERNS]
 _NUL_REDIRECT = re.compile(r"\d?>{1,2}\s*nul\b|\d>&\d", re.IGNORECASE)

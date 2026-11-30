@@ -1,0 +1,591 @@
+{
+  "file_version": 1,
+  "description": "WMI / CIM : interrogation des classes système et matérielles, WQL, WMIC (obsolète), référentiel WMI.",
+  "commands": [
+    {
+      "id": "wmi.cim-classes",
+      "name": "Get-CimClass",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimClass -ClassName Win32_* | Where-Object CimClassName -like '*Disk*' | Select-Object CimClassName",
+      "short_description": "Recherche des classes WMI/CIM par nom.",
+      "description": "Liste les classes disponibles dans l'espace de noms root\\cimv2 (par défaut) ; utile pour trouver la bonne classe à interroger.",
+      "syntax": "Get-CimClass [[-ClassName] <String>] [[-Namespace] <String>] [-PropertyName <String>] [-MethodName <String>]",
+      "parameters": [
+        {
+          "name": "-ClassName",
+          "description": "Nom ou motif."
+        },
+        {
+          "name": "-Namespace",
+          "description": "Espace de noms (root\\cimv2, root\\wmi...)."
+        },
+        {
+          "name": "-PropertyName",
+          "description": "Classes ayant cette propriété."
+        }
+      ],
+      "example": "Get-CimClass -ClassName Win32_*Network*",
+      "expected_result": "Liste CimClassName / CimClassMethods / CimClassProperties.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimClass",
+          "Where-Object"
+        ]
+      },
+      "aliases": [
+        "classes wmi"
+      ],
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.cim-instance",
+      "name": "Get-CimInstance",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimInstance -ClassName <Classe> | Format-List *",
+      "short_description": "Interroge une classe WMI/CIM et affiche toutes ses propriétés.",
+      "description": "Méthode recommandée (remplace Get-WmiObject et wmic). -Filter utilise la syntaxe WQL (Name='x'), -Query une requête WQL complète.",
+      "syntax": "Get-CimInstance [-ClassName] <String> [-Namespace <String>] [-Filter <String>] [-Property <String[]>] [-ComputerName <String[]>]\nGet-CimInstance -Query <String>",
+      "parameters": [
+        {
+          "name": "-ClassName",
+          "description": "Classe (Win32_BIOS...)."
+        },
+        {
+          "name": "-Filter",
+          "description": "Filtre WQL."
+        },
+        {
+          "name": "-Query",
+          "description": "Requête WQL complète."
+        },
+        {
+          "name": "-Namespace",
+          "description": "Espace de noms."
+        }
+      ],
+      "example": "Get-CimInstance -ClassName Win32_LogicalDisk -Filter \"DriveType=3\"",
+      "expected_result": "Liste des propriétés.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance",
+          "Format-List"
+        ]
+      },
+      "aliases": [
+        "wmi",
+        "cim"
+      ],
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.wql",
+      "name": "Requête WQL",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimInstance -Query \"SELECT Name, ProcessId, WorkingSetSize FROM Win32_Process WHERE WorkingSetSize > 200000000\"",
+      "short_description": "Exécute une requête WQL (langage de requête WMI).",
+      "description": "WQL ressemble à SQL : SELECT propriétés FROM classe WHERE condition.",
+      "syntax": "Get-CimInstance -Query \"SELECT ... FROM ... WHERE ...\"",
+      "parameters": [
+        {
+          "name": "SELECT",
+          "description": "Propriétés."
+        },
+        {
+          "name": "FROM",
+          "description": "Classe."
+        },
+        {
+          "name": "WHERE",
+          "description": "Condition (=, <, >, LIKE avec %)."
+        }
+      ],
+      "example": "Get-CimInstance -Query \"SELECT * FROM Win32_Service WHERE StartMode='Auto' AND State='Stopped'\"",
+      "expected_result": "Objets correspondants.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "requête wmi"
+      ],
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.logicaldisk",
+      "name": "Win32_LogicalDisk",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_LogicalDisk | Format-Table DeviceID, VolumeName, FileSystem, DriveType, @{n='Libre (Go)';e={[math]::Round($_.FreeSpace/1GB,1)}}, @{n='Taille (Go)';e={[math]::Round($_.Size/1GB,1)}} -AutoSize",
+      "short_description": "Lecteurs logiques avec espace libre (WMI).",
+      "description": "DriveType : 2 amovible, 3 disque local, 4 réseau, 5 CD/DVD.",
+      "syntax": "Get-CimInstance Win32_LogicalDisk",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_LogicalDisk -Filter \"DriveType=3\"",
+      "expected_result": "Tableau DeviceID / VolumeName / FileSystem / Libre / Taille.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.diskdrive",
+      "name": "Win32_DiskDrive",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_DiskDrive | Format-Table Index, Model, InterfaceType, MediaType, Status, @{n='Taille (Go)';e={[math]::Round($_.Size/1GB)}}, SerialNumber -AutoSize",
+      "short_description": "Disques physiques : modèle, interface, état SMART simplifié, numéro de série (WMI).",
+      "description": "Status = OK ou Pred Fail (défaillance prévue par SMART).",
+      "syntax": "Get-CimInstance Win32_DiskDrive",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_DiskDrive",
+      "expected_result": "Tableau Index / Model / Interface / Status / Taille / Série.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks",
+        "hardware"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.smart-predict",
+      "name": "Prédiction de panne SMART",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimInstance -Namespace root\\wmi -ClassName MSStorageDriver_FailurePredictStatus -ErrorAction SilentlyContinue | Select-Object InstanceName, PredictFailure, Reason",
+      "short_description": "Indique si un disque annonce une panne imminente (SMART).",
+      "description": "PredictFailure = True signifie que le disque prévoit une défaillance : sauvegardez immédiatement. Non disponible pour tous les disques (NVMe, contrôleurs RAID).",
+      "syntax": "Get-CimInstance -Namespace root\\wmi -ClassName MSStorageDriver_FailurePredictStatus",
+      "parameters": [],
+      "example": "Get-CimInstance -Namespace root\\wmi -ClassName MSStorageDriver_FailurePredictStatus",
+      "expected_result": "InstanceName / PredictFailure : False.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks",
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "smart",
+        "panne disque"
+      ],
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.networkadapterconfig",
+      "name": "Win32_NetworkAdapterConfiguration",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_NetworkAdapterConfiguration -Filter \"IPEnabled=True\" | Select-Object Description, IPAddress, IPSubnet, DefaultIPGateway, DNSServerSearchOrder, DHCPEnabled, MACAddress",
+      "short_description": "Configuration IP des cartes actives (WMI).",
+      "description": "Adresses, masques, passerelle, DNS, DHCP et MAC des cartes ayant IP activé.",
+      "syntax": "Get-CimInstance Win32_NetworkAdapterConfiguration -Filter \"IPEnabled=True\"",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_NetworkAdapterConfiguration -Filter \"IPEnabled=True\"",
+      "expected_result": "Liste par carte.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.product-warning",
+      "name": "Win32_Product (déconseillé)",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_Product | Select-Object Name, Version, Vendor",
+      "short_description": "Liste les programmes installés par MSI (lent, à éviter).",
+      "description": "Attention : interroger Win32_Product déclenche une vérification de cohérence de chaque paquet MSI (lent, et peut réparer/reconfigurer des programmes). Préférez la lecture des clés Uninstall du registre (« Programmes installés » dans Système).",
+      "syntax": "Get-CimInstance Win32_Product",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_Product -Filter \"Name LIKE '%Office%'\"",
+      "expected_result": "Name / Version / Vendor (après plusieurs minutes).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Peut déclencher la réparation automatique de programmes MSI et dure longtemps.",
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.namespaces",
+      "name": "Espaces de noms WMI",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimInstance -Namespace root -ClassName __Namespace | Select-Object Name",
+      "short_description": "Liste les espaces de noms WMI de premier niveau.",
+      "description": "root\\cimv2 (système), root\\wmi (matériel), root\\StandardCimv2 (réseau moderne), root\\Microsoft\\Windows\\Storage, root\\SecurityCenter2...",
+      "syntax": "Get-CimInstance -Namespace <String> -ClassName __Namespace",
+      "parameters": [],
+      "example": "Get-CimInstance -Namespace root\\Microsoft\\Windows -ClassName __Namespace",
+      "expected_result": "Liste des noms.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.securitycenter",
+      "name": "Antivirus enregistrés (SecurityCenter2)",
+      "category": "wmi",
+      "type": "powershell",
+      "command": "Get-CimInstance -Namespace root\\SecurityCenter2 -ClassName AntiVirusProduct | Select-Object displayName, pathToSignedProductExe, timestamp",
+      "short_description": "Liste les antivirus enregistrés auprès de Sécurité Windows.",
+      "description": "Affiche les produits antivirus déclarés au Centre de sécurité (Defender et antivirus tiers).",
+      "syntax": "Get-CimInstance -Namespace root\\SecurityCenter2 -ClassName AntiVirusProduct",
+      "parameters": [],
+      "example": "Get-CimInstance -Namespace root\\SecurityCenter2 -ClassName AntiVirusProduct",
+      "expected_result": "displayName : Windows Defender...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "antivirus installé"
+      ],
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.wmic-os",
+      "name": "wmic os get",
+      "category": "wmi",
+      "type": "cmd",
+      "command": "wmic os get Caption,Version,BuildNumber,OSArchitecture",
+      "short_description": "Informations sur Windows (WMIC, obsolète).",
+      "description": "Syntaxe historique : wmic <alias> get <propriétés>. WMIC est déprécié et désactivé par défaut sur les versions récentes de Windows 11 : préférez Get-CimInstance.",
+      "syntax": "wmic alias get propriétés [/format:list]",
+      "parameters": [
+        {
+          "name": "alias",
+          "description": "os, cpu, bios, diskdrive, process, service..."
+        },
+        {
+          "name": "/format:list",
+          "description": "Affichage en liste."
+        }
+      ],
+      "example": "wmic bios get serialnumber",
+      "expected_result": "Caption / Version / BuildNumber / OSArchitecture.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "notes": "WMIC est déprécié et désactivé par défaut sur Windows 11 24H2 et ultérieur."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "wmic.exe"
+        ]
+      },
+      "aliases": [
+        "wmic"
+      ],
+      "tags": [
+        "wmi",
+        "wmic"
+      ]
+    },
+    {
+      "id": "wmi.wmic-cpu",
+      "name": "wmic cpu get",
+      "category": "wmi",
+      "type": "cmd",
+      "command": "wmic cpu get Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed",
+      "short_description": "Informations sur le processeur (WMIC, obsolète).",
+      "description": "Équivalent : Get-CimInstance Win32_Processor.",
+      "syntax": "wmic cpu get propriétés",
+      "parameters": [],
+      "example": "wmic cpu get name",
+      "expected_result": "Name / NumberOfCores / ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "notes": "WMIC est déprécié."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "wmic.exe"
+        ]
+      },
+      "tags": [
+        "wmi",
+        "wmic"
+      ]
+    },
+    {
+      "id": "wmi.wmic-bios",
+      "name": "wmic bios get serialnumber",
+      "category": "wmi",
+      "type": "cmd",
+      "command": "wmic bios get serialnumber,smbiosbiosversion",
+      "short_description": "Numéro de série et version du BIOS (WMIC, obsolète).",
+      "description": "Équivalent : Get-CimInstance Win32_BIOS.",
+      "syntax": "wmic bios get propriétés",
+      "parameters": [],
+      "example": "wmic bios get serialnumber",
+      "expected_result": "SerialNumber / SMBIOSBIOSVersion.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "notes": "WMIC est déprécié."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "wmic.exe"
+        ]
+      },
+      "tags": [
+        "wmi",
+        "wmic"
+      ]
+    },
+    {
+      "id": "wmi.wmimgmt",
+      "name": "Contrôle WMI",
+      "category": "wmi",
+      "type": "gui",
+      "command": "wmimgmt.msc",
+      "short_description": "Ouvre la console Contrôle WMI (propriétés, sécurité, sauvegarde du référentiel).",
+      "description": "Console MMC de configuration du service WMI.",
+      "syntax": "wmimgmt.msc",
+      "parameters": [],
+      "example": "wmimgmt.msc",
+      "expected_result": "La console s'ouvre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "wmimgmt.msc"
+        ]
+      },
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.winmgmt-verify",
+      "name": "winmgmt /verifyrepository",
+      "category": "wmi",
+      "type": "cmd",
+      "command": "winmgmt /verifyrepository",
+      "short_description": "Vérifie la cohérence du référentiel WMI.",
+      "description": "Indique si le référentiel WMI est cohérent. En cas d'incohérence, « winmgmt /salvagerepository » tente une réparation.",
+      "syntax": "winmgmt [/verifyrepository [chemin] | /salvagerepository | /resetrepository | /backup fichier | /restore fichier indicateur]",
+      "parameters": [
+        {
+          "name": "/verifyrepository",
+          "description": "Vérifie."
+        },
+        {
+          "name": "/salvagerepository",
+          "description": "Répare en conservant les données."
+        },
+        {
+          "name": "/resetrepository",
+          "description": "Réinitialise (dernier recours)."
+        }
+      ],
+      "example": "winmgmt /verifyrepository",
+      "expected_result": "Le référentiel WMI est cohérent.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "repair",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "winmgmt.exe"
+        ]
+      },
+      "tags": [
+        "wmi"
+      ]
+    },
+    {
+      "id": "wmi.winmgmt-salvage",
+      "name": "winmgmt /salvagerepository",
+      "category": "wmi",
+      "type": "cmd",
+      "command": "winmgmt /salvagerepository",
+      "short_description": "Répare le référentiel WMI.",
+      "description": "Reconstruit un référentiel incohérent en récupérant les données lisibles. À utiliser si les commandes WMI/CIM échouent de manière inexpliquée.",
+      "syntax": "winmgmt /salvagerepository",
+      "parameters": [],
+      "example": "winmgmt /salvagerepository",
+      "expected_result": "Le référentiel WMI a été récupéré.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Des fournisseurs WMI de logiciels tiers peuvent devoir être réenregistrés.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "winmgmt.exe"
+        ]
+      },
+      "tags": [
+        "wmi",
+        "réparation"
+      ]
+    }
+  ]
+}

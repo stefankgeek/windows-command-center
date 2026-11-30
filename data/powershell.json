@@ -1,0 +1,969 @@
+{
+  "file_version": 1,
+  "description": "PowerShell : découverte des commandes, aide, modules, pipeline, export, web.",
+  "commands": [
+    {
+      "id": "ps.version",
+      "name": "$PSVersionTable",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "$PSVersionTable",
+      "short_description": "Affiche la version de PowerShell et de ses composants.",
+      "description": "PSVersion (5.1 pour Windows PowerShell intégré, 7.x pour PowerShell installé séparément), édition, version CLR, build de Windows.",
+      "syntax": "$PSVersionTable",
+      "parameters": [],
+      "example": "$PSVersionTable.PSVersion",
+      "expected_result": "PSVersion 5.1.19041.xxxx ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "aliases": [
+        "version powershell"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.get-command",
+      "name": "Get-Command",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Command -Noun <nom>*",
+      "short_description": "Recherche les commandes PowerShell disponibles.",
+      "description": "Trouve les cmdlets, fonctions, alias et programmes par nom, verbe, nom (Noun) ou module.",
+      "syntax": "Get-Command [[-Name] <String[]>] [-Verb <String[]>] [-Noun <String[]>] [-Module <String[]>] [-CommandType <CommandTypes>]",
+      "parameters": [
+        {
+          "name": "-Verb",
+          "description": "Verbe (Get, Set...)."
+        },
+        {
+          "name": "-Noun",
+          "description": "Nom (Service, Process...)."
+        },
+        {
+          "name": "-Module",
+          "description": "Module."
+        }
+      ],
+      "example": "Get-Command -Noun *Firewall* -Module NetSecurity",
+      "expected_result": "CommandType / Name / Version / Source.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-Command"
+        ]
+      },
+      "aliases": [
+        "gcm",
+        "trouver commande"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.get-help",
+      "name": "Get-Help",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Help <commande> -Full",
+      "short_description": "Affiche l'aide d'une commande PowerShell.",
+      "description": "Aide intégrée : syntaxe, description, paramètres, exemples (-Examples). L'aide complète peut nécessiter Update-Help (Internet, administrateur).",
+      "syntax": "Get-Help [[-Name] <String>] [-Full | -Detailed | -Examples | -Parameter <String> | -Online]",
+      "parameters": [
+        {
+          "name": "-Examples",
+          "description": "Exemples seulement."
+        },
+        {
+          "name": "-Full",
+          "description": "Aide complète."
+        },
+        {
+          "name": "-Parameter",
+          "description": "Aide d'un paramètre."
+        },
+        {
+          "name": "-Online",
+          "description": "Ouvre l'aide en ligne."
+        }
+      ],
+      "example": "Get-Help Get-Service -Examples",
+      "expected_result": "Texte d'aide.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-Help"
+        ]
+      },
+      "aliases": [
+        "aide",
+        "man"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.update-help",
+      "name": "Update-Help",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Update-Help -UICulture en-US -ErrorAction SilentlyContinue",
+      "short_description": "Télécharge l'aide complète des cmdlets (Internet, administrateur).",
+      "description": "Met à jour les fichiers d'aide des modules. L'aide est surtout disponible en anglais (en-US).",
+      "syntax": "Update-Help [[-Module] <String[]>] [-UICulture <CultureInfo[]>] [-Force]",
+      "parameters": [
+        {
+          "name": "-UICulture",
+          "description": "Langue de l'aide."
+        },
+        {
+          "name": "-Force",
+          "description": "Force le téléchargement."
+        }
+      ],
+      "example": "Update-Help -Module NetSecurity -UICulture en-US",
+      "expected_result": "Progression du téléchargement.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Télécharge des fichiers d'aide ; sans effet sur le système.",
+      "requires": {
+        "ps_commands": [
+          "Update-Help"
+        ]
+      },
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.get-module",
+      "name": "Get-Module -ListAvailable",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Module -ListAvailable | Sort-Object Name | Format-Table Name, Version, ModuleType -AutoSize",
+      "short_description": "Liste les modules PowerShell installés.",
+      "description": "Affiche les modules disponibles sur l'ordinateur (sans -ListAvailable : seulement ceux chargés dans la session).",
+      "syntax": "Get-Module [[-Name] <String[]>] [-ListAvailable] [-All]",
+      "parameters": [
+        {
+          "name": "-ListAvailable",
+          "description": "Tous les modules installés."
+        }
+      ],
+      "example": "Get-Module -ListAvailable -Name Net*",
+      "expected_result": "Tableau Name / Version / ModuleType.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Module"
+        ]
+      },
+      "aliases": [
+        "modules"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.get-alias",
+      "name": "Get-Alias",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Alias | Sort-Object Name",
+      "short_description": "Liste les alias PowerShell (dir, ls, cd, cp...).",
+      "description": "Les alias sont des raccourcis vers des cmdlets : ls → Get-ChildItem, cp → Copy-Item, ps → Get-Process...",
+      "syntax": "Get-Alias [[-Name] <String[]>] [-Definition <String[]>]",
+      "parameters": [
+        {
+          "name": "-Definition",
+          "description": "Alias d'une cmdlet."
+        }
+      ],
+      "example": "Get-Alias -Definition Get-ChildItem",
+      "expected_result": "CommandType / Name.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Alias",
+          "Sort-Object"
+        ]
+      },
+      "aliases": [
+        "alias"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.get-member",
+      "name": "Get-Member",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Service | Get-Member",
+      "short_description": "Affiche les propriétés et méthodes d'un objet.",
+      "description": "Indispensable pour savoir quelles propriétés filtrer ou afficher. Alias : gm.",
+      "syntax": "<objet> | Get-Member [-MemberType <PSMemberTypes>] [[-Name] <String[]>]",
+      "parameters": [
+        {
+          "name": "-MemberType",
+          "description": "Property, Method..."
+        }
+      ],
+      "example": "Get-Process | Get-Member -MemberType Property",
+      "expected_result": "TypeName / Name / MemberType / Definition.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Service",
+          "Get-Member"
+        ]
+      },
+      "aliases": [
+        "gm",
+        "propriétés"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.where-object",
+      "name": "Where-Object",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Service | Where-Object Status -eq 'Running'",
+      "short_description": "Filtre des objets selon une condition.",
+      "description": "Opérateurs : -eq, -ne, -gt, -lt, -like (caractères génériques), -match (regex), -contains. Alias : where, ?.",
+      "syntax": "<objets> | Where-Object [-Property] <String> [[-Value] <Object>] -eq | -like | ...\n<objets> | Where-Object { condition }",
+      "parameters": [
+        {
+          "name": "-eq / -ne",
+          "description": "Égal / différent."
+        },
+        {
+          "name": "-gt / -lt",
+          "description": "Supérieur / inférieur."
+        },
+        {
+          "name": "-like",
+          "description": "Motif avec *."
+        },
+        {
+          "name": "-match",
+          "description": "Expression régulière."
+        }
+      ],
+      "example": "Get-Process | Where-Object { $_.WorkingSet64 -gt 500MB }",
+      "expected_result": "Objets correspondants.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Service",
+          "Where-Object"
+        ]
+      },
+      "aliases": [
+        "filtrer",
+        "where",
+        "?"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.select-object",
+      "name": "Select-Object",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Process | Select-Object -First 5 Name, Id, CPU",
+      "short_description": "Sélectionne des propriétés ou un nombre d'objets.",
+      "description": "-Property choisit les colonnes, -First/-Last limitent, -Unique dédoublonne, -ExpandProperty extrait une valeur. Alias : select.",
+      "syntax": "Select-Object [[-Property] <Object[]>] [-First <Int32>] [-Last <Int32>] [-Unique] [-ExpandProperty <String>]",
+      "parameters": [
+        {
+          "name": "-Property",
+          "description": "Propriétés."
+        },
+        {
+          "name": "-First / -Last",
+          "description": "Nombre d'objets."
+        },
+        {
+          "name": "-ExpandProperty",
+          "description": "Valeur brute."
+        }
+      ],
+      "example": "Get-Service | Select-Object -ExpandProperty Name",
+      "expected_result": "Tableau réduit.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Process",
+          "Select-Object"
+        ]
+      },
+      "aliases": [
+        "select"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.sort-object",
+      "name": "Sort-Object",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10",
+      "short_description": "Trie des objets selon une ou plusieurs propriétés.",
+      "description": "Tri croissant par défaut ; -Descending pour décroissant. Alias : sort.",
+      "syntax": "Sort-Object [[-Property] <Object[]>] [-Descending] [-Unique]",
+      "parameters": [
+        {
+          "name": "-Descending",
+          "description": "Décroissant."
+        },
+        {
+          "name": "-Unique",
+          "description": "Sans doublon."
+        }
+      ],
+      "example": "Get-ChildItem | Sort-Object Length -Descending",
+      "expected_result": "Objets triés.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Process",
+          "Sort-Object",
+          "Select-Object"
+        ]
+      },
+      "aliases": [
+        "sort",
+        "trier"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.measure-object",
+      "name": "Measure-Object",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-ChildItem C:\\Windows\\System32 -File | Measure-Object -Property Length -Sum -Average -Maximum",
+      "short_description": "Compte des objets et calcule somme, moyenne, minimum et maximum.",
+      "description": "Alias : measure.",
+      "syntax": "Measure-Object [[-Property] <String[]>] [-Sum] [-Average] [-Maximum] [-Minimum] [-Line] [-Word] [-Character]",
+      "parameters": [
+        {
+          "name": "-Sum / -Average",
+          "description": "Somme / moyenne."
+        },
+        {
+          "name": "-Line / -Word",
+          "description": "Comptage de texte."
+        }
+      ],
+      "example": "Get-Service | Measure-Object",
+      "expected_result": "Count / Sum / Average / Maximum.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-ChildItem",
+          "Measure-Object"
+        ]
+      },
+      "aliases": [
+        "compter"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.group-object",
+      "name": "Group-Object",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Service | Group-Object Status",
+      "short_description": "Regroupe des objets par valeur de propriété et les compte.",
+      "description": "Alias : group.",
+      "syntax": "Group-Object [[-Property] <Object[]>] [-NoElement]",
+      "parameters": [
+        {
+          "name": "-NoElement",
+          "description": "Comptage seulement."
+        }
+      ],
+      "example": "Get-ChildItem C:\\Windows -File | Group-Object Extension -NoElement | Sort-Object Count -Descending",
+      "expected_result": "Count / Name / Group.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Service",
+          "Group-Object"
+        ]
+      },
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.format-list",
+      "name": "Format-List / Format-Table",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Service -Name Spooler | Format-List *",
+      "short_description": "Affiche toutes les propriétés d'un objet (liste) ou un tableau.",
+      "description": "Format-List * montre toutes les propriétés ; Format-Table -AutoSize ajuste les colonnes. À placer en fin de pipeline. Alias : fl, ft.",
+      "syntax": "Format-List [[-Property] <Object[]>]\nFormat-Table [[-Property] <Object[]>] [-AutoSize] [-Wrap]",
+      "parameters": [
+        {
+          "name": "-AutoSize",
+          "description": "Ajuste les colonnes."
+        },
+        {
+          "name": "-Wrap",
+          "description": "Retour à la ligne."
+        }
+      ],
+      "example": "Get-Process -Id $PID | Format-List *",
+      "expected_result": "Liste Propriété : Valeur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Service",
+          "Format-List"
+        ]
+      },
+      "aliases": [
+        "fl",
+        "ft"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.export-csv",
+      "name": "Export-Csv",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Process | Select-Object Name, Id, CPU | Export-Csv -Path \"$env:USERPROFILE\\Desktop\\processus.csv\" -NoTypeInformation -Encoding UTF8 -Delimiter ';'",
+      "short_description": "Exporte des objets dans un fichier CSV (ouvrable dans Excel).",
+      "description": "Écrit un fichier CSV. -Delimiter ';' convient à Excel en français ; -NoTypeInformation retire la ligne #TYPE.",
+      "syntax": "Export-Csv [-Path] <String> [-NoTypeInformation] [-Delimiter <Char>] [-Encoding <Encoding>] [-Append]",
+      "parameters": [
+        {
+          "name": "-Delimiter",
+          "description": "Séparateur (; pour Excel français)."
+        },
+        {
+          "name": "-Encoding",
+          "description": "UTF8 recommandé."
+        },
+        {
+          "name": "-Append",
+          "description": "Ajoute au fichier."
+        }
+      ],
+      "example": "Get-Service | Export-Csv C:\\Temp\\services.csv -NoTypeInformation -Delimiter ';'",
+      "expected_result": "Aucun affichage ; fichier créé.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Écrase le fichier s'il existe.",
+      "requires": {
+        "ps_commands": [
+          "Get-Process",
+          "Export-Csv"
+        ]
+      },
+      "aliases": [
+        "excel",
+        "csv"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.convertto-json",
+      "name": "ConvertTo-Json",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Service -Name Spooler | Select-Object Name, Status, StartType | ConvertTo-Json",
+      "short_description": "Convertit des objets en texte JSON.",
+      "description": "-Depth fixe la profondeur (2 par défaut) ; ConvertFrom-Json fait l'inverse.",
+      "syntax": "ConvertTo-Json [-InputObject] <Object> [-Depth <Int32>] [-Compress]",
+      "parameters": [
+        {
+          "name": "-Depth",
+          "description": "Profondeur."
+        },
+        {
+          "name": "-Compress",
+          "description": "Sans indentation."
+        }
+      ],
+      "example": "Get-ComputerInfo -Property Os* | ConvertTo-Json",
+      "expected_result": "Texte JSON.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Service",
+          "ConvertTo-Json"
+        ]
+      },
+      "aliases": [
+        "json"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.out-file",
+      "name": "Out-File",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Service | Out-File -FilePath \"$env:USERPROFILE\\Desktop\\services.txt\" -Encoding utf8",
+      "short_description": "Enregistre la sortie d'une commande dans un fichier texte.",
+      "description": "Équivalent de la redirection >. -Append ajoute à la fin.",
+      "syntax": "Out-File [-FilePath] <String> [-Encoding <Encoding>] [-Append] [-Width <Int32>]",
+      "parameters": [
+        {
+          "name": "-Append",
+          "description": "Ajoute."
+        },
+        {
+          "name": "-Width",
+          "description": "Largeur des lignes."
+        }
+      ],
+      "example": "ipconfig /all | Out-File C:\\Temp\\ip.txt",
+      "expected_result": "Aucun affichage ; fichier créé.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Écrase le fichier s'il existe (sauf -Append).",
+      "requires": {
+        "ps_commands": [
+          "Get-Service",
+          "Out-File"
+        ]
+      },
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.out-gridview",
+      "name": "Out-GridView",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Process | Out-GridView -Title \"Processus\"",
+      "short_description": "Affiche des résultats dans une fenêtre filtrable et triable.",
+      "description": "Ouvre une grille interactive (recherche, tri, filtres). -PassThru renvoie les lignes sélectionnées.",
+      "syntax": "Out-GridView [-Title <String>] [-PassThru] [-OutputMode {None | Single | Multiple}]",
+      "parameters": [
+        {
+          "name": "-PassThru",
+          "description": "Renvoie la sélection."
+        }
+      ],
+      "example": "Get-Service | Out-GridView",
+      "expected_result": "Une fenêtre s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Process",
+          "Out-GridView"
+        ]
+      },
+      "aliases": [
+        "tableau interactif"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.history",
+      "name": "Get-History",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-History",
+      "short_description": "Affiche l'historique des commandes de la session PowerShell.",
+      "description": "Dans le terminal intégré, chaque commande s'exécute dans une nouvelle session : utilisez plutôt l'historique de Windows Command Center. L'historique persistant de PSReadLine se trouve dans (Get-PSReadLineOption).HistorySavePath.",
+      "syntax": "Get-History [[-Id] <Int64[]>] [[-Count] <Int32>]",
+      "parameters": [
+        {
+          "name": "-Count",
+          "description": "Nombre de commandes."
+        }
+      ],
+      "example": "Get-Content (Get-PSReadLineOption).HistorySavePath -Tail 20",
+      "expected_result": "Id / CommandLine (vide dans le terminal intégré).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-History"
+        ]
+      },
+      "aliases": [
+        "historique"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.invoke-webrequest",
+      "name": "Invoke-WebRequest",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Invoke-WebRequest -Uri \"<https://adresse>\" -UseBasicParsing | Select-Object StatusCode, StatusDescription",
+      "short_description": "Effectue une requête HTTP/HTTPS (test de site, téléchargement).",
+      "description": "Interroge une URL. -OutFile enregistre le contenu. -UseBasicParsing évite le moteur d'Internet Explorer (PowerShell 5.1). Internet requis.",
+      "syntax": "Invoke-WebRequest [-Uri] <Uri> [-Method <WebRequestMethod>] [-OutFile <String>] [-UseBasicParsing] [-Headers <IDictionary>]",
+      "parameters": [
+        {
+          "name": "-OutFile",
+          "description": "Fichier de destination."
+        },
+        {
+          "name": "-Method",
+          "description": "GET, POST, HEAD..."
+        },
+        {
+          "name": "-UseBasicParsing",
+          "description": "Analyse simple."
+        }
+      ],
+      "example": "Invoke-WebRequest -Uri https://www.microsoft.com -UseBasicParsing -Method Head",
+      "expected_result": "StatusCode 200 / OK.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Invoke-WebRequest"
+        ]
+      },
+      "aliases": [
+        "iwr",
+        "wget",
+        "curl",
+        "télécharger"
+      ],
+      "tags": [
+        "powershell",
+        "réseau"
+      ]
+    },
+    {
+      "id": "ps.invoke-restmethod",
+      "name": "Invoke-RestMethod",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Invoke-RestMethod -Uri \"<https://api.exemple/...>\"",
+      "short_description": "Appelle une API web et convertit la réponse JSON en objets.",
+      "description": "Comme Invoke-WebRequest, mais retourne directement des objets PowerShell. Internet requis.",
+      "syntax": "Invoke-RestMethod [-Uri] <Uri> [-Method <WebRequestMethod>] [-Body <Object>] [-Headers <IDictionary>]",
+      "parameters": [
+        {
+          "name": "-Method",
+          "description": "GET, POST..."
+        },
+        {
+          "name": "-Body",
+          "description": "Corps de la requête."
+        }
+      ],
+      "example": "Invoke-RestMethod -Uri https://api.github.com/repos/PowerShell/PowerShell/releases/latest | Select-Object tag_name",
+      "expected_result": "Objets issus du JSON.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "network"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Invoke-RestMethod"
+        ]
+      },
+      "aliases": [
+        "irm",
+        "api"
+      ],
+      "tags": [
+        "powershell",
+        "réseau"
+      ]
+    },
+    {
+      "id": "ps.measure-command",
+      "name": "Measure-Command",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Measure-Command { <commandes> }",
+      "short_description": "Mesure la durée d'exécution d'une commande.",
+      "description": "Exécute le bloc et retourne le temps écoulé (la sortie du bloc n'est pas affichée).",
+      "syntax": "Measure-Command [-Expression] <ScriptBlock>",
+      "parameters": [],
+      "example": "Measure-Command { Get-ChildItem C:\\Windows -Recurse -ErrorAction SilentlyContinue }",
+      "expected_result": "Days / Hours / Minutes / Seconds / Milliseconds / TotalSeconds.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Measure-Command"
+        ]
+      },
+      "aliases": [
+        "chronomètre",
+        "durée"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.pwsh",
+      "name": "Ouvrir PowerShell",
+      "category": "powershell",
+      "type": "gui",
+      "command": "powershell.exe",
+      "short_description": "Ouvre une fenêtre Windows PowerShell.",
+      "description": "Lance une console PowerShell interactive séparée (pour les commandes qui demandent une saisie).",
+      "syntax": "powershell.exe [-NoExit] [-Command ...]",
+      "parameters": [
+        {
+          "name": "-NoExit",
+          "description": "Garde la fenêtre ouverte après -Command."
+        }
+      ],
+      "example": "powershell.exe",
+      "expected_result": "Une fenêtre PowerShell s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "powershell.exe"
+        ]
+      },
+      "aliases": [
+        "console powershell"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.pwsh-admin",
+      "name": "Ouvrir PowerShell (administrateur)",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Start-Process powershell.exe -Verb RunAs",
+      "short_description": "Ouvre une fenêtre PowerShell en tant qu'administrateur.",
+      "description": "Demande l'élévation (fenêtre UAC) puis ouvre une console PowerShell administrateur.",
+      "syntax": "Start-Process powershell.exe -Verb RunAs",
+      "parameters": [],
+      "example": "Start-Process powershell.exe -Verb RunAs",
+      "expected_result": "Fenêtre UAC puis console administrateur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Start-Process"
+        ]
+      },
+      "aliases": [
+        "powershell administrateur"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    },
+    {
+      "id": "ps.cmd-admin",
+      "name": "Ouvrir l'invite de commandes (administrateur)",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Start-Process cmd.exe -Verb RunAs",
+      "short_description": "Ouvre une invite de commandes en tant qu'administrateur.",
+      "description": "Demande l'élévation (fenêtre UAC) puis ouvre cmd.exe administrateur.",
+      "syntax": "Start-Process cmd.exe -Verb RunAs",
+      "parameters": [],
+      "example": "Start-Process cmd.exe -Verb RunAs",
+      "expected_result": "Fenêtre UAC puis invite de commandes administrateur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "cmd",
+        "gui_tools"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Start-Process"
+        ]
+      },
+      "aliases": [
+        "cmd administrateur"
+      ],
+      "tags": [
+        "powershell"
+      ]
+    }
+  ]
+}
