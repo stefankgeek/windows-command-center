@@ -97,7 +97,7 @@ QStatusBar {{ background: {SIDEBAR}; color: {TEXT_DIM}; border-top: 1px solid {B
 QStatusBar QLabel {{ background: transparent; color: {TEXT_DIM}; padding: 0 8px; }}
 
 #Sidebar {{ background: {SIDEBAR}; border: none; border-right: 1px solid {BORDER}; outline: 0; padding: 6px 4px; }}
-#Sidebar::item {{ padding: 7px 10px; margin: 1px 2px; border-radius: 6px; color: {TEXT_DIM}; }}
+#Sidebar::item {{ padding: 5px 10px; margin: 0px 2px; border-radius: 6px; color: {TEXT_DIM}; }}
 #Sidebar::item:hover {{ background: {CARD}; color: {TEXT}; }}
 #Sidebar::item:selected {{ background: {CARD_HOVER}; color: {TEXT}; border-left: 3px solid {ACCENT}; }}
 
