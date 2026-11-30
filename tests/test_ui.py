@@ -272,6 +272,17 @@ def test_dashboard_fills_tiles(window):
     assert dash.refresh_button.isEnabled()
 
 
+def test_close_saves_geometry_and_restores(qtbot, window, catalog):
+    window.resize(1111, 777)
+    window.show_category("network")
+    window.close()
+    store = UserStore()
+    assert store.get("window_geometry") and store.get("last_category") == "network"
+    w2 = MainWindow(store, catalog, FakeDetector())
+    qtbot.addWidget(w2)
+    assert w2.width() == 1111
+
+
 def test_card_context_actions(window, catalog):
     cmd = catalog.get("net.getmac")
     card = window.make_card(cmd)
