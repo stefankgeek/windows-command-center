@@ -1,0 +1,599 @@
+{
+  "file_version": 1,
+  "description": "Registre Windows : lecture, recherche, sauvegarde, modification (reg et PowerShell).",
+  "commands": [
+    {
+      "id": "reg.query",
+      "name": "reg query",
+      "category": "registry",
+      "type": "cmd",
+      "command": "reg query \"<clé>\"",
+      "short_description": "Affiche les valeurs et sous-clés d'une clé de registre.",
+      "description": "Lit le registre. Racines : HKLM, HKCU, HKCR, HKU, HKCC. /s parcourt les sous-clés, /f recherche un texte.",
+      "syntax": "reg query clé [/v valeur | /ve] [/s] [/f données [/k] [/d] [/c] [/e]] [/t type] [/z] [/se séparateur] [/reg:32 | /reg:64]",
+      "parameters": [
+        {
+          "name": "/v valeur",
+          "description": "Valeur précise."
+        },
+        {
+          "name": "/ve",
+          "description": "Valeur par défaut."
+        },
+        {
+          "name": "/s",
+          "description": "Toutes les sous-clés."
+        },
+        {
+          "name": "/f données",
+          "description": "Texte recherché."
+        },
+        {
+          "name": "/k",
+          "description": "Recherche dans les noms de clés."
+        },
+        {
+          "name": "/d",
+          "description": "Recherche dans les données."
+        },
+        {
+          "name": "/t",
+          "description": "Type de valeur."
+        },
+        {
+          "name": "/reg:32 | /reg:64",
+          "description": "Vue 32 ou 64 bits du registre."
+        }
+      ],
+      "example": "reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\"",
+      "expected_result": "Liste NOM TYPE DONNÉES.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "aliases": [
+        "lire registre"
+      ],
+      "tags": [
+        "registre"
+      ]
+    },
+    {
+      "id": "reg.query-run",
+      "name": "Démarrage automatique (registre)",
+      "category": "registry",
+      "type": "cmd",
+      "command": "reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run & reg query HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run & reg query HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "short_description": "Liste les programmes lancés au démarrage via les clés Run.",
+      "description": "Lit les trois emplacements Run (utilisateur, machine 64 bits et 32 bits).",
+      "syntax": "reg query <clé Run>",
+      "parameters": [],
+      "example": "reg query HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "expected_result": "Valeurs NOM REG_SZ chemin.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "aliases": [
+        "démarrage",
+        "autorun"
+      ],
+      "tags": [
+        "registre",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "reg.search",
+      "name": "reg query /f",
+      "category": "registry",
+      "type": "cmd",
+      "command": "reg query HKLM\\SOFTWARE /f \"<texte>\" /s",
+      "short_description": "Recherche un texte dans le registre.",
+      "description": "Parcourt une branche et affiche les clés, valeurs ou données contenant le texte. Peut être long sur HKLM entier.",
+      "syntax": "reg query clé /f texte /s [/k] [/v] [/d] [/e] [/c]",
+      "parameters": [
+        {
+          "name": "/k",
+          "description": "Noms de clés seulement."
+        },
+        {
+          "name": "/d",
+          "description": "Données seulement."
+        },
+        {
+          "name": "/e",
+          "description": "Correspondance exacte."
+        },
+        {
+          "name": "/c",
+          "description": "Respecte la casse."
+        }
+      ],
+      "example": "reg query HKCU\\Software /f \"OneDrive\" /k /s",
+      "expected_result": "Résultats puis « Fin de la recherche : x correspondance(s) trouvée(s). »",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "aliases": [
+        "chercher registre"
+      ],
+      "tags": [
+        "registre"
+      ]
+    },
+    {
+      "id": "reg.add",
+      "name": "reg add",
+      "category": "registry",
+      "type": "cmd",
+      "command": "reg add \"<clé>\" /v <valeur> /t REG_DWORD /d <données> /f",
+      "short_description": "Crée ou modifie une valeur de registre.",
+      "description": "Ajoute une clé ou une valeur. Types : REG_SZ, REG_EXPAND_SZ, REG_MULTI_SZ, REG_DWORD, REG_QWORD, REG_BINARY, REG_NONE. /f écrase sans demander.",
+      "syntax": "reg add clé [{/v valeur | /ve}] [/t type] [/s séparateur] [/d données] [/f] [/reg:32 | /reg:64]",
+      "parameters": [
+        {
+          "name": "/v",
+          "description": "Nom de la valeur."
+        },
+        {
+          "name": "/ve",
+          "description": "Valeur par défaut."
+        },
+        {
+          "name": "/t",
+          "description": "Type."
+        },
+        {
+          "name": "/d",
+          "description": "Données."
+        },
+        {
+          "name": "/f",
+          "description": "Écrase sans confirmation."
+        }
+      ],
+      "example": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v HideFileExt /t REG_DWORD /d 0 /f",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une modification erronée du registre peut empêcher Windows ou des programmes de fonctionner. Exportez la clé avant (reg export).",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "aliases": [
+        "modifier registre"
+      ],
+      "tags": [
+        "registre"
+      ]
+    },
+    {
+      "id": "reg.delete",
+      "name": "reg delete",
+      "category": "registry",
+      "type": "cmd",
+      "command": "reg delete \"<clé>\" /v <valeur>",
+      "short_description": "Supprime une valeur ou une clé de registre.",
+      "description": "Supprime une valeur (/v), la valeur par défaut (/ve), toutes les valeurs (/va) ou, sans option, la clé entière avec ses sous-clés.",
+      "syntax": "reg delete clé [{/v valeur | /ve | /va}] [/f] [/reg:32 | /reg:64]",
+      "parameters": [
+        {
+          "name": "/v",
+          "description": "Valeur à supprimer."
+        },
+        {
+          "name": "/va",
+          "description": "Toutes les valeurs de la clé."
+        },
+        {
+          "name": "/f",
+          "description": "Sans confirmation."
+        }
+      ],
+      "example": "reg delete \"HKCU\\Software\\AncienLogiciel\" /f",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Une modification erronée du registre peut empêcher Windows ou des programmes de fonctionner. Exportez la clé avant (reg export).",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "aliases": [
+        "supprimer registre"
+      ],
+      "tags": [
+        "registre",
+        "suppression"
+      ]
+    },
+    {
+      "id": "reg.export",
+      "name": "reg export",
+      "category": "registry",
+      "type": "cmd",
+      "command": "reg export \"<clé>\" \"<fichier.reg>\" /y",
+      "short_description": "Sauvegarde une clé de registre dans un fichier .reg.",
+      "description": "Exporte la clé et ses sous-clés au format .reg (texte). Double-cliquer le fichier (ou reg import) restaure le contenu.",
+      "syntax": "reg export clé fichier [/y] [/reg:32 | /reg:64]",
+      "parameters": [
+        {
+          "name": "/y",
+          "description": "Écrase le fichier sans demander."
+        }
+      ],
+      "example": "reg export \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" C:\\Temp\\run.reg /y",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Crée un fichier ; il peut contenir des informations confidentielles.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "aliases": [
+        "sauvegarde registre"
+      ],
+      "tags": [
+        "registre",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "reg.import",
+      "name": "reg import",
+      "category": "registry",
+      "type": "cmd",
+      "command": "reg import \"<fichier.reg>\"",
+      "short_description": "Importe un fichier .reg dans le registre.",
+      "description": "Fusionne le contenu d'un fichier .reg dans le registre (crée ou remplace les valeurs qu'il contient).",
+      "syntax": "reg import fichier [/reg:32 | /reg:64]",
+      "parameters": [],
+      "example": "reg import C:\\Temp\\run.reg",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Un fichier .reg peut modifier n'importe quelle partie du registre : n'importez que des fichiers de confiance.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "tags": [
+        "registre"
+      ]
+    },
+    {
+      "id": "reg.save",
+      "name": "reg save",
+      "category": "registry",
+      "type": "cmd",
+      "command": "reg save \"<clé>\" \"<fichier.hiv>\" /y",
+      "short_description": "Sauvegarde une clé de registre au format ruche binaire.",
+      "description": "Enregistre une copie binaire exacte (avec sécurité) d'une clé, restaurable avec reg restore. Nécessite les droits administrateur pour HKLM.",
+      "syntax": "reg save clé fichier [/y] [/reg:32 | /reg:64]",
+      "parameters": [
+        {
+          "name": "/y",
+          "description": "Écrase le fichier."
+        }
+      ],
+      "example": "reg save HKLM\\SOFTWARE C:\\Temp\\software.hiv /y",
+      "expected_result": "L'opération a réussi.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Crée un fichier contenant potentiellement des données sensibles.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "tags": [
+        "registre",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "reg.compare",
+      "name": "reg compare",
+      "category": "registry",
+      "type": "cmd",
+      "command": "reg compare \"<clé1>\" \"<clé2>\" /s",
+      "short_description": "Compare deux clés de registre.",
+      "description": "Affiche les différences entre deux clés (ou deux ordinateurs). /od affiche les différences, /os les identiques, /oa tout.",
+      "syntax": "reg compare clé1 clé2 [{/v valeur | /ve}] [{/oa | /od | /os | /on}] [/s]",
+      "parameters": [
+        {
+          "name": "/s",
+          "description": "Sous-clés."
+        },
+        {
+          "name": "/od",
+          "description": "Différences uniquement."
+        }
+      ],
+      "example": "reg compare HKCU\\Software\\App HKCU\\Software\\App_old /s",
+      "expected_result": "Résultat : identiques ou différents.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "tags": [
+        "registre"
+      ]
+    },
+    {
+      "id": "reg.regedit",
+      "name": "Éditeur du Registre",
+      "category": "registry",
+      "type": "gui",
+      "command": "regedit",
+      "short_description": "Ouvre l'Éditeur du Registre.",
+      "description": "Interface graphique d'exploration et de modification du registre. Fichier > Exporter permet de sauvegarder une branche.",
+      "syntax": "regedit [/m] [/s fichier.reg] [/e fichier clé]",
+      "parameters": [
+        {
+          "name": "/m",
+          "description": "Ouvre une nouvelle instance."
+        },
+        {
+          "name": "/e",
+          "description": "Exporte une clé."
+        }
+      ],
+      "example": "regedit",
+      "expected_result": "L'Éditeur du Registre s'ouvre (confirmation UAC).",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "regedit.exe"
+        ]
+      },
+      "aliases": [
+        "regedit"
+      ],
+      "tags": [
+        "registre"
+      ]
+    },
+    {
+      "id": "reg.ps-getitemproperty",
+      "name": "Get-ItemProperty (registre)",
+      "category": "registry",
+      "type": "powershell",
+      "command": "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" | Select-Object ProductName, DisplayVersion, CurrentBuild, UBR, EditionID, InstallDate",
+      "short_description": "Lit des valeurs de registre (PowerShell).",
+      "description": "Le registre est accessible comme un lecteur : HKLM:\\ et HKCU:\\. Get-ItemProperty retourne les valeurs d'une clé.",
+      "syntax": "Get-ItemProperty [-Path] <String[]> [[-Name] <String[]>]",
+      "parameters": [
+        {
+          "name": "-Path",
+          "description": "Clé (HKLM:\\..., HKCU:\\...)."
+        },
+        {
+          "name": "-Name",
+          "description": "Valeur précise."
+        }
+      ],
+      "example": "Get-ItemProperty HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "expected_result": "Liste nom : valeur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-ItemProperty",
+          "Select-Object"
+        ]
+      },
+      "tags": [
+        "registre",
+        "powershell"
+      ]
+    },
+    {
+      "id": "reg.ps-gci",
+      "name": "Get-ChildItem (registre)",
+      "category": "registry",
+      "type": "powershell",
+      "command": "Get-ChildItem -Path \"HKCU:\\Software\" | Select-Object PSChildName",
+      "short_description": "Liste les sous-clés d'une clé de registre (PowerShell).",
+      "description": "Parcourt le registre comme un dossier ; -Recurse descend dans les sous-clés.",
+      "syntax": "Get-ChildItem -Path HKCU:\\... [-Recurse]",
+      "parameters": [
+        {
+          "name": "-Recurse",
+          "description": "Sous-clés."
+        }
+      ],
+      "example": "Get-ChildItem HKLM:\\SOFTWARE\\Microsoft",
+      "expected_result": "Liste des sous-clés.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-ChildItem"
+        ]
+      },
+      "tags": [
+        "registre",
+        "powershell"
+      ]
+    },
+    {
+      "id": "reg.ps-set",
+      "name": "Set-ItemProperty (registre)",
+      "category": "registry",
+      "type": "powershell",
+      "command": "Set-ItemProperty -Path \"<HKCU:\\clé>\" -Name \"<valeur>\" -Value <données>",
+      "short_description": "Modifie une valeur de registre (PowerShell).",
+      "description": "Change la donnée d'une valeur existante. Pour en créer une nouvelle avec un type précis : New-ItemProperty -PropertyType DWord.",
+      "syntax": "Set-ItemProperty [-Path] <String[]> [-Name] <String> [-Value] <Object> [-Type <RegistryValueKind>]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Valeur."
+        },
+        {
+          "name": "-Value",
+          "description": "Nouvelle donnée."
+        },
+        {
+          "name": "-Type",
+          "description": "String, DWord, QWord, Binary, MultiString, ExpandString."
+        }
+      ],
+      "example": "Set-ItemProperty -Path HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced -Name HideFileExt -Value 0",
+      "expected_result": "Aucun affichage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une modification erronée du registre peut empêcher Windows ou des programmes de fonctionner. Exportez la clé avant (reg export).",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Set-ItemProperty"
+        ]
+      },
+      "tags": [
+        "registre",
+        "powershell"
+      ]
+    },
+    {
+      "id": "reg.ps-remove",
+      "name": "Remove-ItemProperty (registre)",
+      "category": "registry",
+      "type": "powershell",
+      "command": "Remove-ItemProperty -Path \"<HKCU:\\clé>\" -Name \"<valeur>\"",
+      "short_description": "Supprime une valeur de registre (PowerShell).",
+      "description": "Supprime la valeur indiquée ; Remove-Item -Recurse supprimerait la clé entière.",
+      "syntax": "Remove-ItemProperty [-Path] <String[]> [-Name] <String[]> [-WhatIf]",
+      "parameters": [
+        {
+          "name": "-WhatIf",
+          "description": "Simulation."
+        }
+      ],
+      "example": "Remove-ItemProperty -Path HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run -Name AncienProgramme -WhatIf",
+      "expected_result": "Aucun affichage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Une modification erronée du registre peut empêcher Windows ou des programmes de fonctionner. Exportez la clé avant (reg export).",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Remove-ItemProperty"
+        ]
+      },
+      "tags": [
+        "registre",
+        "powershell",
+        "suppression"
+      ]
+    }
+  ]
+}

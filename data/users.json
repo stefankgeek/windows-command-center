@@ -1,0 +1,988 @@
+{
+  "file_version": 1,
+  "description": "Utilisateurs et permissions : comptes et groupes locaux, identifiants, autorisations NTFS.",
+  "commands": [
+    {
+      "id": "users.net-user",
+      "name": "net user",
+      "category": "users",
+      "type": "cmd",
+      "command": "net user",
+      "short_description": "Liste les comptes d'utilisateurs locaux.",
+      "description": "Sans paramètre, affiche les comptes locaux. « net user <nom> » détaille un compte (groupes, dernière connexion, expiration du mot de passe).",
+      "syntax": "net user [nom [mot_de_passe | *] [options]] [/domain]\nnet user nom {mot_de_passe | *} /add [options]\nnet user nom [/delete]",
+      "parameters": [
+        {
+          "name": "nom",
+          "description": "Compte à afficher."
+        },
+        {
+          "name": "/domain",
+          "description": "Interroge le contrôleur de domaine."
+        },
+        {
+          "name": "/active:{yes|no}",
+          "description": "Active ou désactive le compte."
+        },
+        {
+          "name": "/add",
+          "description": "Crée le compte."
+        },
+        {
+          "name": "/delete",
+          "description": "Supprime le compte."
+        }
+      ],
+      "example": "net user",
+      "expected_result": "Comptes d'utilisateurs de \\\\PC : Administrateur, DefaultAccount, Invité, ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "aliases": [
+        "comptes",
+        "utilisateurs"
+      ],
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.net-user-detail",
+      "name": "net user <nom>",
+      "category": "users",
+      "type": "cmd",
+      "command": "net user \"<utilisateur>\"",
+      "short_description": "Affiche le détail d'un compte local.",
+      "description": "Nom complet, compte actif, expiration, dernière modification du mot de passe, dernière ouverture de session, groupes locaux.",
+      "syntax": "net user nom",
+      "parameters": [
+        {
+          "name": "nom",
+          "description": "Nom du compte."
+        }
+      ],
+      "example": "net user \"%USERNAME%\"",
+      "expected_result": "Nom d'utilisateur, Compte : actif Oui, Appartient aux groupes locaux...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.net-user-add",
+      "name": "net user /add",
+      "category": "users",
+      "type": "cmd",
+      "command": "net user \"<utilisateur>\" * /add",
+      "short_description": "Crée un compte utilisateur local.",
+      "description": "Crée un compte local. Avec « * », le mot de passe est demandé de façon masquée : à lancer dans une console administrateur (le terminal intégré ne permet pas la saisie). Ne tapez jamais un mot de passe en clair dans une commande.",
+      "syntax": "net user nom * /add [/fullname:\"nom\"] [/comment:\"texte\"] [/expires:{date | never}] [/passwordchg:{yes|no}]",
+      "parameters": [
+        {
+          "name": "*",
+          "description": "Demande le mot de passe de façon masquée."
+        },
+        {
+          "name": "/fullname",
+          "description": "Nom complet."
+        },
+        {
+          "name": "/expires",
+          "description": "Date d'expiration du compte."
+        }
+      ],
+      "example": "net user Invite2 * /add /fullname:\"Compte invité\"",
+      "expected_result": "La commande s'est terminée correctement.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Crée un nouvel accès à l'ordinateur : utilisez un mot de passe solide.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.net-user-active",
+      "name": "net user /active",
+      "category": "users",
+      "type": "cmd",
+      "command": "net user \"<utilisateur>\" /active:no",
+      "short_description": "Active ou désactive un compte local.",
+      "description": "Désactive (no) ou réactive (yes) un compte sans le supprimer.",
+      "syntax": "net user nom /active:{yes | no}",
+      "parameters": [
+        {
+          "name": "/active",
+          "description": "yes ou no."
+        }
+      ],
+      "example": "net user Invité /active:no",
+      "expected_result": "La commande s'est terminée correctement.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Ne désactivez jamais le seul compte administrateur que vous utilisez.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.net-user-delete",
+      "name": "net user /delete",
+      "category": "users",
+      "type": "cmd",
+      "command": "net user \"<utilisateur>\" /delete",
+      "short_description": "Supprime un compte local.",
+      "description": "Supprime le compte. Son dossier de profil (C:\\Users\\nom) reste sur le disque.",
+      "syntax": "net user nom /delete",
+      "parameters": [],
+      "example": "net user AncienCompte /delete",
+      "expected_result": "La commande s'est terminée correctement.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Le compte et ses paramètres sont supprimés ; les fichiers chiffrés EFS du compte deviennent illisibles.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.net-localgroup",
+      "name": "net localgroup",
+      "category": "users",
+      "type": "cmd",
+      "command": "net localgroup",
+      "short_description": "Liste les groupes locaux.",
+      "description": "Sans paramètre, liste les groupes (Administrateurs, Utilisateurs, Utilisateurs du Bureau à distance...). Avec un nom, liste ses membres.",
+      "syntax": "net localgroup [groupe [/comment:\"texte\"]] [/domain]\nnet localgroup groupe nom [...] {/add | /delete}",
+      "parameters": [
+        {
+          "name": "groupe",
+          "description": "Groupe à afficher."
+        },
+        {
+          "name": "/add",
+          "description": "Ajoute un membre."
+        },
+        {
+          "name": "/delete",
+          "description": "Retire un membre."
+        }
+      ],
+      "example": "net localgroup Administrateurs",
+      "expected_result": "Liste des groupes ou des membres.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "aliases": [
+        "groupes"
+      ],
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.net-localgroup-add",
+      "name": "net localgroup /add",
+      "category": "users",
+      "type": "cmd",
+      "command": "net localgroup \"<groupe>\" \"<utilisateur>\" /add",
+      "short_description": "Ajoute un utilisateur à un groupe local.",
+      "description": "Ajoute un compte à un groupe (ex. Administrateurs, Utilisateurs du Bureau à distance).",
+      "syntax": "net localgroup groupe nom /add",
+      "parameters": [],
+      "example": "net localgroup \"Utilisateurs du Bureau à distance\" Marie /add",
+      "expected_result": "La commande s'est terminée correctement.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Ajouter un compte au groupe Administrateurs lui donne le contrôle total du PC.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.net-accounts",
+      "name": "net accounts",
+      "category": "users",
+      "type": "cmd",
+      "command": "net accounts",
+      "short_description": "Affiche la stratégie de mots de passe et de verrouillage.",
+      "description": "Durée de vie minimale et maximale du mot de passe, longueur minimale, historique, seuil et durée de verrouillage du compte.",
+      "syntax": "net accounts [/forcelogoff:{minutes | no}] [/minpwlen:n] [/maxpwage:{jours | unlimited}] [/minpwage:jours] [/uniquepw:n] [/domain]",
+      "parameters": [
+        {
+          "name": "/minpwlen",
+          "description": "Longueur minimale."
+        },
+        {
+          "name": "/maxpwage",
+          "description": "Durée de vie maximale."
+        },
+        {
+          "name": "/uniquepw",
+          "description": "Historique."
+        }
+      ],
+      "example": "net accounts",
+      "expected_result": "Durée maximale du mot de passe (jours) : 42...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "aliases": [
+        "stratégie mot de passe"
+      ],
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.whoami-all",
+      "name": "whoami /all",
+      "category": "users",
+      "type": "cmd",
+      "command": "whoami /all",
+      "short_description": "Affiche l'utilisateur, son SID, ses groupes et ses privilèges.",
+      "description": "Rapport complet du jeton de sécurité : SID, groupes (et niveau d'intégrité : Moyen = non élevé, Élevé = administrateur), privilèges.",
+      "syntax": "whoami /all [/fo format]",
+      "parameters": [],
+      "example": "whoami /groups",
+      "expected_result": "Informations sur l'utilisateur, les groupes et les privilèges.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "whoami.exe"
+        ]
+      },
+      "aliases": [
+        "sid",
+        "privilèges",
+        "suis-je admin"
+      ],
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.whoami-priv",
+      "name": "whoami /priv",
+      "category": "users",
+      "type": "cmd",
+      "command": "whoami /priv",
+      "short_description": "Liste les privilèges du compte (et s'ils sont activés).",
+      "description": "Les privilèges (SeShutdownPrivilege, SeBackupPrivilege...) dépendent des groupes et de l'élévation.",
+      "syntax": "whoami /priv",
+      "parameters": [],
+      "example": "whoami /priv",
+      "expected_result": "Nom du privilège / Description / État.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "whoami.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.cmdkey-list",
+      "name": "cmdkey /list",
+      "category": "users",
+      "type": "cmd",
+      "command": "cmdkey /list",
+      "short_description": "Liste les identifiants enregistrés (Gestionnaire d'identification).",
+      "description": "Affiche les cibles des identifiants Windows mémorisés (partages réseau, bureau à distance...). Les mots de passe ne sont jamais affichés.",
+      "syntax": "cmdkey [/list[:cible]] | [/add:cible /user:nom] | [/delete:cible]",
+      "parameters": [
+        {
+          "name": "/list",
+          "description": "Liste les identifiants."
+        },
+        {
+          "name": "/delete:cible",
+          "description": "Supprime un identifiant."
+        }
+      ],
+      "example": "cmdkey /list",
+      "expected_result": "Identifiants actuellement stockés : Cible : ... Type : ... Utilisateur : ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "cmdkey.exe"
+        ]
+      },
+      "aliases": [
+        "mots de passe enregistrés",
+        "identifiants"
+      ],
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.cmdkey-delete",
+      "name": "cmdkey /delete",
+      "category": "users",
+      "type": "cmd",
+      "command": "cmdkey /delete:<cible>",
+      "short_description": "Supprime un identifiant enregistré.",
+      "description": "Efface un identifiant mémorisé (utile quand un mot de passe réseau a changé).",
+      "syntax": "cmdkey /delete:cible",
+      "parameters": [],
+      "example": "cmdkey /delete:TERMSRV/serveur",
+      "expected_result": "Identifiant supprimé.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "L'identifiant devra être ressaisi à la prochaine connexion à cette ressource.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "cmdkey.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.ps-localuser",
+      "name": "Get-LocalUser",
+      "category": "users",
+      "type": "powershell",
+      "command": "Get-LocalUser | Format-Table Name, Enabled, LastLogon, PasswordLastSet, PasswordExpires, Description -AutoSize",
+      "short_description": "Liste les comptes locaux avec leur état et leurs dates (PowerShell).",
+      "description": "Affiche chaque compte local : activé, dernière connexion, date du dernier changement de mot de passe, expiration.",
+      "syntax": "Get-LocalUser [[-Name] <String[]>] [-SID <SecurityIdentifier[]>]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Compte."
+        }
+      ],
+      "example": "Get-LocalUser -Name Administrateur",
+      "expected_result": "Tableau Name / Enabled / LastLogon...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-LocalUser"
+        ],
+        "ps_modules": [
+          "Microsoft.PowerShell.LocalAccounts"
+        ]
+      },
+      "aliases": [
+        "comptes locaux"
+      ],
+      "tags": [
+        "utilisateurs",
+        "powershell"
+      ]
+    },
+    {
+      "id": "users.ps-localgroupmember",
+      "name": "Get-LocalGroupMember",
+      "category": "users",
+      "type": "powershell",
+      "command": "Get-LocalGroupMember -Group Administrateurs",
+      "short_description": "Liste les membres d'un groupe local (PowerShell).",
+      "description": "Affiche les comptes membres d'un groupe. Le nom du groupe dépend de la langue (Administrateurs en français) ; -SID S-1-5-32-544 désigne toujours le groupe des administrateurs.",
+      "syntax": "Get-LocalGroupMember [-Group] <String> | -SID <SecurityIdentifier> [[-Member] <String>]",
+      "parameters": [
+        {
+          "name": "-Group",
+          "description": "Nom du groupe."
+        },
+        {
+          "name": "-SID",
+          "description": "SID du groupe (S-1-5-32-544 = Administrateurs)."
+        }
+      ],
+      "example": "Get-LocalGroupMember -SID S-1-5-32-544",
+      "expected_result": "ObjectClass / Name / PrincipalSource.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-LocalGroupMember"
+        ],
+        "ps_modules": [
+          "Microsoft.PowerShell.LocalAccounts"
+        ]
+      },
+      "aliases": [
+        "administrateurs"
+      ],
+      "tags": [
+        "utilisateurs",
+        "powershell"
+      ]
+    },
+    {
+      "id": "users.ps-newlocaluser",
+      "name": "New-LocalUser",
+      "category": "users",
+      "type": "powershell",
+      "command": "New-LocalUser -Name \"<utilisateur>\" -NoPassword",
+      "short_description": "Crée un compte local (PowerShell).",
+      "description": "Crée un compte local. -NoPassword crée un compte sans mot de passe à définir ensuite ; pour un mot de passe, utilisez -Password (Read-Host -AsSecureString) dans une vraie console.",
+      "syntax": "New-LocalUser [-Name] <String> {-Password <SecureString> | -NoPassword} [-FullName <String>] [-Description <String>] [-AccountNeverExpires]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Nom du compte."
+        },
+        {
+          "name": "-NoPassword",
+          "description": "Sans mot de passe."
+        },
+        {
+          "name": "-FullName",
+          "description": "Nom complet."
+        },
+        {
+          "name": "-Description",
+          "description": "Description."
+        }
+      ],
+      "example": "New-LocalUser -Name Invite2 -NoPassword -FullName \"Compte invité\"",
+      "expected_result": "Name / Enabled / Description.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée un accès à l'ordinateur ; ajoutez un mot de passe rapidement.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "New-LocalUser"
+        ],
+        "ps_modules": [
+          "Microsoft.PowerShell.LocalAccounts"
+        ]
+      },
+      "tags": [
+        "utilisateurs",
+        "powershell"
+      ]
+    },
+    {
+      "id": "users.ps-disablelocaluser",
+      "name": "Disable-LocalUser",
+      "category": "users",
+      "type": "powershell",
+      "command": "Disable-LocalUser -Name \"<utilisateur>\"",
+      "short_description": "Désactive un compte local (PowerShell).",
+      "description": "Désactive le compte sans le supprimer (Enable-LocalUser pour le réactiver).",
+      "syntax": "Disable-LocalUser [-Name] <String[]>",
+      "parameters": [],
+      "example": "Disable-LocalUser -Name Invité",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Ne désactivez jamais votre seul compte administrateur.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Disable-LocalUser"
+        ],
+        "ps_modules": [
+          "Microsoft.PowerShell.LocalAccounts"
+        ]
+      },
+      "tags": [
+        "utilisateurs",
+        "powershell"
+      ]
+    },
+    {
+      "id": "users.icacls-show",
+      "name": "icacls (afficher)",
+      "category": "users",
+      "type": "cmd",
+      "command": "icacls \"<fichier ou dossier>\"",
+      "short_description": "Affiche les autorisations NTFS d'un fichier ou d'un dossier.",
+      "description": "Liste les entrées de contrôle d'accès : (F) contrôle total, (M) modification, (RX) lecture et exécution, (R) lecture, (W) écriture ; (OI)(CI) héritage vers fichiers et sous-dossiers, (I) hérité.",
+      "syntax": "icacls nom [/t] [/c] [/l] [/q]",
+      "parameters": [
+        {
+          "name": "/t",
+          "description": "Sous-dossiers."
+        },
+        {
+          "name": "/c",
+          "description": "Continue en cas d'erreur."
+        },
+        {
+          "name": "/q",
+          "description": "Sans message de réussite."
+        }
+      ],
+      "example": "icacls C:\\Users\\Public",
+      "expected_result": "Liste des comptes et de leurs droits abrégés.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files",
+        "security"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "icacls.exe"
+        ]
+      },
+      "aliases": [
+        "permissions",
+        "droits ntfs",
+        "acl"
+      ],
+      "tags": [
+        "utilisateurs",
+        "permissions"
+      ]
+    },
+    {
+      "id": "users.icacls-save",
+      "name": "icacls /save",
+      "category": "users",
+      "type": "cmd",
+      "command": "icacls \"<dossier>\" /save \"<fichier.acl>\" /t /c",
+      "short_description": "Sauvegarde les autorisations d'un dossier dans un fichier.",
+      "description": "Enregistre les ACL de tous les fichiers et sous-dossiers ; « icacls <dossier parent> /restore <fichier> » les restaure.",
+      "syntax": "icacls nom /save fichier_acl [/t] [/c] [/l] [/q]",
+      "parameters": [
+        {
+          "name": "/save",
+          "description": "Fichier de sauvegarde."
+        },
+        {
+          "name": "/t",
+          "description": "Récursif."
+        }
+      ],
+      "example": "icacls D:\\Partage /save C:\\Temp\\partage.acl /t /c",
+      "expected_result": "x fichiers traités correctement.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un fichier de sauvegarde.",
+      "also_in": [
+        "files"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "icacls.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs",
+        "permissions",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "users.icacls-grant",
+      "name": "icacls /grant",
+      "category": "users",
+      "type": "cmd",
+      "command": "icacls \"<dossier>\" /grant \"<utilisateur>\":(OI)(CI)M /t",
+      "short_description": "Accorde des autorisations NTFS à un utilisateur.",
+      "description": "Ajoute des droits : F (total), M (modification), RX (lecture/exécution), R (lecture), W (écriture). (OI)(CI) applique aux fichiers et sous-dossiers. /grant:r remplace les droits explicites existants.",
+      "syntax": "icacls nom /grant[:r] utilisateur:droits [...] [/t] [/c]",
+      "parameters": [
+        {
+          "name": "/grant",
+          "description": "Ajoute des droits."
+        },
+        {
+          "name": "/grant:r",
+          "description": "Remplace les droits explicites."
+        },
+        {
+          "name": "droits",
+          "description": "F, M, RX, R, W, (OI)(CI) pour l'héritage."
+        }
+      ],
+      "example": "icacls D:\\Partage /grant Marie:(OI)(CI)M /t",
+      "expected_result": "x fichiers traités correctement.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une mauvaise autorisation peut bloquer l'accès à des fichiers (y compris pour vous) ou exposer des données. Sauvegardez les ACL avec icacls /save avant.",
+      "also_in": [
+        "files",
+        "security"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "icacls.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs",
+        "permissions"
+      ]
+    },
+    {
+      "id": "users.icacls-reset",
+      "name": "icacls /reset",
+      "category": "users",
+      "type": "cmd",
+      "command": "icacls \"<dossier>\" /reset /t /c",
+      "short_description": "Rétablit les autorisations héritées par défaut.",
+      "description": "Remplace les ACL des fichiers par les autorisations héritées du dossier parent : corrige des droits cassés.",
+      "syntax": "icacls nom /reset [/t] [/c] [/l] [/q]",
+      "parameters": [
+        {
+          "name": "/reset",
+          "description": "Réinitialise."
+        },
+        {
+          "name": "/t",
+          "description": "Récursif."
+        }
+      ],
+      "example": "icacls D:\\Données /reset /t /c",
+      "expected_result": "x fichiers traités correctement.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une mauvaise autorisation peut bloquer l'accès à des fichiers (y compris pour vous) ou exposer des données. Sauvegardez les ACL avec icacls /save avant.",
+      "also_in": [
+        "repair",
+        "files"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "icacls.exe"
+        ]
+      },
+      "tags": [
+        "utilisateurs",
+        "permissions",
+        "réparation"
+      ]
+    },
+    {
+      "id": "users.takeown",
+      "name": "takeown",
+      "category": "users",
+      "type": "cmd",
+      "command": "takeown /f \"<fichier ou dossier>\" /r /d o",
+      "short_description": "Prend possession d'un fichier ou d'un dossier.",
+      "description": "Rend l'administrateur (ou l'utilisateur courant) propriétaire. Étape préalable pour modifier des fichiers protégés ou d'un ancien disque. /d o répond « oui » pour les dossiers inaccessibles (version française ; « y » en anglais).",
+      "syntax": "takeown [/s système] /f nom [/a] [/r [/d prompt]]",
+      "parameters": [
+        {
+          "name": "/f",
+          "description": "Fichier ou dossier (caractères génériques acceptés)."
+        },
+        {
+          "name": "/a",
+          "description": "Donne la propriété au groupe Administrateurs."
+        },
+        {
+          "name": "/r",
+          "description": "Récursif."
+        },
+        {
+          "name": "/d o|n",
+          "description": "Réponse par défaut pour les dossiers sans droit de lister."
+        }
+      ],
+      "example": "takeown /f D:\\AncienDisque\\Users /r /d o /a",
+      "expected_result": "OPÉRATION RÉUSSIE : le fichier ... appartient maintenant à ...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Ne prenez jamais possession de C:\\Windows ou de dossiers système : cela peut casser Windows Update et la sécurité.",
+      "also_in": [
+        "files",
+        "security"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "takeown.exe"
+        ]
+      },
+      "aliases": [
+        "propriétaire",
+        "accès refusé"
+      ],
+      "tags": [
+        "utilisateurs",
+        "permissions"
+      ]
+    },
+    {
+      "id": "users.lusrmgr",
+      "name": "Utilisateurs et groupes locaux",
+      "category": "users",
+      "type": "gui",
+      "command": "lusrmgr.msc",
+      "short_description": "Ouvre la console Utilisateurs et groupes locaux.",
+      "description": "Gestion graphique des comptes et groupes locaux. Non disponible sur Windows Famille (utilisez netplwiz).",
+      "syntax": "lusrmgr.msc",
+      "parameters": [],
+      "example": "lusrmgr.msc",
+      "expected_result": "La console s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education",
+        "ProfessionalWorkstation",
+        "ProfessionalEducation"
+      ],
+      "requires": {
+        "executables": [
+          "lusrmgr.msc"
+        ]
+      },
+      "aliases": [
+        "comptes"
+      ],
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.netplwiz",
+      "name": "Comptes d'utilisateurs (netplwiz)",
+      "category": "users",
+      "type": "gui",
+      "command": "netplwiz",
+      "short_description": "Ouvre la fenêtre classique des comptes d'utilisateurs.",
+      "description": "Permet de gérer les comptes, les groupes simples et l'ouverture de session automatique (case « Les utilisateurs doivent entrer un nom... »).",
+      "syntax": "netplwiz",
+      "parameters": [],
+      "example": "netplwiz",
+      "expected_result": "La fenêtre « Comptes d'utilisateurs » s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "netplwiz.exe"
+        ]
+      },
+      "aliases": [
+        "connexion automatique",
+        "comptes"
+      ],
+      "tags": [
+        "utilisateurs"
+      ]
+    },
+    {
+      "id": "users.profiles",
+      "name": "Profils utilisateurs",
+      "category": "users",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_UserProfile | Where-Object { -not $_.Special } | Select-Object LocalPath, LastUseTime, Loaded, SID",
+      "short_description": "Liste les profils utilisateurs présents sur le disque.",
+      "description": "Affiche les dossiers de profil (C:\\Users\\...), leur dernière utilisation et s'ils sont chargés. Utile pour repérer d'anciens profils.",
+      "syntax": "Get-CimInstance Win32_UserProfile",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_UserProfile",
+      "expected_result": "LocalPath / LastUseTime / Loaded / SID.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi",
+        "system"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance",
+          "Where-Object"
+        ]
+      },
+      "tags": [
+        "utilisateurs",
+        "powershell"
+      ]
+    }
+  ]
+}
