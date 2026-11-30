@@ -143,7 +143,11 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
     (_S, r"\bchkntfs\b.*\s/(x|c|d|t)\b"),
     (_S, r"\bfsutil\b.*\b(set|setzerodata|createnew|deletejournal|repair|resource)\b"),
     (_S, r"\bbcdedit(\.exe)?\b.*\s/(create|copy|displayorder|timeout|toolsdisplayorder|bootems|ems|debug|hypervisorsettings)\b"),
-    (_S, r"\bmanage-bde\b.*\s-(on|lock|unlock|pause|resume|protectors)\b"),
+    (_S, r"\bmanage-bde\b.*\s-(on|lock|unlock|pause|resume)\b"),
+    (_S, r"\bmanage-bde\b.*\s-protectors\s+-(add|delete|disable|enable|adbackup|aadbackup)\b"),
+    # Affichage de secrets (clé de récupération, mot de passe Wi-Fi) : confirmation demandée.
+    (_S, r"\bmanage-bde\b.*\s-protectors\s+-get\b"),
+    (_S, r"\bkey\s*=\s*clear\b"),
     (_S, r"\bpnputil(\.exe)?\b.*(/add-driver|/disable-device|/remove-device|/restart-device|-a\s|-i\s)"),
     (_S, r"\bw32tm\b.*\s/(config|resync|register|unregister)\b"),
     (_S, r"\bwinrm\b.*\b(quickconfig|set|delete|create)\b"),
