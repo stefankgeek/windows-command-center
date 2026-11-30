@@ -58,6 +58,14 @@ def test_availability_rules():
     assert res.available and res.needs_admin
 
 
+def test_dashboard_lists_are_normalized():
+    from src.system_info import collect_dashboard
+    data = collect_dashboard()
+    for key in ("gpus", "disks", "physical_disks", "ips", "firewall"):
+        assert isinstance(data[key], list), key
+    assert data["computer"]
+
+
 def test_formatting():
     assert format_bytes(512) == "512 o"
     assert format_bytes(16 * 1024**3) == "16,0 Go"
