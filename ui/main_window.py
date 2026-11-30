@@ -176,6 +176,11 @@ class MainWindow(QMainWindow):
         item = self.sidebar.item(row)
         if item is None:
             return
+        if self.search_filter.currentData() != "all" and not self.search.text().strip():
+            # Retour à une catégorie : le filtre seul n'est plus affiché, on le remet à « Toutes ».
+            self.search_filter.blockSignals(True)
+            self.search_filter.setCurrentIndex(0)
+            self.search_filter.blockSignals(False)
         page_id = item.data(Qt.ItemDataRole.UserRole)
         p = self.page(page_id)
         if page_id == "favorites":
