@@ -235,20 +235,23 @@ def load_catalog(folder: Path | None = None) -> Catalog:
             catalog.issues.append(CatalogIssue(path.name, "", f"lecture impossible : {exc}"))
             continue
 
-        # Erreurs de structure du fichier (hors commandes individuelles)
+        # Une erreur sur une commande n'écarte que cette commande ;
+        # une erreur sur la structure du fichier écarte tout le fichier.
         invalid_indexes: set[int] = set()
+        file_broken = False
         for err in validator.iter_errors(doc):
             p = list(err.absolute_path)
             if len(p) >= 2 and p[0] == "commands" and isinstance(p[1], int):
                 invalid_indexes.add(p[1])
-                ident = doc["commands"][p[1]].get("id", f"#{p[1]}") if isinstance(doc["commands"][p[1]], dict) else f"#{p[1]}"
-                catalog.issues.append(CatalogIssue(path.name, f"{ident} {'/'.join(map(str, p[2:]))}".strip(), err.message))
+                item = doc["commands"][p[1]]
+                ident = item.get("id", f"#{p[1]}") if isinstance(item, dict) else f"#{p[1]}"
+                where = "/".join(map(str, p[2:]))
+                catalog.issues.append(CatalogIssue(path.name, f"{ident} {where}".strip(), err.message))
             else:
                 catalog.issues.append(CatalogIssue(path.name, _location(err), err.message))
                 if not p or p == ["commands"]:
-                    invalid_indexes = None  # type: ignore[assignment]
-                    break
-        if invalid_indexes is None:
+                    file_broken = True
+        if file_broken:
             continue
 
         for index, raw in enumerate(doc.get("commands", [])):
