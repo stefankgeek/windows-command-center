@@ -238,7 +238,10 @@ class CommandRunner(QObject):
             self._tempfile = Path(name)
             command = f'diskpart /s "{name}"'
         # cmd /s /c "..." : les guillemets extérieurs sont retirés, le reste est exécuté tel quel.
-        return cmd_exe(), [], f'/d /s /c "chcp 65001 >nul & {command}"'
+        # La commande tourne dans un second cmd lancé APRÈS chcp 65001 : sinon les commandes
+        # internes (echo, dir...) de la même ligne écrivent encore dans la page OEM.
+        cmd = cmd_exe()
+        return cmd, [], f'/d /s /c "chcp 65001 >nul & "{cmd}" /d /s /c "{command}""'
 
     def _read_out(self) -> None:
         if self._proc:
