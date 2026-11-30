@@ -325,7 +325,8 @@ class MainWindow(QMainWindow):
                 elevated_console = True
             elif choice != ADMIN_ANYWAY:
                 return False
-        if not dialogs.ask_confirmation(self, cmd.command, level, cmd.name, cmd.risks):
+        word = "DISKPART" if cmd.type == "diskpart" else None
+        if not dialogs.ask_confirmation(self, cmd.command, level, cmd.name, cmd.risks, word):
             self.set_status(f"Exécution de « {cmd.name} » annulée")
             return False
         if cmd.type == "gui":
