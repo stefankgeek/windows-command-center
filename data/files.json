@@ -1,0 +1,2256 @@
+{
+  "file_version": 1,
+  "description": "Gestion des fichiers et dossiers : listage, copie, recherche, archives, empreintes (CMD et PowerShell).",
+  "commands": [
+    {
+      "id": "files.dir",
+      "name": "dir",
+      "category": "files",
+      "type": "cmd",
+      "command": "dir",
+      "short_description": "Liste les fichiers et sous-dossiers d'un dossier.",
+      "description": "Affiche le contenu d'un dossier : nom, taille, date de modification, ainsi que l'espace libre du volume. Les options permettent de filtrer par attribut, de trier et de parcourir les sous-dossiers.",
+      "syntax": "dir [lecteur:][chemin][fichier] [/a[[:]attributs]] [/b] [/c] [/d] [/l] [/n] [/o[[:]tri]] [/p] [/q] [/r] [/s] [/t[[:]champ]] [/w] [/x] [/4]",
+      "parameters": [
+        {
+          "name": "/a:attributs",
+          "description": "Filtre par attribut : d dossiers, h cachés, s système, r lecture seule, a archive, - pour exclure."
+        },
+        {
+          "name": "/b",
+          "description": "Format simple (noms seuls)."
+        },
+        {
+          "name": "/s",
+          "description": "Inclut les sous-dossiers."
+        },
+        {
+          "name": "/o:tri",
+          "description": "Tri : n nom, s taille, e extension, d date, g dossiers d'abord, - ordre inverse."
+        },
+        {
+          "name": "/q",
+          "description": "Affiche le propriétaire des fichiers."
+        },
+        {
+          "name": "/r",
+          "description": "Affiche les flux de données alternatifs."
+        },
+        {
+          "name": "/t:champ",
+          "description": "Date utilisée : c création, a dernier accès, w dernière écriture."
+        },
+        {
+          "name": "/w",
+          "description": "Format large en colonnes."
+        },
+        {
+          "name": "/x",
+          "description": "Affiche les noms courts 8.3."
+        }
+      ],
+      "example": "dir C:\\Windows /a:d",
+      "expected_result": "Liste des sous-dossiers de C:\\Windows.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "aliases": [
+        "ls",
+        "lister fichiers",
+        "contenu dossier"
+      ],
+      "tags": [
+        "fichiers",
+        "cmd"
+      ]
+    },
+    {
+      "id": "files.dir-hidden",
+      "name": "dir /a",
+      "category": "files",
+      "type": "cmd",
+      "command": "dir /a \"%USERPROFILE%\"",
+      "short_description": "Liste tous les fichiers, y compris cachés et système.",
+      "description": "L'option /a sans lettre affiche tous les éléments, quels que soient leurs attributs (cachés, système...).",
+      "syntax": "dir /a [chemin]",
+      "parameters": [
+        {
+          "name": "/a",
+          "description": "Tous les fichiers, y compris cachés et système."
+        }
+      ],
+      "example": "dir /a \"%USERPROFILE%\"",
+      "expected_result": "Liste incluant AppData, NTUSER.DAT, etc.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "aliases": [
+        "fichiers cachés"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.dir-search",
+      "name": "dir /s /b",
+      "category": "files",
+      "type": "cmd",
+      "command": "dir /s /b \"<dossier>\\*<motif>*\"",
+      "short_description": "Recherche des fichiers par nom dans une arborescence.",
+      "description": "Parcourt récursivement un dossier et affiche le chemin complet de chaque fichier correspondant au motif.",
+      "syntax": "dir /s /b chemin\\motif",
+      "parameters": [
+        {
+          "name": "/s",
+          "description": "Récursif."
+        },
+        {
+          "name": "/b",
+          "description": "Chemins complets uniquement."
+        },
+        {
+          "name": "motif",
+          "description": "Nom avec caractères génériques, par exemple *.log."
+        }
+      ],
+      "example": "dir /s /b \"%USERPROFILE%\\Documents\\*.pdf\"",
+      "expected_result": "Un chemin complet par ligne.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "aliases": [
+        "rechercher fichier",
+        "trouver fichier"
+      ],
+      "tags": [
+        "fichiers",
+        "recherche"
+      ]
+    },
+    {
+      "id": "files.dir-size",
+      "name": "dir /o:-s",
+      "category": "files",
+      "type": "cmd",
+      "command": "dir /o:-s /a:-d \"<dossier>\"",
+      "short_description": "Liste les fichiers d'un dossier du plus gros au plus petit.",
+      "description": "Trie les fichiers par taille décroissante (/o:-s) en excluant les dossiers (/a:-d).",
+      "syntax": "dir /o:-s /a:-d [chemin]",
+      "parameters": [
+        {
+          "name": "/o:-s",
+          "description": "Tri par taille décroissante."
+        },
+        {
+          "name": "/a:-d",
+          "description": "Exclut les dossiers."
+        }
+      ],
+      "example": "dir /o:-s /a:-d \"%USERPROFILE%\\Downloads\"",
+      "expected_result": "Fichiers triés par taille.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "aliases": [
+        "gros fichiers"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.tree",
+      "name": "tree",
+      "category": "files",
+      "type": "cmd",
+      "command": "tree \"<dossier>\" /a",
+      "short_description": "Affiche l'arborescence des dossiers sous forme graphique.",
+      "description": "Représente la structure des sous-dossiers d'un chemin. /f ajoute les fichiers, /a utilise des caractères ASCII.",
+      "syntax": "tree [lecteur:][chemin] [/f] [/a]",
+      "parameters": [
+        {
+          "name": "/f",
+          "description": "Affiche aussi les fichiers."
+        },
+        {
+          "name": "/a",
+          "description": "Caractères ASCII au lieu des traits."
+        }
+      ],
+      "example": "tree \"%USERPROFILE%\\Documents\" /a",
+      "expected_result": "Arborescence des dossiers.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "tree.com"
+        ]
+      },
+      "aliases": [
+        "arborescence"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.mkdir",
+      "name": "mkdir",
+      "category": "files",
+      "type": "cmd",
+      "command": "mkdir \"<chemin\\nouveau dossier>\"",
+      "short_description": "Crée un dossier (et les dossiers intermédiaires).",
+      "description": "Crée un nouveau dossier. Les dossiers parents manquants sont créés automatiquement.",
+      "syntax": "mkdir [lecteur:]chemin\nmd [lecteur:]chemin",
+      "parameters": [
+        {
+          "name": "chemin",
+          "description": "Dossier à créer."
+        }
+      ],
+      "example": "mkdir \"%USERPROFILE%\\Documents\\Projets\\2026\"",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "aliases": [
+        "md",
+        "créer dossier"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.rmdir",
+      "name": "rmdir /s",
+      "category": "files",
+      "type": "cmd",
+      "command": "rmdir /s \"<dossier>\"",
+      "short_description": "Supprime un dossier et tout son contenu.",
+      "description": "Supprime un dossier. Avec /s, supprime aussi tous ses fichiers et sous-dossiers ; /q supprime sans demander. Dans le terminal intégré, sans /q, la demande de confirmation reçoit une réponse vide et la suppression est annulée.",
+      "syntax": "rmdir [/s [/q]] [lecteur:]chemin\nrd [/s [/q]] [lecteur:]chemin",
+      "parameters": [
+        {
+          "name": "/s",
+          "description": "Supprime l'arborescence complète."
+        },
+        {
+          "name": "/q",
+          "description": "Mode silencieux, sans confirmation."
+        }
+      ],
+      "example": "rmdir /s /q \"C:\\Temp\\ancien\"",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Suppression définitive : les fichiers effacés en ligne de commande ne passent pas par la Corbeille. Vérifiez le chemin et les caractères génériques (* ?) avant de confirmer.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "aliases": [
+        "rd",
+        "supprimer dossier"
+      ],
+      "tags": [
+        "fichiers",
+        "suppression"
+      ]
+    },
+    {
+      "id": "files.del",
+      "name": "del",
+      "category": "files",
+      "type": "cmd",
+      "command": "del \"<fichier>\"",
+      "short_description": "Supprime un ou plusieurs fichiers.",
+      "description": "Efface définitivement les fichiers indiqués (sans Corbeille). Accepte les caractères génériques.",
+      "syntax": "del [/p] [/f] [/s] [/q] [/a[[:]attributs]] noms\nerase ...",
+      "parameters": [
+        {
+          "name": "/p",
+          "description": "Demande confirmation pour chaque fichier."
+        },
+        {
+          "name": "/f",
+          "description": "Force la suppression des fichiers en lecture seule."
+        },
+        {
+          "name": "/s",
+          "description": "Supprime dans tous les sous-dossiers."
+        },
+        {
+          "name": "/q",
+          "description": "Ne demande pas de confirmation pour les caractères génériques."
+        },
+        {
+          "name": "/a:attributs",
+          "description": "Sélectionne selon les attributs."
+        }
+      ],
+      "example": "del \"%TEMP%\\*.tmp\"",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Suppression définitive : les fichiers effacés en ligne de commande ne passent pas par la Corbeille. Vérifiez le chemin et les caractères génériques (* ?) avant de confirmer.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "aliases": [
+        "erase",
+        "supprimer fichier",
+        "rm"
+      ],
+      "tags": [
+        "fichiers",
+        "suppression"
+      ]
+    },
+    {
+      "id": "files.copy",
+      "name": "copy",
+      "category": "files",
+      "type": "cmd",
+      "command": "copy \"<source>\" \"<destination>\"",
+      "short_description": "Copie un ou plusieurs fichiers.",
+      "description": "Copie des fichiers vers un autre emplacement. Peut aussi concaténer des fichiers (copy a+b c). Sans /y, demande avant d'écraser un fichier existant.",
+      "syntax": "copy [/d] [/v] [/n] [/y | /-y] [/z] [/a | /b] source [/a | /b] [+ source ...] [destination]",
+      "parameters": [
+        {
+          "name": "/v",
+          "description": "Vérifie l'écriture."
+        },
+        {
+          "name": "/y",
+          "description": "Écrase sans demander."
+        },
+        {
+          "name": "/-y",
+          "description": "Demande avant d'écraser."
+        },
+        {
+          "name": "/z",
+          "description": "Copie réseau avec reprise."
+        },
+        {
+          "name": "/b",
+          "description": "Fichier binaire."
+        },
+        {
+          "name": "+",
+          "description": "Concatène plusieurs sources."
+        }
+      ],
+      "example": "copy \"%USERPROFILE%\\Documents\\rapport.docx\" D:\\Sauvegarde\\",
+      "expected_result": "1 fichier(s) copié(s).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "aliases": [
+        "cp",
+        "copier"
+      ],
+      "tags": [
+        "fichiers",
+        "copie"
+      ]
+    },
+    {
+      "id": "files.xcopy",
+      "name": "xcopy",
+      "category": "files",
+      "type": "cmd",
+      "command": "xcopy \"<source>\" \"<destination>\" /e /i /h /k",
+      "short_description": "Copie des dossiers complets avec leurs sous-dossiers.",
+      "description": "Copie étendue de fichiers et d'arborescences. Remplacé avantageusement par robocopy pour les gros volumes.",
+      "syntax": "xcopy source [destination] [/s] [/e] [/i] [/h] [/k] [/y] [/d[:date]] [/c] [/q] [/f] [/l] [/exclude:fichier]",
+      "parameters": [
+        {
+          "name": "/s",
+          "description": "Sous-dossiers non vides."
+        },
+        {
+          "name": "/e",
+          "description": "Tous les sous-dossiers, y compris vides."
+        },
+        {
+          "name": "/i",
+          "description": "Considère la destination comme un dossier."
+        },
+        {
+          "name": "/h",
+          "description": "Copie aussi les fichiers cachés et système."
+        },
+        {
+          "name": "/k",
+          "description": "Conserve les attributs."
+        },
+        {
+          "name": "/y",
+          "description": "Écrase sans demander."
+        },
+        {
+          "name": "/d",
+          "description": "Copie seulement les fichiers plus récents."
+        },
+        {
+          "name": "/c",
+          "description": "Continue en cas d'erreur."
+        },
+        {
+          "name": "/l",
+          "description": "Liste ce qui serait copié sans copier."
+        }
+      ],
+      "example": "xcopy \"%USERPROFILE%\\Documents\" \"D:\\Sauvegarde\\Documents\" /e /i /h /k /d",
+      "expected_result": "x fichier(s) copié(s).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "xcopy.exe"
+        ]
+      },
+      "aliases": [
+        "copie dossier"
+      ],
+      "tags": [
+        "fichiers",
+        "copie"
+      ]
+    },
+    {
+      "id": "files.move",
+      "name": "move",
+      "category": "files",
+      "type": "cmd",
+      "command": "move \"<source>\" \"<destination>\"",
+      "short_description": "Déplace ou renomme des fichiers et dossiers.",
+      "description": "Déplace des fichiers vers un autre dossier, ou renomme un dossier. Sans /y, demande avant d'écraser.",
+      "syntax": "move [/y | /-y] source destination",
+      "parameters": [
+        {
+          "name": "/y",
+          "description": "Écrase sans demander."
+        },
+        {
+          "name": "/-y",
+          "description": "Demande avant d'écraser."
+        }
+      ],
+      "example": "move \"%USERPROFILE%\\Downloads\\*.pdf\" \"%USERPROFILE%\\Documents\\\"",
+      "expected_result": "x fichier(s) déplacé(s).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Un fichier de même nom à la destination peut être écrasé.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "aliases": [
+        "mv",
+        "déplacer"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.ren",
+      "name": "ren",
+      "category": "files",
+      "type": "cmd",
+      "command": "ren \"<fichier>\" \"<nouveau nom>\"",
+      "short_description": "Renomme un fichier ou un dossier.",
+      "description": "Change le nom d'un fichier ou d'un dossier (sans le déplacer). Accepte les caractères génériques (ren *.txt *.bak).",
+      "syntax": "ren [lecteur:][chemin]ancien nouveau\nrename ...",
+      "parameters": [
+        {
+          "name": "ancien",
+          "description": "Nom actuel."
+        },
+        {
+          "name": "nouveau",
+          "description": "Nouveau nom (sans chemin)."
+        }
+      ],
+      "example": "ren \"C:\\Temp\\notes.txt\" notes-2026.txt",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Des programmes peuvent dépendre du nom actuel du fichier.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "aliases": [
+        "rename",
+        "renommer"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.attrib",
+      "name": "attrib",
+      "category": "files",
+      "type": "cmd",
+      "command": "attrib \"<fichier ou dossier>\"",
+      "short_description": "Affiche ou modifie les attributs des fichiers (caché, lecture seule...).",
+      "description": "Affiche les attributs (A archive, R lecture seule, H caché, S système, I non indexé...) ou les modifie avec + et -. Exemple courant : attrib -h -s -r pour rendre visibles des fichiers cachés par un virus.",
+      "syntax": "attrib [+r|-r] [+a|-a] [+s|-s] [+h|-h] [+i|-i] [+o|-o] [+p|-p] [+u|-u] [chemin] [/s [/d]] [/l]",
+      "parameters": [
+        {
+          "name": "+ / -",
+          "description": "Ajoute ou retire un attribut."
+        },
+        {
+          "name": "r",
+          "description": "Lecture seule."
+        },
+        {
+          "name": "a",
+          "description": "Archive."
+        },
+        {
+          "name": "s",
+          "description": "Fichier système."
+        },
+        {
+          "name": "h",
+          "description": "Caché."
+        },
+        {
+          "name": "i",
+          "description": "Non indexé."
+        },
+        {
+          "name": "/s",
+          "description": "Fichiers des sous-dossiers."
+        },
+        {
+          "name": "/d",
+          "description": "Inclut les dossiers."
+        },
+        {
+          "name": "/l",
+          "description": "Agit sur le lien symbolique lui-même."
+        }
+      ],
+      "example": "attrib -h -s -r E:\\*.* /s /d",
+      "expected_result": "Liste ou modification des attributs.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "attrib.exe"
+        ]
+      },
+      "aliases": [
+        "attributs",
+        "fichier caché",
+        "lecture seule"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.fc",
+      "name": "fc",
+      "category": "files",
+      "type": "cmd",
+      "command": "fc \"<fichier1>\" \"<fichier2>\"",
+      "short_description": "Compare deux fichiers et affiche les différences.",
+      "description": "Compare deux fichiers texte (ou binaires avec /b) et affiche les lignes qui diffèrent.",
+      "syntax": "fc [/a] [/c] [/l] [/lbn] [/n] [/off[line]] [/t] [/u] [/w] [/nnnn] fichier1 fichier2\nfc /b fichier1 fichier2",
+      "parameters": [
+        {
+          "name": "/b",
+          "description": "Comparaison binaire."
+        },
+        {
+          "name": "/c",
+          "description": "Ignore la casse."
+        },
+        {
+          "name": "/n",
+          "description": "Numéros de ligne."
+        },
+        {
+          "name": "/w",
+          "description": "Ignore les espaces et tabulations."
+        },
+        {
+          "name": "/u",
+          "description": "Fichiers Unicode."
+        }
+      ],
+      "example": "fc /n C:\\Temp\\v1.txt C:\\Temp\\v2.txt",
+      "expected_result": "« FC : aucune différence trouvée » ou la liste des différences.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "fc.exe"
+        ]
+      },
+      "aliases": [
+        "comparer fichiers",
+        "diff"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.comp",
+      "name": "comp",
+      "category": "files",
+      "type": "cmd",
+      "command": "comp \"<fichier1>\" \"<fichier2>\" /m",
+      "short_description": "Compare le contenu de deux fichiers octet par octet.",
+      "description": "Compare deux fichiers ou ensembles de fichiers et indique les positions des différences. /m évite la question finale.",
+      "syntax": "comp [données1] [données2] [/d] [/a] [/l] [/n=nombre] [/c] [/off[line]] [/m]",
+      "parameters": [
+        {
+          "name": "/d",
+          "description": "Différences en décimal."
+        },
+        {
+          "name": "/a",
+          "description": "Différences en caractères."
+        },
+        {
+          "name": "/l",
+          "description": "Numéros de ligne."
+        },
+        {
+          "name": "/c",
+          "description": "Ignore la casse."
+        },
+        {
+          "name": "/m",
+          "description": "Ne demande pas de comparer d'autres fichiers."
+        }
+      ],
+      "example": "comp C:\\Temp\\a.bin C:\\Temp\\b.bin /m",
+      "expected_result": "« Les fichiers sont identiques » ou les écarts.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "comp.exe"
+        ]
+      },
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.find",
+      "name": "find",
+      "category": "files",
+      "type": "cmd",
+      "command": "find /i \"<texte>\" \"<fichier>\"",
+      "short_description": "Recherche une chaîne de texte dans des fichiers.",
+      "description": "Affiche les lignes contenant (ou ne contenant pas, avec /v) le texte recherché. Souvent utilisé après un | .",
+      "syntax": "find [/v] [/c] [/n] [/i] [/off[line]] \"chaîne\" [fichiers]",
+      "parameters": [
+        {
+          "name": "/v",
+          "description": "Lignes ne contenant pas le texte."
+        },
+        {
+          "name": "/c",
+          "description": "Compte les lignes."
+        },
+        {
+          "name": "/n",
+          "description": "Numéros de ligne."
+        },
+        {
+          "name": "/i",
+          "description": "Ignore la casse."
+        }
+      ],
+      "example": "ipconfig | find /i \"IPv4\"",
+      "expected_result": "Lignes contenant IPv4.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "find.exe"
+        ]
+      },
+      "aliases": [
+        "grep",
+        "chercher texte"
+      ],
+      "tags": [
+        "fichiers",
+        "recherche"
+      ]
+    },
+    {
+      "id": "files.findstr",
+      "name": "findstr",
+      "category": "files",
+      "type": "cmd",
+      "command": "findstr /s /i /n \"<texte>\" \"<dossier>\\*.txt\"",
+      "short_description": "Recherche du texte (avec expressions régulières) dans des fichiers.",
+      "description": "Version avancée de find : expressions régulières, recherche récursive, plusieurs motifs.",
+      "syntax": "findstr [/b] [/e] [/l | /r] [/s] [/i] [/x] [/v] [/n] [/m] [/o] [/p] [/c:\"chaîne\"] [/g:fichier] [/d:dossiers] chaînes [fichiers]",
+      "parameters": [
+        {
+          "name": "/s",
+          "description": "Recherche dans les sous-dossiers."
+        },
+        {
+          "name": "/i",
+          "description": "Ignore la casse."
+        },
+        {
+          "name": "/n",
+          "description": "Numéros de ligne."
+        },
+        {
+          "name": "/r",
+          "description": "Expressions régulières."
+        },
+        {
+          "name": "/l",
+          "description": "Texte littéral."
+        },
+        {
+          "name": "/c:\"chaîne\"",
+          "description": "Recherche une phrase exacte."
+        },
+        {
+          "name": "/m",
+          "description": "Noms des fichiers seulement."
+        },
+        {
+          "name": "/v",
+          "description": "Lignes ne correspondant pas."
+        },
+        {
+          "name": "/x",
+          "description": "Lignes identiques entières."
+        }
+      ],
+      "example": "findstr /s /i /m \"mot de passe\" \"%USERPROFILE%\\Documents\\*.txt\"",
+      "expected_result": "Fichiers ou lignes correspondants.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "findstr.exe"
+        ]
+      },
+      "aliases": [
+        "grep",
+        "regex"
+      ],
+      "tags": [
+        "fichiers",
+        "recherche"
+      ]
+    },
+    {
+      "id": "files.forfiles",
+      "name": "forfiles",
+      "category": "files",
+      "type": "cmd",
+      "command": "forfiles /p \"<dossier>\" /m *.* /d -30 /c \"cmd /c echo @path @fdate\"",
+      "short_description": "Liste (ou traite) les fichiers selon leur date.",
+      "description": "Sélectionne des fichiers selon un motif et une date, puis exécute une commande pour chacun. L'exemple liste les fichiers modifiés il y a plus de 30 jours (lecture seule).",
+      "syntax": "forfiles [/p chemin] [/m motif] [/s] [/c commande] [/d [+|-]{jj/mm/aaaa | jours}]",
+      "parameters": [
+        {
+          "name": "/p chemin",
+          "description": "Dossier de départ."
+        },
+        {
+          "name": "/m motif",
+          "description": "Motif de fichier (*.log)."
+        },
+        {
+          "name": "/s",
+          "description": "Sous-dossiers."
+        },
+        {
+          "name": "/c commande",
+          "description": "Commande exécutée ; variables @file, @path, @fdate, @fsize, @isdir."
+        },
+        {
+          "name": "/d -n",
+          "description": "Fichiers modifiés il y a plus de n jours."
+        }
+      ],
+      "example": "forfiles /p \"%TEMP%\" /s /m *.tmp /d -30 /c \"cmd /c echo @path\"",
+      "expected_result": "Liste des fichiers anciens.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "automation"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "forfiles.exe"
+        ]
+      },
+      "aliases": [
+        "fichiers anciens",
+        "nettoyage par date"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.robocopy",
+      "name": "robocopy",
+      "category": "files",
+      "type": "cmd",
+      "command": "robocopy \"<source>\" \"<destination>\" /e /r:2 /w:5",
+      "short_description": "Copie robuste de dossiers (reprise, journal, multi-thread).",
+      "description": "Outil de copie de référence de Windows : reprend après erreur, copie seulement les fichiers modifiés, conserve dates et attributs, peut journaliser et utiliser plusieurs threads. Codes de sortie 0 à 7 = succès.",
+      "syntax": "robocopy source destination [fichiers...] [options]",
+      "parameters": [
+        {
+          "name": "/e",
+          "description": "Copie les sous-dossiers, y compris vides."
+        },
+        {
+          "name": "/s",
+          "description": "Sous-dossiers non vides."
+        },
+        {
+          "name": "/z",
+          "description": "Mode redémarrable (réseau)."
+        },
+        {
+          "name": "/b",
+          "description": "Mode sauvegarde (administrateur)."
+        },
+        {
+          "name": "/copy:DAT",
+          "description": "Éléments copiés : D données, A attributs, T dates, S sécurité, O propriétaire, U audit."
+        },
+        {
+          "name": "/dcopy:DAT",
+          "description": "Éléments copiés pour les dossiers."
+        },
+        {
+          "name": "/mt[:n]",
+          "description": "Copie multi-thread (8 par défaut)."
+        },
+        {
+          "name": "/r:n /w:n",
+          "description": "Nombre de tentatives et attente entre deux (secondes)."
+        },
+        {
+          "name": "/xo",
+          "description": "Exclut les fichiers plus anciens."
+        },
+        {
+          "name": "/xf /xd",
+          "description": "Exclut des fichiers / dossiers."
+        },
+        {
+          "name": "/l",
+          "description": "Liste seulement, sans copier."
+        },
+        {
+          "name": "/log:fichier",
+          "description": "Journal de copie."
+        },
+        {
+          "name": "/np",
+          "description": "Sans pourcentage de progression."
+        },
+        {
+          "name": "/tee",
+          "description": "Journal et console."
+        }
+      ],
+      "example": "robocopy \"%USERPROFILE%\\Documents\" \"D:\\Sauvegarde\\Documents\" /e /mt:8 /r:2 /w:5 /np",
+      "expected_result": "Tableau récapitulatif : dossiers, fichiers, octets copiés / ignorés / en échec.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "automation"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "robocopy.exe"
+        ]
+      },
+      "aliases": [
+        "copie robuste",
+        "sauvegarde"
+      ],
+      "tags": [
+        "fichiers",
+        "copie",
+        "sauvegarde"
+      ]
+    },
+    {
+      "id": "files.robocopy-list",
+      "name": "robocopy /l",
+      "category": "files",
+      "type": "cmd",
+      "command": "robocopy \"<source>\" \"<destination>\" /e /l /np",
+      "short_description": "Simule une copie robocopy (rien n'est copié).",
+      "description": "Affiche ce que robocopy copierait, sans rien modifier : idéal pour vérifier une commande avant de la lancer.",
+      "syntax": "robocopy source destination /l [options]",
+      "parameters": [
+        {
+          "name": "/l",
+          "description": "Liste uniquement."
+        }
+      ],
+      "example": "robocopy C:\\Data D:\\Data /e /l /np",
+      "expected_result": "Liste des fichiers qui seraient copiés et récapitulatif.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "robocopy.exe"
+        ]
+      },
+      "aliases": [
+        "simulation copie"
+      ],
+      "tags": [
+        "fichiers",
+        "copie"
+      ]
+    },
+    {
+      "id": "files.robocopy-mir",
+      "name": "robocopy /mir",
+      "category": "files",
+      "type": "cmd",
+      "command": "robocopy \"<source>\" \"<destination>\" /mir /r:2 /w:5",
+      "short_description": "Crée un miroir exact d'un dossier (supprime les fichiers en trop à la destination).",
+      "description": "Synchronise la destination avec la source : copie les nouveautés ET supprime à la destination tout ce qui n'existe plus dans la source. Testez d'abord avec /l.",
+      "syntax": "robocopy source destination /mir [options]",
+      "parameters": [
+        {
+          "name": "/mir",
+          "description": "Miroir : équivaut à /e + /purge."
+        },
+        {
+          "name": "/purge",
+          "description": "Supprime à la destination ce qui n'est plus dans la source."
+        }
+      ],
+      "example": "robocopy C:\\Data D:\\Miroir\\Data /mir /r:2 /w:5 /log:C:\\Temp\\miroir.log",
+      "expected_result": "Récapitulatif avec colonne « Extras » supprimés.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Inverser source et destination efface vos données. Lancez d'abord la même commande avec /l.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "robocopy.exe"
+        ]
+      },
+      "aliases": [
+        "miroir",
+        "synchroniser"
+      ],
+      "tags": [
+        "fichiers",
+        "copie",
+        "sauvegarde",
+        "suppression"
+      ]
+    },
+    {
+      "id": "files.compact",
+      "name": "compact",
+      "category": "files",
+      "type": "cmd",
+      "command": "compact \"<dossier>\"",
+      "short_description": "Affiche l'état de compression NTFS des fichiers.",
+      "description": "Sans /c ni /u, affiche le taux de compression NTFS. /c compresse, /u décompresse, /compactos gère la compression du système.",
+      "syntax": "compact [/c | /u] [/s[:dossier]] [/a] [/i] [/f] [/q] [/exe[:algorithme]] [/compactos[:query|always|never]] [fichiers]",
+      "parameters": [
+        {
+          "name": "/c",
+          "description": "Compresse."
+        },
+        {
+          "name": "/u",
+          "description": "Décompresse."
+        },
+        {
+          "name": "/s",
+          "description": "Sous-dossiers."
+        },
+        {
+          "name": "/exe:algo",
+          "description": "XPRESS4K, XPRESS8K, XPRESS16K, LZX."
+        },
+        {
+          "name": "/compactos:query",
+          "description": "État de la compression du système d'exploitation."
+        }
+      ],
+      "example": "compact \"%USERPROFILE%\\Documents\"",
+      "expected_result": "Taux de compression par fichier.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "compact.exe"
+        ]
+      },
+      "aliases": [
+        "compression ntfs"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.compact-os",
+      "name": "compact /compactos:query",
+      "category": "files",
+      "type": "cmd",
+      "command": "compact /compactos:query",
+      "short_description": "Indique si Windows est compressé (Compact OS).",
+      "description": "Affiche l'état de la fonction Compact OS qui compresse les fichiers système pour gagner de la place.",
+      "syntax": "compact /compactos:query|always|never",
+      "parameters": [
+        {
+          "name": "query",
+          "description": "Affiche l'état."
+        },
+        {
+          "name": "always",
+          "description": "Compresse le système."
+        },
+        {
+          "name": "never",
+          "description": "Décompresse le système."
+        }
+      ],
+      "example": "compact /compactos:query",
+      "expected_result": "Le système n'est pas à l'état compact...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system",
+        "disks"
+      ],
+      "requires": {
+        "executables": [
+          "compact.exe"
+        ]
+      },
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.expand",
+      "name": "expand",
+      "category": "files",
+      "type": "cmd",
+      "command": "expand \"<fichier.cab>\" -F:* \"<dossier>\"",
+      "short_description": "Extrait des fichiers d'une archive CAB.",
+      "description": "Décompresse des fichiers .cab (pilotes, mises à jour) vers un dossier.",
+      "syntax": "expand [-r] source [destination]\nexpand -d source.cab\nexpand source.cab -F:fichiers destination",
+      "parameters": [
+        {
+          "name": "-d",
+          "description": "Liste le contenu de l'archive."
+        },
+        {
+          "name": "-F:fichiers",
+          "description": "Fichiers à extraire (* = tous)."
+        },
+        {
+          "name": "-r",
+          "description": "Renomme les fichiers extraits."
+        }
+      ],
+      "example": "expand C:\\Temp\\pilote.cab -F:* C:\\Temp\\pilote",
+      "expected_result": "Liste des fichiers extraits.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "expand.exe"
+        ]
+      },
+      "aliases": [
+        "cab",
+        "décompresser"
+      ],
+      "tags": [
+        "fichiers"
+      ]
+    },
+    {
+      "id": "files.tar-list",
+      "name": "tar -tf",
+      "category": "files",
+      "type": "cmd",
+      "command": "tar -tf \"<archive>\"",
+      "short_description": "Liste le contenu d'une archive ZIP ou TAR.",
+      "description": "tar (bsdtar) est intégré à Windows 10 (build 17063) et 11. -t liste le contenu sans extraire.",
+      "syntax": "tar -tf archive",
+      "parameters": [
+        {
+          "name": "-t",
+          "description": "Liste le contenu."
+        },
+        {
+          "name": "-f archive",
+          "description": "Fichier d'archive (.zip, .tar, .tar.gz, .tgz...)."
+        },
+        {
+          "name": "-v",
+          "description": "Détails (taille, date)."
+        }
+      ],
+      "example": "tar -tvf C:\\Temp\\archive.zip",
+      "expected_result": "Liste des fichiers de l'archive.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 17063
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "tar.exe"
+        ]
+      },
+      "aliases": [
+        "zip",
+        "contenu archive"
+      ],
+      "tags": [
+        "fichiers",
+        "archive"
+      ]
+    },
+    {
+      "id": "files.tar-extract",
+      "name": "tar -xf",
+      "category": "files",
+      "type": "cmd",
+      "command": "tar -xf \"<archive>\" -C \"<dossier>\"",
+      "short_description": "Extrait une archive ZIP ou TAR.",
+      "description": "Extrait le contenu d'une archive dans le dossier indiqué par -C (qui doit exister).",
+      "syntax": "tar -xf archive [-C dossier]",
+      "parameters": [
+        {
+          "name": "-x",
+          "description": "Extraction."
+        },
+        {
+          "name": "-f archive",
+          "description": "Archive à extraire."
+        },
+        {
+          "name": "-C dossier",
+          "description": "Dossier de destination."
+        }
+      ],
+      "example": "tar -xf C:\\Temp\\archive.zip -C C:\\Temp\\extrait",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 17063
+      },
+      "risk": "standard",
+      "risks": "Les fichiers existants de même nom dans le dossier de destination sont remplacés.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "tar.exe"
+        ]
+      },
+      "aliases": [
+        "unzip",
+        "dézipper",
+        "décompresser"
+      ],
+      "tags": [
+        "fichiers",
+        "archive"
+      ]
+    },
+    {
+      "id": "files.tar-create",
+      "name": "tar -cf",
+      "category": "files",
+      "type": "cmd",
+      "command": "tar -a -cf \"<archive.zip>\" \"<dossier>\"",
+      "short_description": "Crée une archive ZIP ou TAR.",
+      "description": "Crée une archive à partir de fichiers ou dossiers. -a choisit le format selon l'extension (.zip, .tar.gz...).",
+      "syntax": "tar [-a] -cf archive fichiers...",
+      "parameters": [
+        {
+          "name": "-c",
+          "description": "Création."
+        },
+        {
+          "name": "-a",
+          "description": "Format automatique selon l'extension."
+        },
+        {
+          "name": "-z",
+          "description": "Compression gzip."
+        },
+        {
+          "name": "-f archive",
+          "description": "Archive créée."
+        }
+      ],
+      "example": "tar -a -cf C:\\Temp\\documents.zip -C \"%USERPROFILE%\" Documents",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 17063
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "tar.exe"
+        ]
+      },
+      "aliases": [
+        "zip",
+        "compresser"
+      ],
+      "tags": [
+        "fichiers",
+        "archive"
+      ]
+    },
+    {
+      "id": "files.certutil-hash",
+      "name": "certutil -hashfile",
+      "category": "files",
+      "type": "cmd",
+      "command": "certutil -hashfile \"<fichier>\" SHA256",
+      "short_description": "Calcule l'empreinte (hash) d'un fichier.",
+      "description": "Calcule l'empreinte SHA256 (ou MD5, SHA1, SHA384, SHA512) d'un fichier pour vérifier son intégrité après un téléchargement.",
+      "syntax": "certutil -hashfile fichier [algorithme]",
+      "parameters": [
+        {
+          "name": "algorithme",
+          "description": "MD2, MD4, MD5, SHA1, SHA256, SHA384, SHA512 (SHA1 par défaut)."
+        }
+      ],
+      "example": "certutil -hashfile \"%USERPROFILE%\\Downloads\\setup.exe\" SHA256",
+      "expected_result": "Hachage SHA256 de ... : 3f5a...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "certutil.exe"
+        ]
+      },
+      "aliases": [
+        "sha256",
+        "md5",
+        "checksum",
+        "empreinte"
+      ],
+      "tags": [
+        "fichiers",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "files.ps-gci",
+      "name": "Get-ChildItem",
+      "category": "files",
+      "type": "powershell",
+      "command": "Get-ChildItem -Path \"$env:USERPROFILE\" -Force",
+      "short_description": "Liste le contenu d'un dossier (équivalent PowerShell de dir).",
+      "description": "Retourne les fichiers et dossiers d'un emplacement sous forme d'objets (Name, Length, LastWriteTime...). Alias : dir, ls, gci. Fonctionne aussi sur le registre (HKLM:) et les certificats (Cert:).",
+      "syntax": "Get-ChildItem [[-Path] <String[]>] [-Filter <String>] [-Include <String[]>] [-Exclude <String[]>] [-Recurse] [-Depth <UInt32>] [-Force] [-File] [-Directory] [-Hidden] [-Name]",
+      "parameters": [
+        {
+          "name": "-Path",
+          "description": "Dossier à lister."
+        },
+        {
+          "name": "-Filter",
+          "description": "Filtre de nom (*.log), le plus rapide."
+        },
+        {
+          "name": "-Recurse",
+          "description": "Sous-dossiers."
+        },
+        {
+          "name": "-Depth",
+          "description": "Profondeur maximale avec -Recurse."
+        },
+        {
+          "name": "-Force",
+          "description": "Inclut les éléments cachés et système."
+        },
+        {
+          "name": "-File / -Directory",
+          "description": "Seulement les fichiers / les dossiers."
+        },
+        {
+          "name": "-Name",
+          "description": "Noms seulement."
+        }
+      ],
+      "example": "Get-ChildItem -Path C:\\Windows -Directory",
+      "expected_result": "Tableau Mode, LastWriteTime, Length, Name.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-ChildItem"
+        ]
+      },
+      "aliases": [
+        "dir",
+        "ls",
+        "gci"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell"
+      ]
+    },
+    {
+      "id": "files.ps-search",
+      "name": "Get-ChildItem -Recurse -Filter",
+      "category": "files",
+      "type": "powershell",
+      "command": "Get-ChildItem -Path \"<dossier>\" -Recurse -Filter \"<*.ext>\" -ErrorAction SilentlyContinue | Select-Object FullName, Length, LastWriteTime",
+      "short_description": "Recherche des fichiers par nom dans une arborescence (PowerShell).",
+      "description": "Recherche récursive avec filtre de nom ; les erreurs d'accès sont ignorées.",
+      "syntax": "Get-ChildItem -Path <dossier> -Recurse -Filter <motif>",
+      "parameters": [
+        {
+          "name": "-Filter",
+          "description": "Motif de nom."
+        },
+        {
+          "name": "-Recurse",
+          "description": "Sous-dossiers."
+        }
+      ],
+      "example": "Get-ChildItem -Path $env:USERPROFILE -Recurse -Filter *.iso -ErrorAction SilentlyContinue | Select-Object FullName, Length",
+      "expected_result": "Liste des chemins complets avec taille.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-ChildItem"
+        ]
+      },
+      "aliases": [
+        "rechercher fichier"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell",
+        "recherche"
+      ]
+    },
+    {
+      "id": "files.ps-largest",
+      "name": "Plus gros fichiers",
+      "category": "files",
+      "type": "powershell",
+      "command": "Get-ChildItem -Path \"<dossier>\" -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20 FullName, @{n='Taille (Mo)';e={[math]::Round($_.Length/1MB,1)}}",
+      "short_description": "Affiche les 20 plus gros fichiers d'un dossier et de ses sous-dossiers.",
+      "description": "Parcourt récursivement le dossier, trie les fichiers par taille décroissante et affiche les 20 premiers en Mo.",
+      "syntax": "Get-ChildItem <dossier> -Recurse -File | Sort-Object Length -Descending | Select-Object -First 20",
+      "parameters": [
+        {
+          "name": "-First",
+          "description": "Nombre de fichiers affichés."
+        }
+      ],
+      "example": "Get-ChildItem $env:USERPROFILE -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20 FullName,Length",
+      "expected_result": "Tableau FullName / Taille (Mo).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-ChildItem",
+          "Sort-Object",
+          "Select-Object"
+        ]
+      },
+      "aliases": [
+        "gros fichiers",
+        "espace disque",
+        "place"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell"
+      ]
+    },
+    {
+      "id": "files.ps-foldersize",
+      "name": "Taille d'un dossier",
+      "category": "files",
+      "type": "powershell",
+      "command": "\"{0:N2} Go\" -f ((Get-ChildItem -Path \"<dossier>\" -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum / 1GB)",
+      "short_description": "Calcule la taille totale d'un dossier.",
+      "description": "Additionne la taille de tous les fichiers du dossier (y compris cachés) et l'affiche en Go.",
+      "syntax": "(Get-ChildItem <dossier> -Recurse -File | Measure-Object Length -Sum).Sum",
+      "parameters": [
+        {
+          "name": "-Force",
+          "description": "Inclut les fichiers cachés."
+        },
+        {
+          "name": "1GB",
+          "description": "Diviseur : 1MB pour un résultat en Mo."
+        }
+      ],
+      "example": "\"{0:N2} Go\" -f ((Get-ChildItem $env:USERPROFILE\\Downloads -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1GB)",
+      "expected_result": "12,34 Go",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-ChildItem",
+          "Measure-Object"
+        ]
+      },
+      "aliases": [
+        "taille dossier",
+        "du"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell"
+      ]
+    },
+    {
+      "id": "files.ps-gc",
+      "name": "Get-Content",
+      "category": "files",
+      "type": "powershell",
+      "command": "Get-Content -Path \"<fichier>\" -Tail 50",
+      "short_description": "Affiche le contenu d'un fichier texte (ou ses dernières lignes).",
+      "description": "Lit un fichier ligne par ligne. -Tail affiche les dernières lignes, -TotalCount les premières, -Wait suit les ajouts.",
+      "syntax": "Get-Content [-Path] <String[]> [-TotalCount <Int64>] [-Tail <Int32>] [-Encoding <Encoding>] [-Raw] [-Wait]",
+      "parameters": [
+        {
+          "name": "-Tail",
+          "description": "Dernières lignes."
+        },
+        {
+          "name": "-TotalCount",
+          "description": "Premières lignes."
+        },
+        {
+          "name": "-Raw",
+          "description": "Tout le contenu en une chaîne."
+        },
+        {
+          "name": "-Encoding",
+          "description": "Encodage (UTF8, Unicode, Default...)."
+        },
+        {
+          "name": "-Wait",
+          "description": "Attend les nouvelles lignes (à interrompre)."
+        }
+      ],
+      "example": "Get-Content C:\\Windows\\Logs\\CBS\\CBS.log -Tail 50",
+      "expected_result": "Les 50 dernières lignes du fichier.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-Content"
+        ]
+      },
+      "aliases": [
+        "cat",
+        "type",
+        "tail",
+        "gc"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell"
+      ]
+    },
+    {
+      "id": "files.ps-sls",
+      "name": "Select-String",
+      "category": "files",
+      "type": "powershell",
+      "command": "Select-String -Path \"<dossier>\\*.log\" -Pattern \"<texte>\"",
+      "short_description": "Recherche du texte dans des fichiers (équivalent de grep).",
+      "description": "Recherche un motif (expression régulière par défaut) dans des fichiers ou dans une entrée de pipeline.",
+      "syntax": "Select-String [-Pattern] <String[]> [-Path] <String[]> [-SimpleMatch] [-CaseSensitive] [-Context <Int32[]>] [-NotMatch] [-List]",
+      "parameters": [
+        {
+          "name": "-Pattern",
+          "description": "Texte ou expression régulière."
+        },
+        {
+          "name": "-SimpleMatch",
+          "description": "Texte littéral."
+        },
+        {
+          "name": "-CaseSensitive",
+          "description": "Respecte la casse."
+        },
+        {
+          "name": "-Context",
+          "description": "Lignes avant/après."
+        },
+        {
+          "name": "-NotMatch",
+          "description": "Lignes ne correspondant pas."
+        }
+      ],
+      "example": "Select-String -Path C:\\Windows\\Logs\\CBS\\CBS.log -Pattern \"corrupt\" -SimpleMatch",
+      "expected_result": "fichier:ligne:texte trouvé",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Select-String"
+        ]
+      },
+      "aliases": [
+        "grep",
+        "sls"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell",
+        "recherche"
+      ]
+    },
+    {
+      "id": "files.ps-copy",
+      "name": "Copy-Item",
+      "category": "files",
+      "type": "powershell",
+      "command": "Copy-Item -Path \"<source>\" -Destination \"<destination>\" -Recurse",
+      "short_description": "Copie des fichiers ou dossiers (PowerShell).",
+      "description": "Copie un élément vers une autre destination. -Recurse copie un dossier complet. Alias : copy, cp.",
+      "syntax": "Copy-Item [-Path] <String[]> [[-Destination] <String>] [-Recurse] [-Force] [-Filter <String>] [-Exclude <String[]>] [-WhatIf]",
+      "parameters": [
+        {
+          "name": "-Recurse",
+          "description": "Copie les sous-dossiers."
+        },
+        {
+          "name": "-Force",
+          "description": "Écrase et copie les éléments en lecture seule."
+        },
+        {
+          "name": "-WhatIf",
+          "description": "Affiche ce qui serait fait sans rien faire."
+        }
+      ],
+      "example": "Copy-Item C:\\Data -Destination D:\\Sauvegarde -Recurse -WhatIf",
+      "expected_result": "Aucun affichage en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Copy-Item"
+        ]
+      },
+      "aliases": [
+        "cp",
+        "copy"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell",
+        "copie"
+      ]
+    },
+    {
+      "id": "files.ps-move",
+      "name": "Move-Item",
+      "category": "files",
+      "type": "powershell",
+      "command": "Move-Item -Path \"<source>\" -Destination \"<destination>\"",
+      "short_description": "Déplace un fichier ou un dossier (PowerShell).",
+      "description": "Déplace un élément (et son contenu) vers un autre emplacement. Alias : move, mv.",
+      "syntax": "Move-Item [-Path] <String[]> [[-Destination] <String>] [-Force] [-WhatIf]",
+      "parameters": [
+        {
+          "name": "-Force",
+          "description": "Écrase un élément existant."
+        },
+        {
+          "name": "-WhatIf",
+          "description": "Simulation."
+        }
+      ],
+      "example": "Move-Item C:\\Temp\\rapport.pdf -Destination $env:USERPROFILE\\Documents",
+      "expected_result": "Aucun affichage en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Avec -Force, un élément existant à la destination est remplacé.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Move-Item"
+        ]
+      },
+      "aliases": [
+        "mv"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell"
+      ]
+    },
+    {
+      "id": "files.ps-rename",
+      "name": "Rename-Item",
+      "category": "files",
+      "type": "powershell",
+      "command": "Rename-Item -Path \"<fichier>\" -NewName \"<nouveau nom>\"",
+      "short_description": "Renomme un fichier ou un dossier (PowerShell).",
+      "description": "Change le nom d'un élément sans le déplacer. Combiné à Get-ChildItem, permet le renommage en masse.",
+      "syntax": "Rename-Item [-Path] <String> [-NewName] <String> [-Force] [-WhatIf]",
+      "parameters": [
+        {
+          "name": "-NewName",
+          "description": "Nouveau nom (sans chemin)."
+        },
+        {
+          "name": "-WhatIf",
+          "description": "Simulation."
+        }
+      ],
+      "example": "Get-ChildItem C:\\Photos\\*.jpeg | Rename-Item -NewName { $_.Name -replace '\\.jpeg$','.jpg' } -WhatIf",
+      "expected_result": "Aucun affichage en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Des programmes peuvent dépendre du nom actuel.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Rename-Item"
+        ]
+      },
+      "aliases": [
+        "renommer",
+        "ren"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell"
+      ]
+    },
+    {
+      "id": "files.ps-remove",
+      "name": "Remove-Item",
+      "category": "files",
+      "type": "powershell",
+      "command": "Remove-Item -Path \"<chemin>\" -Recurse -WhatIf",
+      "short_description": "Supprime des fichiers ou dossiers (PowerShell).",
+      "description": "Supprime définitivement un élément (sans Corbeille). La commande proposée contient -WhatIf (simulation) : retirez-le seulement après avoir vérifié la liste. Alias : del, rm, rmdir.",
+      "syntax": "Remove-Item [-Path] <String[]> [-Recurse] [-Force] [-Include <String[]>] [-Exclude <String[]>] [-WhatIf] [-Confirm]",
+      "parameters": [
+        {
+          "name": "-Recurse",
+          "description": "Supprime le contenu des dossiers."
+        },
+        {
+          "name": "-Force",
+          "description": "Supprime aussi les éléments cachés et en lecture seule."
+        },
+        {
+          "name": "-WhatIf",
+          "description": "Simulation : affiche ce qui serait supprimé."
+        },
+        {
+          "name": "-Confirm",
+          "description": "Demande confirmation pour chaque élément."
+        }
+      ],
+      "example": "Remove-Item C:\\Temp\\ancien -Recurse -WhatIf",
+      "expected_result": "« WhatIf : Opération « Supprimer le répertoire » en cours... »",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Suppression définitive : les fichiers effacés en ligne de commande ne passent pas par la Corbeille. Vérifiez le chemin et les caractères génériques (* ?) avant de confirmer.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Remove-Item"
+        ]
+      },
+      "aliases": [
+        "rm",
+        "del",
+        "supprimer"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell",
+        "suppression"
+      ]
+    },
+    {
+      "id": "files.ps-newitem",
+      "name": "New-Item",
+      "category": "files",
+      "type": "powershell",
+      "command": "New-Item -Path \"<chemin>\" -ItemType Directory",
+      "short_description": "Crée un fichier ou un dossier (PowerShell).",
+      "description": "Crée un nouvel élément : dossier (-ItemType Directory), fichier (File), lien (SymbolicLink, Junction, HardLink).",
+      "syntax": "New-Item [-Path] <String[]> [-ItemType <String>] [-Value <Object>] [-Force]",
+      "parameters": [
+        {
+          "name": "-ItemType",
+          "description": "Directory, File, SymbolicLink, Junction, HardLink."
+        },
+        {
+          "name": "-Value",
+          "description": "Contenu initial ou cible du lien."
+        },
+        {
+          "name": "-Force",
+          "description": "Crée les dossiers parents / écrase un fichier existant."
+        }
+      ],
+      "example": "New-Item -Path $env:USERPROFILE\\Documents\\Projets -ItemType Directory",
+      "expected_result": "Tableau décrivant l'élément créé.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "New-Item"
+        ]
+      },
+      "aliases": [
+        "créer dossier",
+        "mkdir",
+        "touch"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell"
+      ]
+    },
+    {
+      "id": "files.ps-testpath",
+      "name": "Test-Path",
+      "category": "files",
+      "type": "powershell",
+      "command": "Test-Path -Path \"<chemin>\"",
+      "short_description": "Vérifie si un fichier, un dossier ou une clé de registre existe.",
+      "description": "Retourne True si le chemin existe, False sinon. -PathType Leaf/Container précise fichier ou dossier.",
+      "syntax": "Test-Path [-Path] <String[]> [-PathType <TestPathType>] [-OlderThan <DateTime>] [-NewerThan <DateTime>]",
+      "parameters": [
+        {
+          "name": "-PathType",
+          "description": "Any, Leaf (fichier) ou Container (dossier)."
+        },
+        {
+          "name": "-OlderThan / -NewerThan",
+          "description": "Filtre par date."
+        }
+      ],
+      "example": "Test-Path C:\\Windows\\System32\\drivers\\etc\\hosts",
+      "expected_result": "True",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Test-Path"
+        ]
+      },
+      "tags": [
+        "fichiers",
+        "powershell"
+      ]
+    },
+    {
+      "id": "files.ps-hash",
+      "name": "Get-FileHash",
+      "category": "files",
+      "type": "powershell",
+      "command": "Get-FileHash -Path \"<fichier>\" -Algorithm SHA256",
+      "short_description": "Calcule l'empreinte d'un fichier (SHA256 par défaut).",
+      "description": "Calcule le hachage d'un fichier pour vérifier son intégrité ou comparer deux fichiers.",
+      "syntax": "Get-FileHash [-Path] <String[]> [-Algorithm {SHA1 | SHA256 | SHA384 | SHA512 | MD5}]",
+      "parameters": [
+        {
+          "name": "-Algorithm",
+          "description": "SHA1, SHA256 (défaut), SHA384, SHA512, MD5."
+        }
+      ],
+      "example": "Get-FileHash C:\\Windows\\notepad.exe",
+      "expected_result": "Algorithm / Hash / Path",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-FileHash"
+        ]
+      },
+      "aliases": [
+        "sha256",
+        "checksum",
+        "empreinte"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "files.ps-zip",
+      "name": "Compress-Archive",
+      "category": "files",
+      "type": "powershell",
+      "command": "Compress-Archive -Path \"<dossier ou fichiers>\" -DestinationPath \"<archive.zip>\"",
+      "short_description": "Crée une archive ZIP (PowerShell).",
+      "description": "Compresse des fichiers ou dossiers dans un fichier ZIP. -Update ajoute à une archive existante.",
+      "syntax": "Compress-Archive [-Path] <String[]> [-DestinationPath] <String> [-CompressionLevel {Optimal | NoCompression | Fastest}] [-Update] [-Force]",
+      "parameters": [
+        {
+          "name": "-CompressionLevel",
+          "description": "Optimal, Fastest ou NoCompression."
+        },
+        {
+          "name": "-Update",
+          "description": "Met à jour une archive existante."
+        },
+        {
+          "name": "-Force",
+          "description": "Remplace l'archive existante."
+        }
+      ],
+      "example": "Compress-Archive -Path $env:USERPROFILE\\Documents\\Projet -DestinationPath C:\\Temp\\projet.zip",
+      "expected_result": "Aucun affichage en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Compress-Archive"
+        ]
+      },
+      "aliases": [
+        "zip",
+        "compresser"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell",
+        "archive"
+      ]
+    },
+    {
+      "id": "files.ps-unzip",
+      "name": "Expand-Archive",
+      "category": "files",
+      "type": "powershell",
+      "command": "Expand-Archive -Path \"<archive.zip>\" -DestinationPath \"<dossier>\"",
+      "short_description": "Extrait une archive ZIP (PowerShell).",
+      "description": "Décompresse un fichier ZIP dans le dossier indiqué (créé si nécessaire).",
+      "syntax": "Expand-Archive [-Path] <String> [[-DestinationPath] <String>] [-Force]",
+      "parameters": [
+        {
+          "name": "-DestinationPath",
+          "description": "Dossier d'extraction."
+        },
+        {
+          "name": "-Force",
+          "description": "Écrase les fichiers existants."
+        }
+      ],
+      "example": "Expand-Archive -Path C:\\Temp\\projet.zip -DestinationPath C:\\Temp\\projet",
+      "expected_result": "Aucun affichage en cas de succès.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Expand-Archive"
+        ]
+      },
+      "aliases": [
+        "unzip",
+        "dézipper"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell",
+        "archive"
+      ]
+    },
+    {
+      "id": "files.ps-acl",
+      "name": "Get-Acl",
+      "category": "files",
+      "type": "powershell",
+      "command": "(Get-Acl -Path \"<chemin>\").Access | Format-Table IdentityReference, FileSystemRights, AccessControlType, IsInherited -AutoSize",
+      "short_description": "Affiche les autorisations NTFS d'un fichier ou d'un dossier.",
+      "description": "Lit la liste de contrôle d'accès (ACL) : qui a quels droits, autorisation ou refus, et héritage.",
+      "syntax": "Get-Acl [[-Path] <String[]>]",
+      "parameters": [
+        {
+          "name": "-Path",
+          "description": "Fichier, dossier ou clé de registre."
+        }
+      ],
+      "example": "(Get-Acl C:\\Windows\\System32\\drivers\\etc\\hosts).Access | Format-Table IdentityReference, FileSystemRights -AutoSize",
+      "expected_result": "Tableau des comptes et de leurs droits.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "users",
+        "security"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-Acl"
+        ]
+      },
+      "aliases": [
+        "permissions",
+        "droits ntfs",
+        "acl"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell",
+        "permissions"
+      ]
+    },
+    {
+      "id": "files.ps-recent",
+      "name": "Fichiers modifiés récemment",
+      "category": "files",
+      "type": "powershell",
+      "command": "Get-ChildItem -Path \"<dossier>\" -Recurse -File -ErrorAction SilentlyContinue | Where-Object LastWriteTime -gt (Get-Date).AddDays(-1) | Select-Object FullName, LastWriteTime",
+      "short_description": "Liste les fichiers modifiés depuis 24 heures.",
+      "description": "Parcourt un dossier et affiche les fichiers dont la date de modification est postérieure à hier.",
+      "syntax": "Get-ChildItem <dossier> -Recurse -File | Where-Object LastWriteTime -gt (Get-Date).AddDays(-n)",
+      "parameters": [
+        {
+          "name": "AddDays(-n)",
+          "description": "Nombre de jours en arrière."
+        }
+      ],
+      "example": "Get-ChildItem $env:USERPROFILE\\Documents -Recurse -File | Where-Object LastWriteTime -gt (Get-Date).AddDays(-7)",
+      "expected_result": "Liste FullName / LastWriteTime.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-ChildItem",
+          "Where-Object",
+          "Get-Date"
+        ]
+      },
+      "aliases": [
+        "fichiers récents"
+      ],
+      "tags": [
+        "fichiers",
+        "powershell",
+        "recherche"
+      ]
+    }
+  ]
+}
