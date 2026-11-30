@@ -8,7 +8,7 @@
 #define AppExe "Windows Command Center.exe"
 
 [Setup]
-AppId={{6F0B7C52-3C1E-4C3B-9E6A-WCC000000001}
+AppId={{6F0B7C52-3C1E-4C3B-9E6A-1D2C3B4A5E60}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher={#AppName}
