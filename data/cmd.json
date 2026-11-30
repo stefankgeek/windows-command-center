@@ -64,11 +64,6 @@
       "risk": "information",
       "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
       "needs_input": true,
-      "requires": {
-        "executables": [
-          ".exe"
-        ]
-      },
       "aliases": [
         "aide commande",
         "syntaxe"
@@ -704,7 +699,7 @@
       "needs_input": true,
       "requires": {
         "executables": [
-          "more.exe"
+          "more.com"
         ]
       },
       "tags": [
@@ -780,7 +775,7 @@
       "needs_input": true,
       "requires": {
         "executables": [
-          ".exe"
+          "clip.exe"
         ]
       },
       "aliases": [
