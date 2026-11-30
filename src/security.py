@@ -137,7 +137,7 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
     (_S, r"\barp(\.exe)?\s+-(d|s)\b"),
     (_S, r"\bset-executionpolicy\b"),
     (_S, r"\b(set|add)-mppreference\b"),
-    (_S, r"\b(disable|enable|uninstall|unregister|reset|clear|install|register|restore)-[a-z]+"),
+    (_S, r"\b(disable|enable|uninstall|unregister|reset|clear|install|register|restore|restart|stop|suspend)-[a-z]+"),
     (_S, r"\bdism(\.exe)?\b.*/(restorehealth|enable-feature|disable-feature|add-package|add-capability|remove-capability|add-driver|startcomponentcleanup|set-edition)"),
     (_S, r"\bchkdsk(\.exe)?\b.*\s/(f|r|x|b|spotfix|offlinescanandfix)\b"),
     (_S, r"\bchkntfs\b.*\s/(x|c|d|t)\b"),

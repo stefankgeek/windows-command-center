@@ -1,0 +1,2435 @@
+{
+  "file_version": 1,
+  "description": "Réseau : configuration IP, diagnostic de connexion, DNS, partages, ports, heure réseau (CMD et PowerShell).",
+  "commands": [
+    {
+      "id": "net.ipconfig",
+      "name": "ipconfig",
+      "category": "network",
+      "type": "cmd",
+      "command": "ipconfig",
+      "short_description": "Affiche l'adresse IP, le masque et la passerelle de chaque carte réseau.",
+      "description": "Affiche la configuration TCP/IP de base de chaque interface : adresse IPv4/IPv6, masque de sous-réseau et passerelle par défaut.",
+      "syntax": "ipconfig [/allcompartments] [/? | /all | /renew [carte] | /release [carte] | /renew6 [carte] | /release6 [carte] | /flushdns | /displaydns | /registerdns | /showclassid carte | /setclassid carte [id]]",
+      "parameters": [
+        {
+          "name": "/all",
+          "description": "Configuration complète."
+        },
+        {
+          "name": "/release",
+          "description": "Libère le bail DHCP IPv4."
+        },
+        {
+          "name": "/renew",
+          "description": "Renouvelle le bail DHCP IPv4."
+        },
+        {
+          "name": "/flushdns",
+          "description": "Vide le cache DNS."
+        },
+        {
+          "name": "/displaydns",
+          "description": "Affiche le cache DNS."
+        },
+        {
+          "name": "/registerdns",
+          "description": "Réenregistre le nom DNS."
+        }
+      ],
+      "example": "ipconfig",
+      "expected_result": "Liste des cartes avec adresse IPv4, masque et passerelle.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "ipconfig.exe"
+        ]
+      },
+      "aliases": [
+        "adresse ip",
+        "ifconfig",
+        "ip"
+      ],
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.ipconfig-all",
+      "name": "ipconfig /all",
+      "category": "network",
+      "type": "cmd",
+      "command": "ipconfig /all",
+      "short_description": "Affiche toutes les informations détaillées des interfaces réseau : adresse IP, passerelle, DNS, DHCP, adresse MAC et configuration réseau.",
+      "description": "Affiche la configuration complète : nom d'hôte, suffixe DNS, description et adresse physique (MAC) de chaque carte, état DHCP et dates du bail, serveurs DNS, passerelle, IPv6.",
+      "syntax": "ipconfig /all",
+      "parameters": [
+        {
+          "name": "/all",
+          "description": "Affiche tous les détails."
+        }
+      ],
+      "example": "ipconfig /all",
+      "expected_result": "Bloc détaillé par carte (Adresse physique, DHCP activé, Serveurs DNS...).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "ipconfig.exe"
+        ]
+      },
+      "aliases": [
+        "mac",
+        "dns",
+        "dhcp",
+        "configuration réseau"
+      ],
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.ipconfig-flushdns",
+      "name": "ipconfig /flushdns",
+      "category": "network",
+      "type": "cmd",
+      "command": "ipconfig /flushdns",
+      "short_description": "Vide le cache de résolution DNS.",
+      "description": "Supprime les noms de domaine mémorisés par le client DNS. Utile quand un site a changé d'adresse ou en cas d'erreur de résolution.",
+      "syntax": "ipconfig /flushdns",
+      "parameters": [
+        {
+          "name": "/flushdns",
+          "description": "Vide le cache DNS."
+        }
+      ],
+      "example": "ipconfig /flushdns",
+      "expected_result": "Cache de résolution DNS vidé.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Sans danger : les noms seront simplement résolus à nouveau.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "ipconfig.exe"
+        ]
+      },
+      "aliases": [
+        "vider cache dns",
+        "dns"
+      ],
+      "tags": [
+        "réseau",
+        "réparation"
+      ]
+    },
+    {
+      "id": "net.ipconfig-displaydns",
+      "name": "ipconfig /displaydns",
+      "category": "network",
+      "type": "cmd",
+      "command": "ipconfig /displaydns",
+      "short_description": "Affiche le contenu du cache DNS.",
+      "description": "Liste les enregistrements DNS mémorisés (nom, type, durée de vie restante, adresse).",
+      "syntax": "ipconfig /displaydns",
+      "parameters": [],
+      "example": "ipconfig /displaydns",
+      "expected_result": "Enregistrements du cache.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "ipconfig.exe"
+        ]
+      },
+      "aliases": [
+        "cache dns"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.ipconfig-release",
+      "name": "ipconfig /release",
+      "category": "network",
+      "type": "cmd",
+      "command": "ipconfig /release",
+      "short_description": "Libère l'adresse IP obtenue par DHCP.",
+      "description": "Abandonne le bail DHCP IPv4 de toutes les cartes (ou de la carte indiquée). La connexion est coupée jusqu'au /renew.",
+      "syntax": "ipconfig /release [carte]",
+      "parameters": [
+        {
+          "name": "carte",
+          "description": "Nom de la carte (caractères génériques acceptés). Toutes par défaut."
+        }
+      ],
+      "example": "ipconfig /release \"Ethernet\"",
+      "expected_result": "Configuration IP sans adresse.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Coupe la connexion réseau. Ne pas lancer à distance (bureau à distance) : vous perdriez l'accès.",
+      "requires": {
+        "executables": [
+          "ipconfig.exe"
+        ]
+      },
+      "aliases": [
+        "libérer ip"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.ipconfig-renew",
+      "name": "ipconfig /renew",
+      "category": "network",
+      "type": "cmd",
+      "command": "ipconfig /renew",
+      "short_description": "Demande une nouvelle adresse IP au serveur DHCP.",
+      "description": "Renouvelle le bail DHCP IPv4 de toutes les cartes. À utiliser après /release ou en cas d'adresse 169.254.x.x.",
+      "syntax": "ipconfig /renew [carte]",
+      "parameters": [
+        {
+          "name": "carte",
+          "description": "Nom de la carte."
+        }
+      ],
+      "example": "ipconfig /release & ipconfig /renew",
+      "expected_result": "Nouvelle configuration IP.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "La connexion réseau est coupée quelques secondes : les téléchargements et sessions distantes en cours peuvent être interrompus.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "ipconfig.exe"
+        ]
+      },
+      "aliases": [
+        "renouveler ip",
+        "169.254"
+      ],
+      "tags": [
+        "réseau",
+        "réparation"
+      ]
+    },
+    {
+      "id": "net.ipconfig-registerdns",
+      "name": "ipconfig /registerdns",
+      "category": "network",
+      "type": "cmd",
+      "command": "ipconfig /registerdns",
+      "short_description": "Réenregistre le nom de l'ordinateur auprès du serveur DNS.",
+      "description": "Actualise les baux DHCP et réenregistre les noms DNS (utile en entreprise avec DNS dynamique).",
+      "syntax": "ipconfig /registerdns",
+      "parameters": [],
+      "example": "ipconfig /registerdns",
+      "expected_result": "Message indiquant que l'enregistrement a été lancé.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "requires": {
+        "executables": [
+          "ipconfig.exe"
+        ]
+      },
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.ping",
+      "name": "ping",
+      "category": "network",
+      "type": "cmd",
+      "command": "ping <hôte>",
+      "short_description": "Teste la connexion avec un autre ordinateur ou un site.",
+      "description": "Envoie des paquets ICMP Echo et mesure le temps de réponse. Certains serveurs ou pare-feu bloquent ICMP : une absence de réponse ne prouve pas que l'hôte est éteint.",
+      "syntax": "ping [-t] [-a] [-n nombre] [-l taille] [-f] [-i TTL] [-w délai] [-4] [-6] cible",
+      "parameters": [
+        {
+          "name": "-t",
+          "description": "Ping continu (à interrompre avec Arrêter)."
+        },
+        {
+          "name": "-n nombre",
+          "description": "Nombre de requêtes (4 par défaut)."
+        },
+        {
+          "name": "-l taille",
+          "description": "Taille des données en octets."
+        },
+        {
+          "name": "-f",
+          "description": "Ne pas fragmenter (test de MTU)."
+        },
+        {
+          "name": "-a",
+          "description": "Résout l'adresse en nom."
+        },
+        {
+          "name": "-w délai",
+          "description": "Délai d'attente en ms."
+        },
+        {
+          "name": "-4 / -6",
+          "description": "Force IPv4 / IPv6."
+        }
+      ],
+      "example": "ping -n 4 8.8.8.8",
+      "expected_result": "Réponses avec temps en ms puis statistiques (perte, min/max/moyenne).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd",
+        "diagnostics"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "ping.exe"
+        ]
+      },
+      "aliases": [
+        "tester connexion",
+        "latence"
+      ],
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.ping-gateway",
+      "name": "ping passerelle",
+      "category": "network",
+      "type": "powershell",
+      "command": "$gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object RouteMetric | Select-Object -First 1).NextHop; ping -n 4 $gw",
+      "short_description": "Teste la connexion avec la box ou le routeur (passerelle par défaut).",
+      "description": "Trouve automatiquement la passerelle par défaut puis lui envoie 4 pings : permet de savoir si le problème vient du réseau local.",
+      "syntax": "ping -n 4 <passerelle>",
+      "parameters": [],
+      "example": "ping -n 4 192.168.1.1",
+      "expected_result": "4 réponses en quelques ms si le réseau local fonctionne.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-NetRoute"
+        ]
+      },
+      "aliases": [
+        "box",
+        "routeur"
+      ],
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.tracert",
+      "name": "tracert",
+      "category": "network",
+      "type": "cmd",
+      "command": "tracert -d <hôte>",
+      "short_description": "Affiche le chemin (routeurs) emprunté pour atteindre une destination.",
+      "description": "Liste chaque routeur traversé jusqu'à la cible avec les temps de réponse : permet de localiser où une connexion ralentit ou échoue.",
+      "syntax": "tracert [-d] [-h sauts_max] [-j liste_hôtes] [-w délai] [-R] [-S adresse_source] [-4] [-6] cible",
+      "parameters": [
+        {
+          "name": "-d",
+          "description": "Pas de résolution de noms (plus rapide)."
+        },
+        {
+          "name": "-h sauts",
+          "description": "Nombre maximal de sauts (30 par défaut)."
+        },
+        {
+          "name": "-w délai",
+          "description": "Délai d'attente par réponse (ms)."
+        }
+      ],
+      "example": "tracert -d 8.8.8.8",
+      "expected_result": "Liste numérotée des sauts avec trois mesures de temps.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "tracert.exe"
+        ]
+      },
+      "aliases": [
+        "traceroute",
+        "route réseau"
+      ],
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.pathping",
+      "name": "pathping",
+      "category": "network",
+      "type": "cmd",
+      "command": "pathping -n <hôte>",
+      "short_description": "Combine tracert et ping pour mesurer la perte de paquets à chaque routeur.",
+      "description": "Trace la route puis envoie des paquets à chaque routeur pendant environ 25 secondes par saut pour calculer les pertes. Peut durer plusieurs minutes.",
+      "syntax": "pathping [-g liste_hôtes] [-h sauts_max] [-i adresse] [-n] [-p période] [-q requêtes] [-w délai] [-4] [-6] cible",
+      "parameters": [
+        {
+          "name": "-n",
+          "description": "Pas de résolution de noms."
+        },
+        {
+          "name": "-q requêtes",
+          "description": "Requêtes par saut (100 par défaut)."
+        },
+        {
+          "name": "-h sauts",
+          "description": "Sauts maximum."
+        }
+      ],
+      "example": "pathping -n -q 20 8.8.8.8",
+      "expected_result": "Route puis tableau de perte de paquets par saut.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "pathping.exe"
+        ]
+      },
+      "aliases": [
+        "perte de paquets"
+      ],
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.nslookup",
+      "name": "nslookup",
+      "category": "network",
+      "type": "cmd",
+      "command": "nslookup <nom de domaine>",
+      "short_description": "Interroge un serveur DNS pour obtenir l'adresse d'un nom (ou l'inverse).",
+      "description": "Résout un nom de domaine en adresse IP via le serveur DNS configuré ou un serveur précisé. « -type=MX » interroge les serveurs de messagerie, « -type=TXT » les enregistrements texte.",
+      "syntax": "nslookup [-option] [nom | -] [serveur]",
+      "parameters": [
+        {
+          "name": "nom",
+          "description": "Nom de domaine ou adresse IP à résoudre."
+        },
+        {
+          "name": "serveur",
+          "description": "Serveur DNS à interroger (ex. 1.1.1.1)."
+        },
+        {
+          "name": "-type=",
+          "description": "Type d'enregistrement : A, AAAA, MX, NS, TXT, CNAME, SOA, PTR."
+        }
+      ],
+      "example": "nslookup -type=MX gmail.com 1.1.1.1",
+      "expected_result": "Serveur interrogé puis réponses (adresses ou enregistrements).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd",
+        "diagnostics"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "nslookup.exe"
+        ]
+      },
+      "aliases": [
+        "dns",
+        "résolution de nom",
+        "dig"
+      ],
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.netstat-ano",
+      "name": "netstat -ano",
+      "category": "network",
+      "type": "cmd",
+      "command": "netstat -ano",
+      "short_description": "Liste les connexions et ports ouverts avec le processus (PID) associé.",
+      "description": "Affiche toutes les connexions TCP et ports en écoute (TCP/UDP) en numérique, avec l'identifiant du processus. Croisez le PID avec tasklist pour trouver le programme.",
+      "syntax": "netstat [-a] [-b] [-e] [-f] [-n] [-o] [-p proto] [-r] [-s] [-t] [-x] [-y] [intervalle]",
+      "parameters": [
+        {
+          "name": "-a",
+          "description": "Toutes les connexions et ports d'écoute."
+        },
+        {
+          "name": "-n",
+          "description": "Adresses et ports en numérique."
+        },
+        {
+          "name": "-o",
+          "description": "PID du processus propriétaire."
+        },
+        {
+          "name": "-b",
+          "description": "Nom de l'exécutable (administrateur)."
+        },
+        {
+          "name": "-p proto",
+          "description": "Filtre : TCP, UDP, TCPv6, UDPv6."
+        },
+        {
+          "name": "-e",
+          "description": "Statistiques Ethernet."
+        },
+        {
+          "name": "-s",
+          "description": "Statistiques par protocole."
+        },
+        {
+          "name": "-r",
+          "description": "Table de routage."
+        },
+        {
+          "name": "intervalle",
+          "description": "Rafraîchissement en secondes (à interrompre)."
+        }
+      ],
+      "example": "netstat -ano | findstr LISTENING",
+      "expected_result": "Proto, adresse locale, adresse distante, état, PID.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd",
+        "diagnostics",
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "netstat.exe"
+        ]
+      },
+      "aliases": [
+        "ports ouverts",
+        "connexions"
+      ],
+      "tags": [
+        "réseau",
+        "diagnostic",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "net.netstat-b",
+      "name": "netstat -b",
+      "category": "network",
+      "type": "cmd",
+      "command": "netstat -abno",
+      "short_description": "Liste les connexions avec le nom du programme responsable.",
+      "description": "Comme netstat -ano, mais indique le nom de l'exécutable de chaque connexion. Nécessite les droits administrateur ; peut être lent.",
+      "syntax": "netstat -b [-a] [-n] [-o]",
+      "parameters": [
+        {
+          "name": "-b",
+          "description": "Affiche l'exécutable impliqué."
+        }
+      ],
+      "example": "netstat -abno",
+      "expected_result": "Pour chaque connexion, le programme entre crochets [chrome.exe].",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "netstat.exe"
+        ]
+      },
+      "aliases": [
+        "quel programme utilise internet"
+      ],
+      "tags": [
+        "réseau",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "net.netstat-e",
+      "name": "netstat -e -s",
+      "category": "network",
+      "type": "cmd",
+      "command": "netstat -e -s",
+      "short_description": "Affiche les statistiques réseau (octets, erreurs, paquets par protocole).",
+      "description": "Statistiques Ethernet et par protocole (IP, ICMP, TCP, UDP) : erreurs, rejets, retransmissions.",
+      "syntax": "netstat -e -s",
+      "parameters": [
+        {
+          "name": "-e",
+          "description": "Statistiques Ethernet."
+        },
+        {
+          "name": "-s",
+          "description": "Statistiques par protocole."
+        }
+      ],
+      "example": "netstat -e -s",
+      "expected_result": "Tableaux de compteurs.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "netstat.exe"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.arp",
+      "name": "arp -a",
+      "category": "network",
+      "type": "cmd",
+      "command": "arp -a",
+      "short_description": "Affiche la table ARP (correspondance adresses IP ↔ adresses MAC).",
+      "description": "Liste les appareils du réseau local récemment contactés avec leur adresse physique.",
+      "syntax": "arp -a [adresse] [-N interface]\narp -d adresse\narp -s adresse_ip adresse_mac",
+      "parameters": [
+        {
+          "name": "-a",
+          "description": "Affiche la table."
+        },
+        {
+          "name": "-d",
+          "description": "Supprime une entrée (administrateur)."
+        },
+        {
+          "name": "-s",
+          "description": "Ajoute une entrée statique (administrateur)."
+        }
+      ],
+      "example": "arp -a",
+      "expected_result": "Adresse Internet / Adresse physique / Type (dynamique, statique).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "arp.exe"
+        ]
+      },
+      "aliases": [
+        "mac",
+        "appareils réseau"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.arp-clear",
+      "name": "arp -d *",
+      "category": "network",
+      "type": "cmd",
+      "command": "arp -d *",
+      "short_description": "Vide la table ARP.",
+      "description": "Supprime toutes les entrées de la table ARP ; elles sont reconstruites automatiquement. Utile après un changement de routeur.",
+      "syntax": "arp -d *",
+      "parameters": [
+        {
+          "name": "-d",
+          "description": "Supprime des entrées ; * = toutes."
+        }
+      ],
+      "example": "arp -d *",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Interruption très brève des communications locales.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "arp.exe"
+        ]
+      },
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.route-print",
+      "name": "route print",
+      "category": "network",
+      "type": "cmd",
+      "command": "route print",
+      "short_description": "Affiche la table de routage IP.",
+      "description": "Liste des interfaces, routes IPv4 et IPv6 actives et persistantes (destination, masque, passerelle, métrique).",
+      "syntax": "route [-f] [-p] [-4|-6] print [destination]\nroute add | delete | change ...",
+      "parameters": [
+        {
+          "name": "print",
+          "description": "Affiche la table."
+        },
+        {
+          "name": "-4 / -6",
+          "description": "IPv4 ou IPv6 seulement."
+        }
+      ],
+      "example": "route print -4",
+      "expected_result": "Liste d'interfaces et table de routage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "route.exe"
+        ]
+      },
+      "aliases": [
+        "routes"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.route-add",
+      "name": "route add",
+      "category": "network",
+      "type": "cmd",
+      "command": "route add <réseau> mask <masque> <passerelle>",
+      "short_description": "Ajoute une route IP statique.",
+      "description": "Ajoute une route vers un réseau via une passerelle. -p la rend permanente (conservée au redémarrage).",
+      "syntax": "route [-p] add destination mask masque passerelle [metric métrique] [if interface]",
+      "parameters": [
+        {
+          "name": "-p",
+          "description": "Route persistante."
+        },
+        {
+          "name": "mask",
+          "description": "Masque du réseau de destination."
+        },
+        {
+          "name": "metric",
+          "description": "Coût de la route."
+        },
+        {
+          "name": "if",
+          "description": "Numéro d'interface (voir route print)."
+        }
+      ],
+      "example": "route add 10.20.0.0 mask 255.255.0.0 192.168.1.254",
+      "expected_result": "OK!",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une route erronée peut rendre des réseaux injoignables.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "route.exe"
+        ]
+      },
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.getmac",
+      "name": "getmac",
+      "category": "network",
+      "type": "cmd",
+      "command": "getmac /v",
+      "short_description": "Affiche l'adresse MAC de chaque carte réseau.",
+      "description": "Liste les adresses physiques (MAC) des cartes avec /v pour le nom de connexion et la carte.",
+      "syntax": "getmac [/s système [/u utilisateur [/p mot_de_passe]]] [/fo {TABLE | LIST | CSV}] [/nh] [/v]",
+      "parameters": [
+        {
+          "name": "/v",
+          "description": "Mode détaillé."
+        },
+        {
+          "name": "/fo",
+          "description": "Format : TABLE, LIST ou CSV."
+        },
+        {
+          "name": "/nh",
+          "description": "Sans en-tête."
+        },
+        {
+          "name": "/s",
+          "description": "Ordinateur distant."
+        }
+      ],
+      "example": "getmac /v /fo list",
+      "expected_result": "Nom de connexion, carte réseau, adresse physique, nom de transport.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "getmac.exe"
+        ]
+      },
+      "aliases": [
+        "adresse mac",
+        "adresse physique"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.hostname",
+      "name": "hostname",
+      "category": "network",
+      "type": "cmd",
+      "command": "hostname",
+      "short_description": "Affiche le nom de l'ordinateur.",
+      "description": "Affiche le nom d'hôte de l'ordinateur local.",
+      "syntax": "hostname",
+      "parameters": [],
+      "example": "hostname",
+      "expected_result": "DESKTOP-XXXXXXX",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system",
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "hostname.exe"
+        ]
+      },
+      "aliases": [
+        "nom du pc",
+        "nom ordinateur"
+      ],
+      "tags": [
+        "réseau",
+        "système"
+      ]
+    },
+    {
+      "id": "net.nbtstat",
+      "name": "nbtstat -n",
+      "category": "network",
+      "type": "cmd",
+      "command": "nbtstat -n",
+      "short_description": "Affiche les noms NetBIOS enregistrés localement.",
+      "description": "Diagnostic NetBIOS sur TCP/IP : noms locaux (-n), cache (-c), table d'un hôte distant (-A adresse).",
+      "syntax": "nbtstat [-a nom] [-A adresse] [-c] [-n] [-r] [-R] [-S] [-s] [-RR] [intervalle]",
+      "parameters": [
+        {
+          "name": "-n",
+          "description": "Noms locaux."
+        },
+        {
+          "name": "-c",
+          "description": "Cache des noms."
+        },
+        {
+          "name": "-A adresse",
+          "description": "Table des noms d'un hôte distant."
+        },
+        {
+          "name": "-R",
+          "description": "Vide et recharge le cache (administrateur)."
+        },
+        {
+          "name": "-RR",
+          "description": "Réenregistre les noms auprès du serveur WINS."
+        }
+      ],
+      "example": "nbtstat -A 192.168.1.10",
+      "expected_result": "Table des noms NetBIOS.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "nbtstat.exe"
+        ]
+      },
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.curl",
+      "name": "curl",
+      "category": "network",
+      "type": "cmd",
+      "command": "curl -I <https://adresse>",
+      "short_description": "Effectue une requête HTTP/HTTPS (test de site, téléchargement).",
+      "description": "curl est intégré à Windows depuis la build 17063. -I n'affiche que les en-têtes de la réponse, -o enregistre dans un fichier, -L suit les redirections. Nécessite un accès Internet pour les sites externes.",
+      "syntax": "curl [options] URL",
+      "parameters": [
+        {
+          "name": "-I",
+          "description": "En-têtes seulement (requête HEAD)."
+        },
+        {
+          "name": "-o fichier",
+          "description": "Enregistre la réponse."
+        },
+        {
+          "name": "-L",
+          "description": "Suit les redirections."
+        },
+        {
+          "name": "-s",
+          "description": "Mode silencieux."
+        },
+        {
+          "name": "-v",
+          "description": "Détails de la connexion (TLS, en-têtes)."
+        },
+        {
+          "name": "-X méthode",
+          "description": "Méthode HTTP."
+        }
+      ],
+      "example": "curl -I https://www.microsoft.com",
+      "expected_result": "HTTP/1.1 200 OK puis les en-têtes.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 17063
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd",
+        "diagnostics"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "curl.exe"
+        ]
+      },
+      "aliases": [
+        "http",
+        "télécharger",
+        "wget"
+      ],
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.ssh",
+      "name": "ssh",
+      "category": "network",
+      "type": "cmd",
+      "command": "ssh <utilisateur>@<hôte>",
+      "short_description": "Client SSH pour se connecter à un serveur distant.",
+      "description": "Client OpenSSH, fonctionnalité facultative installée par défaut sur Windows 10 1809+ et Windows 11. Une session interactive nécessite une vraie console : utilisez « Ouvrir dans une console » ou une fenêtre cmd.",
+      "syntax": "ssh [-p port] [-i clé] [-L local:hôte:distant] [-v] utilisateur@hôte [commande]",
+      "parameters": [
+        {
+          "name": "-p port",
+          "description": "Port (22 par défaut)."
+        },
+        {
+          "name": "-i fichier",
+          "description": "Clé privée."
+        },
+        {
+          "name": "-L",
+          "description": "Redirection de port locale."
+        },
+        {
+          "name": "-v",
+          "description": "Mode verbeux."
+        },
+        {
+          "name": "commande",
+          "description": "Commande à exécuter à distance puis quitter."
+        }
+      ],
+      "example": "ssh -V",
+      "expected_result": "OpenSSH_for_Windows_x.x",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 17763,
+        "notes": "Installé par défaut depuis Windows 10 1809."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "optional_feature": "Client OpenSSH (OpenSSH.Client)",
+      "requires": {
+        "executables": [
+          "ssh.exe"
+        ]
+      },
+      "aliases": [
+        "openssh",
+        "terminal distant"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.ssh-keygen",
+      "name": "ssh-keygen",
+      "category": "network",
+      "type": "cmd",
+      "command": "ssh-keygen -t ed25519",
+      "short_description": "Génère une paire de clés SSH.",
+      "description": "Crée une clé privée et une clé publique pour l'authentification SSH. Demande une phrase secrète : à lancer dans une vraie console.",
+      "syntax": "ssh-keygen [-t type] [-b bits] [-C commentaire] [-f fichier]",
+      "parameters": [
+        {
+          "name": "-t",
+          "description": "Type : ed25519 (recommandé), rsa, ecdsa."
+        },
+        {
+          "name": "-b",
+          "description": "Taille (rsa : 4096)."
+        },
+        {
+          "name": "-C",
+          "description": "Commentaire."
+        },
+        {
+          "name": "-f",
+          "description": "Fichier de sortie."
+        }
+      ],
+      "example": "ssh-keygen -t ed25519 -C \"poste-bureau\"",
+      "expected_result": "Clés créées dans %USERPROFILE%\\.ssh.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "min_build": 17763
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "security"
+      ],
+      "optional_feature": "Client OpenSSH (OpenSSH.Client)",
+      "requires": {
+        "executables": [
+          "ssh-keygen.exe"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "net.net-use",
+      "name": "net use",
+      "category": "network",
+      "type": "cmd",
+      "command": "net use",
+      "short_description": "Liste les lecteurs réseau connectés.",
+      "description": "Sans paramètre, affiche les connexions aux partages réseau. « net use Z: \\\\serveur\\partage » connecte un lecteur.",
+      "syntax": "net use [lecteur: | *] [\\\\ordinateur\\partage] [/persistent:{yes | no}] [/user:utilisateur] [/delete]",
+      "parameters": [
+        {
+          "name": "lecteur:",
+          "description": "Lettre à attribuer."
+        },
+        {
+          "name": "\\\\ordinateur\\partage",
+          "description": "Partage réseau."
+        },
+        {
+          "name": "/persistent",
+          "description": "Reconnexion à l'ouverture de session."
+        },
+        {
+          "name": "/delete",
+          "description": "Déconnecte le lecteur."
+        }
+      ],
+      "example": "net use",
+      "expected_result": "État, Local, Distant, Réseau.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd",
+        "files"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "aliases": [
+        "lecteur réseau",
+        "partage"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.net-use-map",
+      "name": "net use (connecter)",
+      "category": "network",
+      "type": "cmd",
+      "command": "net use <Z:> \\\\<serveur>\\<partage> /persistent:yes",
+      "short_description": "Connecte un lecteur réseau.",
+      "description": "Attribue une lettre de lecteur à un dossier partagé. Si un mot de passe est demandé, utilisez l'Explorateur (le terminal intégré n'accepte pas de saisie ; ne mettez jamais un mot de passe en clair dans la commande).",
+      "syntax": "net use lecteur: \\\\serveur\\partage [/persistent:yes]",
+      "parameters": [
+        {
+          "name": "/persistent:yes",
+          "description": "Reconnexion automatique."
+        }
+      ],
+      "example": "net use Z: \\\\NAS\\Documents /persistent:yes",
+      "expected_result": "La commande s'est terminée correctement.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "files"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "aliases": [
+        "mapper lecteur"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.net-use-delete",
+      "name": "net use /delete",
+      "category": "network",
+      "type": "cmd",
+      "command": "net use <Z:> /delete",
+      "short_description": "Déconnecte un lecteur réseau.",
+      "description": "Supprime la connexion à un lecteur réseau. Les fichiers ouverts depuis ce lecteur peuvent être perdus.",
+      "syntax": "net use lecteur: /delete",
+      "parameters": [
+        {
+          "name": "/delete",
+          "description": "Supprime la connexion."
+        }
+      ],
+      "example": "net use Z: /delete",
+      "expected_result": "Z: a été supprimé.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Les fichiers ouverts sur le lecteur réseau peuvent perdre les modifications non enregistrées. Les données du serveur ne sont pas supprimées.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.net-share",
+      "name": "net share",
+      "category": "network",
+      "type": "cmd",
+      "command": "net share",
+      "short_description": "Liste les dossiers partagés par cet ordinateur.",
+      "description": "Affiche les partages réseau locaux, y compris les partages administratifs (C$, ADMIN$, IPC$).",
+      "syntax": "net share [nom_partage[=lecteur:chemin] [/grant:utilisateur,{read|change|full}] [/delete]]",
+      "parameters": [
+        {
+          "name": "nom=chemin",
+          "description": "Crée un partage."
+        },
+        {
+          "name": "/grant",
+          "description": "Droits de partage."
+        },
+        {
+          "name": "/delete",
+          "description": "Supprime le partage."
+        }
+      ],
+      "example": "net share",
+      "expected_result": "Nom de partage, Ressource, Remarque.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "aliases": [
+        "partages"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.net-view",
+      "name": "net view",
+      "category": "network",
+      "type": "cmd",
+      "command": "net view \\\\<ordinateur>",
+      "short_description": "Liste les partages d'un ordinateur du réseau.",
+      "description": "Affiche les ressources partagées d'un ordinateur distant (nécessite le partage de fichiers activé).",
+      "syntax": "net view [\\\\ordinateur] [/all]",
+      "parameters": [
+        {
+          "name": "\\\\ordinateur",
+          "description": "Ordinateur à interroger."
+        },
+        {
+          "name": "/all",
+          "description": "Inclut les partages cachés ($)."
+        }
+      ],
+      "example": "net view \\\\NAS",
+      "expected_result": "Liste des partages.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.net-config",
+      "name": "net config workstation",
+      "category": "network",
+      "type": "cmd",
+      "command": "net config workstation",
+      "short_description": "Affiche la configuration réseau de la station (domaine, groupe de travail, utilisateur).",
+      "description": "Informations sur le service Station de travail : nom complet, utilisateur, domaine ou groupe de travail, version SMB.",
+      "syntax": "net config {server | workstation}",
+      "parameters": [
+        {
+          "name": "workstation",
+          "description": "Service Station de travail."
+        },
+        {
+          "name": "server",
+          "description": "Service Serveur."
+        }
+      ],
+      "example": "net config workstation",
+      "expected_result": "Nom de l'ordinateur, domaine de la station, etc.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "aliases": [
+        "groupe de travail",
+        "domaine"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.net-statistics",
+      "name": "net statistics workstation",
+      "category": "network",
+      "type": "cmd",
+      "command": "net statistics workstation",
+      "short_description": "Affiche les statistiques du service Station de travail (et l'heure de démarrage).",
+      "description": "Compteurs du client SMB depuis le démarrage : octets reçus, sessions, erreurs. La première ligne donne l'heure de démarrage du PC.",
+      "syntax": "net statistics [workstation | server]",
+      "parameters": [],
+      "example": "net statistics workstation",
+      "expected_result": "Statistiques depuis <date>.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.w32tm-status",
+      "name": "w32tm /query /status",
+      "category": "network",
+      "type": "cmd",
+      "command": "w32tm /query /status",
+      "short_description": "Affiche l'état de la synchronisation de l'heure.",
+      "description": "Indique la source de temps, la dernière synchronisation réussie et l'écart mesuré.",
+      "syntax": "w32tm /query {/source | /configuration | /peers | /status} [/verbose]",
+      "parameters": [
+        {
+          "name": "/status",
+          "description": "État."
+        },
+        {
+          "name": "/source",
+          "description": "Source de temps."
+        },
+        {
+          "name": "/peers",
+          "description": "Serveurs de temps."
+        },
+        {
+          "name": "/configuration",
+          "description": "Configuration."
+        }
+      ],
+      "example": "w32tm /query /status",
+      "expected_result": "Indicateur de saut, strate, dernière synchronisation, source.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "w32tm.exe"
+        ]
+      },
+      "aliases": [
+        "heure",
+        "ntp",
+        "synchronisation horloge"
+      ],
+      "tags": [
+        "réseau",
+        "système"
+      ]
+    },
+    {
+      "id": "net.w32tm-resync",
+      "name": "w32tm /resync",
+      "category": "network",
+      "type": "cmd",
+      "command": "w32tm /resync",
+      "short_description": "Force la synchronisation immédiate de l'horloge.",
+      "description": "Demande au service de temps Windows de se resynchroniser avec sa source (le service W32Time doit être démarré).",
+      "syntax": "w32tm /resync [/computer:ordinateur] [/nowait] [/rediscover] [/soft]",
+      "parameters": [
+        {
+          "name": "/rediscover",
+          "description": "Redécouvre les sources."
+        },
+        {
+          "name": "/nowait",
+          "description": "N'attend pas la fin."
+        }
+      ],
+      "example": "w32tm /resync",
+      "expected_result": "La commande s'est déroulée correctement.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Change l'heure système si elle était décalée.",
+      "also_in": [
+        "system",
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "w32tm.exe"
+        ]
+      },
+      "aliases": [
+        "mettre à l'heure"
+      ],
+      "tags": [
+        "réseau"
+      ]
+    },
+    {
+      "id": "net.w32tm-stripchart",
+      "name": "w32tm /stripchart",
+      "category": "network",
+      "type": "cmd",
+      "command": "w32tm /stripchart /computer:time.windows.com /samples:5 /dataonly",
+      "short_description": "Mesure l'écart entre l'horloge locale et un serveur de temps.",
+      "description": "Interroge plusieurs fois un serveur NTP et affiche l'écart (sans modifier l'heure).",
+      "syntax": "w32tm /stripchart /computer:cible [/period:s] [/dataonly] [/samples:n]",
+      "parameters": [
+        {
+          "name": "/computer:",
+          "description": "Serveur NTP."
+        },
+        {
+          "name": "/samples:n",
+          "description": "Nombre de mesures."
+        },
+        {
+          "name": "/dataonly",
+          "description": "Valeurs uniquement."
+        }
+      ],
+      "example": "w32tm /stripchart /computer:pool.ntp.org /samples:5 /dataonly",
+      "expected_result": "Heure locale et écart en secondes.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "w32tm.exe"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.ps-ipconfig",
+      "name": "Get-NetIPConfiguration",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-NetIPConfiguration -Detailed",
+      "short_description": "Configuration IP détaillée de chaque interface (PowerShell).",
+      "description": "Équivalent PowerShell d'ipconfig : interface, adresses IPv4/IPv6, passerelle, serveurs DNS, profil réseau.",
+      "syntax": "Get-NetIPConfiguration [-InterfaceAlias <String>] [-All] [-Detailed]",
+      "parameters": [
+        {
+          "name": "-InterfaceAlias",
+          "description": "Interface ciblée (ex. Ethernet)."
+        },
+        {
+          "name": "-All",
+          "description": "Toutes les interfaces, même déconnectées."
+        },
+        {
+          "name": "-Detailed",
+          "description": "Détails supplémentaires."
+        }
+      ],
+      "example": "Get-NetIPConfiguration -InterfaceAlias Ethernet",
+      "expected_result": "Bloc par interface.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-NetIPConfiguration"
+        ]
+      },
+      "aliases": [
+        "gip"
+      ],
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-ipaddress",
+      "name": "Get-NetIPAddress",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-NetIPAddress -AddressFamily IPv4 | Format-Table InterfaceAlias, IPAddress, PrefixLength, PrefixOrigin -AutoSize",
+      "short_description": "Liste les adresses IP de l'ordinateur.",
+      "description": "Affiche les adresses IP de chaque interface, avec la longueur de préfixe et l'origine (DHCP, manuelle, lien local).",
+      "syntax": "Get-NetIPAddress [-AddressFamily {IPv4 | IPv6}] [-InterfaceAlias <String>]",
+      "parameters": [
+        {
+          "name": "-AddressFamily",
+          "description": "IPv4 ou IPv6."
+        },
+        {
+          "name": "-InterfaceAlias",
+          "description": "Interface."
+        }
+      ],
+      "example": "Get-NetIPAddress -AddressFamily IPv4",
+      "expected_result": "Tableau Interface / IP / Préfixe / Origine.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-NetIPAddress"
+        ]
+      },
+      "aliases": [
+        "adresse ip"
+      ],
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-adapter",
+      "name": "Get-NetAdapter",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-NetAdapter | Format-Table Name, InterfaceDescription, Status, LinkSpeed, MacAddress -AutoSize",
+      "short_description": "Liste les cartes réseau avec leur état, leur vitesse et leur adresse MAC.",
+      "description": "Affiche les cartes réseau physiques et virtuelles : nom, description, état (Up/Disconnected), vitesse du lien, MAC.",
+      "syntax": "Get-NetAdapter [[-Name] <String[]>] [-Physical] [-IncludeHidden]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Nom de la carte."
+        },
+        {
+          "name": "-Physical",
+          "description": "Seulement les cartes physiques."
+        },
+        {
+          "name": "-IncludeHidden",
+          "description": "Inclut les cartes cachées."
+        }
+      ],
+      "example": "Get-NetAdapter -Physical",
+      "expected_result": "Tableau des cartes.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-NetAdapter"
+        ]
+      },
+      "aliases": [
+        "carte réseau",
+        "vitesse"
+      ],
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-adapter-restart",
+      "name": "Restart-NetAdapter",
+      "category": "network",
+      "type": "powershell",
+      "command": "Restart-NetAdapter -Name \"<nom de la carte>\"",
+      "short_description": "Redémarre une carte réseau (désactive puis réactive).",
+      "description": "Réinitialise une carte réseau : souvent suffisant pour corriger une connexion bloquée.",
+      "syntax": "Restart-NetAdapter [-Name] <String[]>",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Nom de la carte (voir Get-NetAdapter)."
+        }
+      ],
+      "example": "Restart-NetAdapter -Name \"Wi-Fi\"",
+      "expected_result": "Aucun affichage ; la connexion revient après quelques secondes.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "La connexion réseau est coupée quelques secondes : les téléchargements et sessions distantes en cours peuvent être interrompus.",
+      "also_in": [
+        "repair"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Restart-NetAdapter"
+        ]
+      },
+      "aliases": [
+        "redémarrer carte réseau"
+      ],
+      "tags": [
+        "réseau",
+        "powershell",
+        "réparation"
+      ]
+    },
+    {
+      "id": "net.ps-adapter-disable",
+      "name": "Disable-NetAdapter",
+      "category": "network",
+      "type": "powershell",
+      "command": "Disable-NetAdapter -Name \"<nom de la carte>\" -Confirm:$false",
+      "short_description": "Désactive une carte réseau.",
+      "description": "Désactive la carte indiquée ; elle reste désactivée jusqu'à Enable-NetAdapter.",
+      "syntax": "Disable-NetAdapter [-Name] <String[]> [-Confirm]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Carte à désactiver."
+        }
+      ],
+      "example": "Disable-NetAdapter -Name \"Wi-Fi\" -Confirm:$false",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Coupe la connexion réseau de cette carte. À distance, vous perdez l'accès.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Disable-NetAdapter"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-adapter-enable",
+      "name": "Enable-NetAdapter",
+      "category": "network",
+      "type": "powershell",
+      "command": "Enable-NetAdapter -Name \"<nom de la carte>\"",
+      "short_description": "Réactive une carte réseau désactivée.",
+      "description": "Active la carte indiquée.",
+      "syntax": "Enable-NetAdapter [-Name] <String[]>",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Carte à activer."
+        }
+      ],
+      "example": "Enable-NetAdapter -Name \"Wi-Fi\"",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Rétablit une connexion réseau.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Enable-NetAdapter"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-adapter-stats",
+      "name": "Get-NetAdapterStatistics",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-NetAdapterStatistics",
+      "short_description": "Affiche le volume de données envoyées et reçues par carte réseau.",
+      "description": "Compteurs d'octets et de paquets reçus/envoyés depuis l'activation de la carte.",
+      "syntax": "Get-NetAdapterStatistics [[-Name] <String[]>]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Carte ciblée."
+        }
+      ],
+      "example": "Get-NetAdapterStatistics -Name Ethernet | Format-List *",
+      "expected_result": "Octets et paquets reçus/envoyés.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-NetAdapterStatistics"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-tnc",
+      "name": "Test-NetConnection",
+      "category": "network",
+      "type": "powershell",
+      "command": "Test-NetConnection -ComputerName <hôte> -Port <port>",
+      "short_description": "Teste l'accès à un serveur et à un port TCP précis.",
+      "description": "Vérifie la résolution DNS, le ping et l'ouverture d'un port TCP (ex. 443 pour HTTPS, 3389 pour le bureau à distance). -TraceRoute trace la route.",
+      "syntax": "Test-NetConnection [[-ComputerName] <String>] [-Port <Int32> | -CommonTCPPort {HTTP | RDP | SMB | WINRM}] [-TraceRoute] [-InformationLevel {Quiet | Detailed}]",
+      "parameters": [
+        {
+          "name": "-ComputerName",
+          "description": "Hôte cible."
+        },
+        {
+          "name": "-Port",
+          "description": "Port TCP à tester."
+        },
+        {
+          "name": "-CommonTCPPort",
+          "description": "HTTP, RDP, SMB ou WINRM."
+        },
+        {
+          "name": "-TraceRoute",
+          "description": "Trace la route."
+        },
+        {
+          "name": "-InformationLevel Quiet",
+          "description": "Retourne seulement True/False."
+        }
+      ],
+      "example": "Test-NetConnection -ComputerName www.microsoft.com -Port 443",
+      "expected_result": "TcpTestSucceeded : True",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics",
+        "powershell"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Test-NetConnection"
+        ]
+      },
+      "aliases": [
+        "tnc",
+        "tester port",
+        "telnet"
+      ],
+      "tags": [
+        "réseau",
+        "powershell",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.ps-resolve",
+      "name": "Resolve-DnsName",
+      "category": "network",
+      "type": "powershell",
+      "command": "Resolve-DnsName -Name <nom de domaine>",
+      "short_description": "Résout un nom DNS (équivalent PowerShell de nslookup).",
+      "description": "Interroge le DNS et retourne les enregistrements (A, AAAA, MX, TXT...). -Server choisit le serveur DNS.",
+      "syntax": "Resolve-DnsName [-Name] <String> [[-Type] <RecordType>] [-Server <String[]>] [-DnsOnly] [-NoHostsFile]",
+      "parameters": [
+        {
+          "name": "-Type",
+          "description": "A, AAAA, MX, NS, TXT, CNAME, SOA, PTR..."
+        },
+        {
+          "name": "-Server",
+          "description": "Serveur DNS."
+        },
+        {
+          "name": "-DnsOnly",
+          "description": "Uniquement le DNS (pas LLMNR/NetBIOS)."
+        }
+      ],
+      "example": "Resolve-DnsName -Name microsoft.com -Type MX -Server 1.1.1.1",
+      "expected_result": "Tableau Name / Type / TTL / Section / données.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Resolve-DnsName"
+        ]
+      },
+      "aliases": [
+        "dns",
+        "nslookup"
+      ],
+      "tags": [
+        "réseau",
+        "powershell",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "net.ps-dnsclient",
+      "name": "Get-DnsClientServerAddress",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-DnsClientServerAddress -AddressFamily IPv4 | Format-Table InterfaceAlias, ServerAddresses -AutoSize",
+      "short_description": "Affiche les serveurs DNS configurés sur chaque interface.",
+      "description": "Liste les adresses des serveurs DNS utilisés par chaque carte réseau.",
+      "syntax": "Get-DnsClientServerAddress [-InterfaceAlias <String[]>] [-AddressFamily {IPv4 | IPv6}]",
+      "parameters": [
+        {
+          "name": "-InterfaceAlias",
+          "description": "Interface ciblée."
+        },
+        {
+          "name": "-AddressFamily",
+          "description": "IPv4 ou IPv6."
+        }
+      ],
+      "example": "Get-DnsClientServerAddress -AddressFamily IPv4",
+      "expected_result": "Interface / ServerAddresses.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-DnsClientServerAddress"
+        ]
+      },
+      "aliases": [
+        "serveur dns"
+      ],
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-setdns",
+      "name": "Set-DnsClientServerAddress",
+      "category": "network",
+      "type": "powershell",
+      "command": "Set-DnsClientServerAddress -InterfaceAlias \"<interface>\" -ServerAddresses (\"<dns1>\",\"<dns2>\")",
+      "short_description": "Change les serveurs DNS d'une interface.",
+      "description": "Définit manuellement les serveurs DNS d'une carte. -ResetServerAddresses revient au DNS fourni par DHCP.",
+      "syntax": "Set-DnsClientServerAddress -InterfaceAlias <String> {-ServerAddresses <String[]> | -ResetServerAddresses}",
+      "parameters": [
+        {
+          "name": "-ServerAddresses",
+          "description": "Liste des serveurs DNS."
+        },
+        {
+          "name": "-ResetServerAddresses",
+          "description": "Revient aux serveurs DHCP."
+        }
+      ],
+      "example": "Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses (\"1.1.1.1\",\"9.9.9.9\")",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Un serveur DNS erroné empêche l'accès aux sites par leur nom.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Set-DnsClientServerAddress"
+        ]
+      },
+      "aliases": [
+        "changer dns"
+      ],
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-dnscache",
+      "name": "Clear-DnsClientCache",
+      "category": "network",
+      "type": "powershell",
+      "command": "Clear-DnsClientCache",
+      "short_description": "Vide le cache DNS (PowerShell).",
+      "description": "Équivalent PowerShell de ipconfig /flushdns.",
+      "syntax": "Clear-DnsClientCache",
+      "parameters": [],
+      "example": "Clear-DnsClientCache",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Sans danger : les noms seront résolus à nouveau.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Clear-DnsClientCache"
+        ]
+      },
+      "aliases": [
+        "flushdns"
+      ],
+      "tags": [
+        "réseau",
+        "powershell",
+        "réparation"
+      ]
+    },
+    {
+      "id": "net.ps-route",
+      "name": "Get-NetRoute",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-NetRoute -AddressFamily IPv4 | Format-Table DestinationPrefix, NextHop, RouteMetric, InterfaceAlias -AutoSize",
+      "short_description": "Affiche la table de routage (PowerShell).",
+      "description": "Liste les routes IP : préfixe de destination, prochain saut, métrique, interface.",
+      "syntax": "Get-NetRoute [-AddressFamily {IPv4 | IPv6}] [-DestinationPrefix <String[]>]",
+      "parameters": [
+        {
+          "name": "-DestinationPrefix",
+          "description": "Ex. 0.0.0.0/0 pour la route par défaut."
+        }
+      ],
+      "example": "Get-NetRoute -DestinationPrefix 0.0.0.0/0",
+      "expected_result": "Route par défaut et passerelle.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-NetRoute"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-tcp",
+      "name": "Get-NetTCPConnection",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-NetTCPConnection -State Listen | Sort-Object LocalPort | Format-Table LocalAddress, LocalPort, OwningProcess, @{n='Processus';e={(Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName}} -AutoSize",
+      "short_description": "Liste les ports TCP en écoute avec le nom du programme.",
+      "description": "Affiche les ports TCP ouverts en écoute et le processus propriétaire (nom et PID).",
+      "syntax": "Get-NetTCPConnection [-State {Listen | Established | ...}] [-LocalPort <UInt16[]>] [-RemoteAddress <String[]>]",
+      "parameters": [
+        {
+          "name": "-State",
+          "description": "Listen, Established, TimeWait..."
+        },
+        {
+          "name": "-LocalPort",
+          "description": "Port local."
+        },
+        {
+          "name": "-RemoteAddress",
+          "description": "Adresse distante."
+        }
+      ],
+      "example": "Get-NetTCPConnection -State Established",
+      "expected_result": "Tableau adresse / port / PID / processus.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security",
+        "processes"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-NetTCPConnection",
+          "Get-Process"
+        ]
+      },
+      "aliases": [
+        "ports ouverts",
+        "netstat"
+      ],
+      "tags": [
+        "réseau",
+        "powershell",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "net.ps-udp",
+      "name": "Get-NetUDPEndpoint",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-NetUDPEndpoint | Sort-Object LocalPort | Format-Table LocalAddress, LocalPort, OwningProcess -AutoSize",
+      "short_description": "Liste les ports UDP ouverts.",
+      "description": "Affiche les points de terminaison UDP locaux et le PID propriétaire.",
+      "syntax": "Get-NetUDPEndpoint [-LocalPort <UInt16[]>]",
+      "parameters": [
+        {
+          "name": "-LocalPort",
+          "description": "Port local."
+        }
+      ],
+      "example": "Get-NetUDPEndpoint -LocalPort 53",
+      "expected_result": "Adresse / port / PID.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-NetUDPEndpoint"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-profile",
+      "name": "Get-NetConnectionProfile",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-NetConnectionProfile",
+      "short_description": "Affiche le profil des réseaux connectés (Public / Privé / Domaine).",
+      "description": "Indique pour chaque réseau connecté sa catégorie (Public, Private, DomainAuthenticated) qui détermine les règles du pare-feu.",
+      "syntax": "Get-NetConnectionProfile [-InterfaceAlias <String[]>]",
+      "parameters": [],
+      "example": "Get-NetConnectionProfile",
+      "expected_result": "Name, InterfaceAlias, NetworkCategory, IPv4Connectivity.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "firewall"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-NetConnectionProfile"
+        ]
+      },
+      "aliases": [
+        "réseau public",
+        "réseau privé"
+      ],
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-setprofile",
+      "name": "Set-NetConnectionProfile",
+      "category": "network",
+      "type": "powershell",
+      "command": "Set-NetConnectionProfile -InterfaceAlias \"<interface>\" -NetworkCategory Private",
+      "short_description": "Change la catégorie d'un réseau (Public ou Privé).",
+      "description": "Passe un réseau en Privé (découverte et partage autorisés par le pare-feu) ou en Public (plus restrictif).",
+      "syntax": "Set-NetConnectionProfile -InterfaceAlias <String> -NetworkCategory {Public | Private}",
+      "parameters": [
+        {
+          "name": "-NetworkCategory",
+          "description": "Public ou Private (DomainAuthenticated est automatique)."
+        }
+      ],
+      "example": "Set-NetConnectionProfile -InterfaceAlias Ethernet -NetworkCategory Private",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Un réseau public (café, hôtel) ne doit jamais être classé Privé.",
+      "also_in": [
+        "firewall"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Set-NetConnectionProfile"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-smbmapping",
+      "name": "Get-SmbMapping",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-SmbMapping",
+      "short_description": "Liste les lecteurs réseau SMB connectés (PowerShell).",
+      "description": "Affiche les connexions SMB mappées : lettre, chemin distant, état.",
+      "syntax": "Get-SmbMapping [-LocalPath <String>]",
+      "parameters": [],
+      "example": "Get-SmbMapping",
+      "expected_result": "Status / Local Path / Remote Path.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-SmbMapping"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-smbshare",
+      "name": "Get-SmbShare",
+      "category": "network",
+      "type": "powershell",
+      "command": "Get-SmbShare",
+      "short_description": "Liste les dossiers partagés par cet ordinateur (PowerShell).",
+      "description": "Affiche les partages SMB locaux avec leur chemin et description.",
+      "syntax": "Get-SmbShare [[-Name] <String[]>]",
+      "parameters": [],
+      "example": "Get-SmbShare",
+      "expected_result": "Name / ScopeName / Path / Description.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-SmbShare"
+        ]
+      },
+      "tags": [
+        "réseau",
+        "powershell"
+      ]
+    },
+    {
+      "id": "net.ps-wifi-profiles",
+      "name": "Profils Wi-Fi",
+      "category": "network",
+      "type": "cmd",
+      "command": "netsh wlan show profiles",
+      "short_description": "Liste les réseaux Wi-Fi enregistrés sur l'ordinateur.",
+      "description": "Affiche les profils Wi-Fi mémorisés (réseaux auxquels l'ordinateur s'est déjà connecté).",
+      "syntax": "netsh wlan show profiles [name=\"profil\"]",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Détails d'un profil."
+        }
+      ],
+      "example": "netsh wlan show profiles",
+      "expected_result": "Profils Tous les utilisateurs : <nom>",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "netsh"
+      ],
+      "requires": {
+        "executables": [
+          "netsh.exe"
+        ]
+      },
+      "aliases": [
+        "wifi",
+        "réseaux enregistrés"
+      ],
+      "tags": [
+        "réseau",
+        "wifi"
+      ]
+    }
+  ]
+}
