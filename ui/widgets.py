@@ -166,7 +166,7 @@ class CommandCard(QFrame):
         self.availability = availability
         unavailable = availability is not None and not availability.available
         self.setProperty("unavailable", "true" if unavailable else "false")
-        tip = f"<b>{self.cmd.name}</b><br>{self.cmd.short_description}"
+        tip = f"<b>{html.escape(self.cmd.name)}</b><br>{html.escape(self.cmd.short_description)}"
         if availability is not None and availability.reason:
             color = theme.ERROR if unavailable else theme.WARNING
             prefix = "Indisponible : " if unavailable else ""
