@@ -1,0 +1,1249 @@
+{
+  "file_version": 1,
+  "description": "Système : version de Windows, licence, mises à jour, environnement, programmes installés, winget.",
+  "commands": [
+    {
+      "id": "sys.systeminfo",
+      "name": "systeminfo",
+      "category": "system",
+      "type": "cmd",
+      "command": "systeminfo",
+      "short_description": "Affiche la configuration complète du système (Windows, matériel, mises à jour, réseau).",
+      "description": "Rapport détaillé : nom et version de Windows, build, date d'installation, heure de démarrage, fabricant et modèle, processeur, BIOS, mémoire totale et disponible, domaine, correctifs installés, cartes réseau, configuration Hyper-V.",
+      "syntax": "systeminfo [/s système [/u utilisateur [/p mot_de_passe]]] [/fo {TABLE | LIST | CSV}] [/nh]",
+      "parameters": [
+        {
+          "name": "/fo",
+          "description": "Format de sortie : TABLE, LIST (défaut) ou CSV."
+        },
+        {
+          "name": "/nh",
+          "description": "Sans en-têtes (TABLE/CSV)."
+        },
+        {
+          "name": "/s",
+          "description": "Ordinateur distant."
+        }
+      ],
+      "example": "systeminfo /fo list",
+      "expected_result": "Liste « Nom de l'hôte : ... Nom du système d'exploitation : ... ».",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd",
+        "diagnostics",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "systeminfo.exe"
+        ]
+      },
+      "aliases": [
+        "infos système",
+        "configuration pc"
+      ],
+      "tags": [
+        "système",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "sys.winver",
+      "name": "winver",
+      "category": "system",
+      "type": "gui",
+      "command": "winver",
+      "short_description": "Ouvre la fenêtre « À propos de Windows » (version, build, édition).",
+      "description": "Affiche la version de Windows (ex. 22H2), le numéro de build et l'édition dans une petite fenêtre.",
+      "syntax": "winver",
+      "parameters": [],
+      "example": "winver",
+      "expected_result": "La fenêtre « À propos de Windows » s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "winver.exe"
+        ]
+      },
+      "aliases": [
+        "version windows"
+      ],
+      "tags": [
+        "système"
+      ]
+    },
+    {
+      "id": "sys.whoami",
+      "name": "whoami",
+      "category": "system",
+      "type": "cmd",
+      "command": "whoami",
+      "short_description": "Affiche le nom de l'utilisateur connecté.",
+      "description": "Affiche le compte courant au format ordinateur\\utilisateur. Les options /groups, /priv, /all détaillent les groupes et privilèges.",
+      "syntax": "whoami [/upn | /fqdn | /logonid] | [/user] [/groups] [/claims] [/priv] [/all] [/fo format] [/nh]",
+      "parameters": [
+        {
+          "name": "/user",
+          "description": "Nom et SID."
+        },
+        {
+          "name": "/groups",
+          "description": "Groupes de l'utilisateur."
+        },
+        {
+          "name": "/priv",
+          "description": "Privilèges."
+        },
+        {
+          "name": "/all",
+          "description": "Tout."
+        },
+        {
+          "name": "/fo",
+          "description": "TABLE, LIST ou CSV."
+        }
+      ],
+      "example": "whoami /user",
+      "expected_result": "desktop-xxxx\\utilisateur",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "users",
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "whoami.exe"
+        ]
+      },
+      "aliases": [
+        "utilisateur courant",
+        "qui suis-je"
+      ],
+      "tags": [
+        "système"
+      ]
+    },
+    {
+      "id": "sys.uptime",
+      "name": "Temps de fonctionnement",
+      "category": "system",
+      "type": "powershell",
+      "command": "$b = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime; \"Démarré le $b — en marche depuis {0:%d} j {0:hh} h {0:mm} min\" -f ((Get-Date) - $b)",
+      "short_description": "Affiche la date du dernier démarrage et la durée de fonctionnement.",
+      "description": "Lit l'heure du dernier démarrage (LastBootUpTime) et calcule depuis combien de temps l'ordinateur tourne. Remarque : avec le démarrage rapide, un « arrêt » ne remet pas ce compteur à zéro, seul un redémarrage le fait.",
+      "syntax": "(Get-CimInstance Win32_OperatingSystem).LastBootUpTime",
+      "parameters": [],
+      "example": "(Get-CimInstance Win32_OperatingSystem).LastBootUpTime",
+      "expected_result": "Démarré le 01/11/2026 08:12:00 — en marche depuis 29 j 10 h 33 min",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance",
+          "Get-Date"
+        ]
+      },
+      "aliases": [
+        "uptime",
+        "dernier démarrage"
+      ],
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.ps-computerinfo",
+      "name": "Get-ComputerInfo",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-ComputerInfo -Property WindowsProductName, WindowsVersion, OsBuildNumber, OsArchitecture, CsManufacturer, CsModel, CsProcessors, OsTotalVisibleMemorySize, BiosSMBIOSBIOSVersion, OsInstallDate, TimeZone",
+      "short_description": "Résumé du système et du matériel (PowerShell).",
+      "description": "Collecte les informations système (Windows, BIOS, ordinateur, processeur, mémoire...). Sans -Property, retourne plus de 180 propriétés (lent, plusieurs secondes).",
+      "syntax": "Get-ComputerInfo [[-Property] <String[]>]",
+      "parameters": [
+        {
+          "name": "-Property",
+          "description": "Propriétés à afficher (caractères génériques acceptés, ex. Os*)."
+        }
+      ],
+      "example": "Get-ComputerInfo -Property Os*",
+      "expected_result": "Liste Propriété : Valeur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell",
+        "hardware"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-ComputerInfo"
+        ]
+      },
+      "aliases": [
+        "infos système"
+      ],
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.os-cim",
+      "name": "Win32_OperatingSystem",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber, OSArchitecture, InstallDate, LastBootUpTime, RegisteredUser, SerialNumber",
+      "short_description": "Informations sur Windows via CIM (version, build, installation, démarrage).",
+      "description": "Interroge la classe Win32_OperatingSystem : édition, version, build, architecture, dates d'installation et de démarrage, numéro de série du produit.",
+      "syntax": "Get-CimInstance Win32_OperatingSystem",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_OperatingSystem | Format-List *",
+      "expected_result": "Caption : Microsoft Windows 10 Pro, Version : 10.0.19045...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.reg-version",
+      "name": "Version (registre)",
+      "category": "system",
+      "type": "cmd",
+      "command": "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v DisplayVersion",
+      "short_description": "Affiche la version de Windows (22H2, 23H2...) depuis le registre.",
+      "description": "Lit la valeur DisplayVersion (ou ReleaseId sur les anciennes versions) qui correspond à la mise à jour de fonctionnalités installée.",
+      "syntax": "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v DisplayVersion",
+      "parameters": [],
+      "example": "reg query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\" /v CurrentBuild",
+      "expected_result": "DisplayVersion    REG_SZ    22H2",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "registry"
+      ],
+      "requires": {
+        "executables": [
+          "reg.exe"
+        ]
+      },
+      "aliases": [
+        "22h2",
+        "version de fonctionnalité"
+      ],
+      "tags": [
+        "système"
+      ]
+    },
+    {
+      "id": "sys.ps-hotfix",
+      "name": "Get-HotFix",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 20",
+      "short_description": "Liste les mises à jour Windows installées (correctifs KB).",
+      "description": "Affiche les correctifs (KB) installés avec leur date. Les mises à jour cumulatives récentes peuvent ne pas toutes apparaître.",
+      "syntax": "Get-HotFix [[-Id] <String[]>] [-ComputerName <String[]>]",
+      "parameters": [
+        {
+          "name": "-Id",
+          "description": "Numéro KB recherché."
+        }
+      ],
+      "example": "Get-HotFix -Id KB5034441",
+      "expected_result": "Source / Description / HotFixID / InstalledBy / InstalledOn.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-HotFix",
+          "Sort-Object",
+          "Select-Object"
+        ]
+      },
+      "aliases": [
+        "mises à jour installées",
+        "kb",
+        "windows update"
+      ],
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.wmic-qfe",
+      "name": "wmic qfe list",
+      "category": "system",
+      "type": "cmd",
+      "command": "wmic qfe list brief",
+      "short_description": "Liste les correctifs installés (WMIC, obsolète).",
+      "description": "Ancienne méthode de liste des mises à jour. WMIC est déprécié : il peut être absent des versions récentes de Windows 11 (fonctionnalité facultative). Préférez Get-HotFix.",
+      "syntax": "wmic qfe list [brief | full]",
+      "parameters": [
+        {
+          "name": "brief",
+          "description": "Résumé."
+        },
+        {
+          "name": "full",
+          "description": "Détails."
+        }
+      ],
+      "example": "wmic qfe list brief",
+      "expected_result": "HotFixID, InstalledOn, Description.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "notes": "WMIC est déprécié et désactivé par défaut sur Windows 11 24H2 et ultérieur."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "executables": [
+          "wmic.exe"
+        ]
+      },
+      "tags": [
+        "système",
+        "wmic"
+      ]
+    },
+    {
+      "id": "sys.ps-updatelog",
+      "name": "Get-WindowsUpdateLog",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-WindowsUpdateLog -LogPath \"$env:USERPROFILE\\Desktop\\WindowsUpdate.log\"",
+      "short_description": "Génère le journal lisible de Windows Update sur le Bureau.",
+      "description": "Convertit les traces ETW de Windows Update en fichier texte lisible (peut prendre une minute).",
+      "syntax": "Get-WindowsUpdateLog [-LogPath <String>] [-ETLPath <String[]>]",
+      "parameters": [
+        {
+          "name": "-LogPath",
+          "description": "Fichier de sortie."
+        }
+      ],
+      "example": "Get-WindowsUpdateLog",
+      "expected_result": "Fichier WindowsUpdate.log créé.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un fichier journal.",
+      "also_in": [
+        "diagnostics",
+        "repair"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-WindowsUpdateLog"
+        ]
+      },
+      "aliases": [
+        "journal windows update"
+      ],
+      "tags": [
+        "système",
+        "powershell",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "sys.usoclient",
+      "name": "Rechercher les mises à jour",
+      "category": "system",
+      "type": "gui",
+      "command": "ms-settings:windowsupdate",
+      "short_description": "Ouvre Windows Update dans les Paramètres.",
+      "description": "Ouvre la page Windows Update pour rechercher et installer les mises à jour.",
+      "syntax": "ms-settings:windowsupdate",
+      "parameters": [],
+      "example": "ms-settings:windowsupdate",
+      "expected_result": "La page Windows Update s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools",
+        "security"
+      ],
+      "aliases": [
+        "windows update"
+      ],
+      "tags": [
+        "système"
+      ]
+    },
+    {
+      "id": "sys.slmgr-dli",
+      "name": "slmgr /dli",
+      "category": "system",
+      "type": "cmd",
+      "command": "cscript //nologo %windir%\\System32\\slmgr.vbs /dli",
+      "short_description": "Affiche l'état d'activation de Windows.",
+      "description": "Indique l'édition, la clé partielle (5 derniers caractères) et l'état de la licence. /xpr indique la date d'expiration.",
+      "syntax": "slmgr.vbs [/dli | /dlv | /xpr]",
+      "parameters": [
+        {
+          "name": "/dli",
+          "description": "Informations de licence."
+        },
+        {
+          "name": "/dlv",
+          "description": "Informations détaillées."
+        },
+        {
+          "name": "/xpr",
+          "description": "Date d'expiration de l'activation."
+        }
+      ],
+      "example": "cscript //nologo %windir%\\System32\\slmgr.vbs /xpr",
+      "expected_result": "État de la licence : Licencié.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "executables": [
+          "cscript.exe",
+          "slmgr.vbs"
+        ]
+      },
+      "aliases": [
+        "activation",
+        "licence windows"
+      ],
+      "tags": [
+        "système"
+      ]
+    },
+    {
+      "id": "sys.slmgr-dlv",
+      "name": "slmgr /dlv",
+      "category": "system",
+      "type": "cmd",
+      "command": "cscript //nologo %windir%\\System32\\slmgr.vbs /dlv",
+      "short_description": "Affiche les informations détaillées de licence Windows.",
+      "description": "Version du service de licences, identifiant d'activation, canal (Retail, OEM, Volume), état et compteurs de réarmement.",
+      "syntax": "slmgr.vbs /dlv",
+      "parameters": [],
+      "example": "cscript //nologo %windir%\\System32\\slmgr.vbs /dlv",
+      "expected_result": "Description : ... canal RETAIL ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "cscript.exe",
+          "slmgr.vbs"
+        ]
+      },
+      "aliases": [
+        "licence oem",
+        "retail"
+      ],
+      "tags": [
+        "système"
+      ]
+    },
+    {
+      "id": "sys.oem-key",
+      "name": "Clé de produit OEM (BIOS)",
+      "category": "system",
+      "type": "powershell",
+      "command": "(Get-CimInstance -ClassName SoftwareLicensingService).OA3xOriginalProductKey",
+      "short_description": "Affiche la clé Windows intégrée au firmware (ordinateurs vendus avec Windows).",
+      "description": "Lit la clé OEM stockée dans le BIOS/UEFI par le fabricant. Vide si l'ordinateur n'en possède pas.",
+      "syntax": "(Get-CimInstance SoftwareLicensingService).OA3xOriginalProductKey",
+      "parameters": [],
+      "example": "(Get-CimInstance -ClassName SoftwareLicensingService).OA3xOriginalProductKey",
+      "expected_result": "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX ou vide.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Lecture seule, mais la clé est une information confidentielle : ne la partagez pas.",
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "clé windows",
+        "product key"
+      ],
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.ps-timezone",
+      "name": "Get-TimeZone",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-TimeZone",
+      "short_description": "Affiche le fuseau horaire configuré.",
+      "description": "Retourne le fuseau horaire actuel (identifiant, nom, décalage UTC, heure d'été).",
+      "syntax": "Get-TimeZone [[-Name] <String[]>] [-Id <String[]>] [-ListAvailable]",
+      "parameters": [
+        {
+          "name": "-ListAvailable",
+          "description": "Liste tous les fuseaux."
+        }
+      ],
+      "example": "Get-TimeZone -ListAvailable | Where-Object Id -like '*Europe*'",
+      "expected_result": "Id : Romance Standard Time, DisplayName : (UTC+01:00) Bruxelles, Copenhague, Madrid, Paris",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-TimeZone"
+        ]
+      },
+      "aliases": [
+        "fuseau horaire"
+      ],
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.tzutil",
+      "name": "tzutil /g",
+      "category": "system",
+      "type": "cmd",
+      "command": "tzutil /g",
+      "short_description": "Affiche l'identifiant du fuseau horaire.",
+      "description": "Utilitaire de fuseau horaire : /g affiche le fuseau, /l les liste, /s le change (droits administrateur).",
+      "syntax": "tzutil /g | /l | /s \"identifiant\"",
+      "parameters": [
+        {
+          "name": "/g",
+          "description": "Fuseau actuel."
+        },
+        {
+          "name": "/l",
+          "description": "Liste des fuseaux."
+        },
+        {
+          "name": "/s",
+          "description": "Change le fuseau."
+        }
+      ],
+      "example": "tzutil /g",
+      "expected_result": "Romance Standard Time",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "tzutil.exe"
+        ]
+      },
+      "aliases": [
+        "fuseau horaire"
+      ],
+      "tags": [
+        "système"
+      ]
+    },
+    {
+      "id": "sys.ps-culture",
+      "name": "Get-WinSystemLocale",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-WinSystemLocale; Get-Culture; Get-WinUserLanguageList",
+      "short_description": "Affiche les paramètres régionaux et les langues configurées.",
+      "description": "Paramètres régionaux du système (pour les programmes non Unicode), format régional de l'utilisateur et liste des langues.",
+      "syntax": "Get-WinSystemLocale\nGet-Culture\nGet-WinUserLanguageList",
+      "parameters": [],
+      "example": "Get-Culture",
+      "expected_result": "LCID 1036, fr-FR, Français (France).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-WinSystemLocale",
+          "Get-Culture",
+          "Get-WinUserLanguageList"
+        ]
+      },
+      "aliases": [
+        "langue",
+        "région"
+      ],
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.ps-env",
+      "name": "Variables d'environnement (PowerShell)",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-ChildItem Env: | Sort-Object Name",
+      "short_description": "Liste les variables d'environnement (PowerShell).",
+      "description": "Le lecteur Env: expose les variables d'environnement. $env:NOM lit une variable.",
+      "syntax": "Get-ChildItem Env:\n$env:NOM",
+      "parameters": [],
+      "example": "$env:PATH -split ';'",
+      "expected_result": "Tableau Name / Value.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-ChildItem",
+          "Sort-Object"
+        ]
+      },
+      "aliases": [
+        "variables",
+        "env"
+      ],
+      "tags": [
+        "système",
+        "powershell",
+        "variables"
+      ]
+    },
+    {
+      "id": "sys.ps-setenv",
+      "name": "Variable d'environnement permanente",
+      "category": "system",
+      "type": "powershell",
+      "command": "[Environment]::SetEnvironmentVariable(\"<NOM>\", \"<valeur>\", \"User\")",
+      "short_description": "Crée ou modifie une variable d'environnement utilisateur de façon permanente.",
+      "description": "Méthode .NET sans la limite de 1024 caractères de setx. Portée : User (utilisateur) ou Machine (tous, administrateur). Une valeur $null supprime la variable.",
+      "syntax": "[Environment]::SetEnvironmentVariable(nom, valeur, \"User\" | \"Machine\")",
+      "parameters": [
+        {
+          "name": "nom",
+          "description": "Nom de la variable."
+        },
+        {
+          "name": "valeur",
+          "description": "Valeur ($null pour supprimer)."
+        },
+        {
+          "name": "portée",
+          "description": "User ou Machine."
+        }
+      ],
+      "example": "[Environment]::SetEnvironmentVariable(\"PROJET\", \"C:\\Projets\", \"User\")",
+      "expected_result": "Aucun affichage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modifie durablement l'environnement ; une erreur dans PATH peut empêcher des programmes de démarrer.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "tags": [
+        "système",
+        "powershell",
+        "variables"
+      ]
+    },
+    {
+      "id": "sys.ps-startup",
+      "name": "Programmes au démarrage",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location, User | Format-List",
+      "short_description": "Liste les programmes lancés au démarrage de Windows.",
+      "description": "Affiche les programmes démarrés automatiquement (clés Run du registre et dossiers Démarrage). Les tâches planifiées et services ne sont pas inclus.",
+      "syntax": "Get-CimInstance Win32_StartupCommand",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_StartupCommand",
+      "expected_result": "Name / Command / Location / User.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security",
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "démarrage",
+        "autorun",
+        "lancement automatique"
+      ],
+      "tags": [
+        "système",
+        "powershell",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "sys.ps-installed",
+      "name": "Programmes installés",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*, HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*, HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* -ErrorAction SilentlyContinue | Where-Object DisplayName | Sort-Object DisplayName | Format-Table DisplayName, DisplayVersion, Publisher, InstallDate -AutoSize",
+      "short_description": "Liste les programmes installés (comme « Programmes et fonctionnalités »).",
+      "description": "Lit les clés de désinstallation du registre (64 bits, 32 bits et utilisateur) : nom, version, éditeur, date d'installation.",
+      "syntax": "Get-ItemProperty HKLM:\\Software\\...\\Uninstall\\*",
+      "parameters": [],
+      "example": "Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\* | Select-Object DisplayName",
+      "expected_result": "Tableau Nom / Version / Éditeur / Date.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-ItemProperty",
+          "Where-Object",
+          "Sort-Object"
+        ]
+      },
+      "aliases": [
+        "logiciels installés",
+        "applications"
+      ],
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.ps-appx",
+      "name": "Get-AppxPackage",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-AppxPackage | Sort-Object Name | Format-Table Name, Version, Publisher -AutoSize",
+      "short_description": "Liste les applications du Microsoft Store installées pour l'utilisateur.",
+      "description": "Affiche les paquets d'applications modernes (UWP/MSIX) : nom, version, éditeur.",
+      "syntax": "Get-AppxPackage [[-Name] <String>] [-AllUsers] [-PackageTypeFilter <PackageTypes>]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Nom (caractères génériques)."
+        },
+        {
+          "name": "-AllUsers",
+          "description": "Tous les utilisateurs (administrateur)."
+        }
+      ],
+      "example": "Get-AppxPackage *photos*",
+      "expected_result": "Tableau Name / Version / Publisher.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-AppxPackage"
+        ]
+      },
+      "aliases": [
+        "applications store",
+        "uwp"
+      ],
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.winget-list",
+      "name": "winget list",
+      "category": "system",
+      "type": "cmd",
+      "command": "winget list",
+      "short_description": "Liste les logiciels installés connus du gestionnaire de paquets winget.",
+      "description": "Affiche les applications installées, leur identifiant winget et la version disponible si une mise à jour existe. winget est fourni par « App Installer » (Microsoft Store).",
+      "syntax": "winget list [[--query] requête] [--id id] [--name nom] [--source source] [--upgrade-available]",
+      "parameters": [
+        {
+          "name": "--id",
+          "description": "Identifiant exact."
+        },
+        {
+          "name": "--name",
+          "description": "Nom."
+        },
+        {
+          "name": "--upgrade-available",
+          "description": "Seulement les logiciels à mettre à jour."
+        }
+      ],
+      "example": "winget list --upgrade-available",
+      "expected_result": "Tableau Nom / ID / Version / Disponible / Source.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "automation"
+      ],
+      "optional_feature": "Programme d'installation d'application (App Installer, Microsoft Store)",
+      "requires": {
+        "executables": [
+          "winget.exe"
+        ]
+      },
+      "aliases": [
+        "paquets",
+        "logiciels installés"
+      ],
+      "tags": [
+        "système",
+        "winget"
+      ]
+    },
+    {
+      "id": "sys.winget-upgrade",
+      "name": "winget upgrade",
+      "category": "system",
+      "type": "cmd",
+      "command": "winget upgrade",
+      "short_description": "Liste les logiciels pour lesquels une mise à jour est disponible.",
+      "description": "Sans paramètre, liste les mises à jour disponibles. « winget upgrade --all » les installe toutes (nécessite Internet ; certaines installations demandent une confirmation UAC).",
+      "syntax": "winget upgrade [[--query] requête] [--id id] [--all] [--silent] [--accept-package-agreements] [--accept-source-agreements]",
+      "parameters": [
+        {
+          "name": "--all",
+          "description": "Met à jour tous les logiciels."
+        },
+        {
+          "name": "--id",
+          "description": "Met à jour un logiciel précis."
+        },
+        {
+          "name": "--silent",
+          "description": "Installation silencieuse."
+        }
+      ],
+      "example": "winget upgrade --all --silent --accept-package-agreements --accept-source-agreements",
+      "expected_result": "Tableau des mises à jour disponibles.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "automation"
+      ],
+      "optional_feature": "Programme d'installation d'application (App Installer, Microsoft Store)",
+      "requires": {
+        "executables": [
+          "winget.exe"
+        ]
+      },
+      "aliases": [
+        "mettre à jour logiciels"
+      ],
+      "tags": [
+        "système",
+        "winget"
+      ]
+    },
+    {
+      "id": "sys.winget-search",
+      "name": "winget search",
+      "category": "system",
+      "type": "cmd",
+      "command": "winget search \"<nom>\"",
+      "short_description": "Recherche un logiciel dans le dépôt winget.",
+      "description": "Recherche un logiciel par nom ou identifiant dans les sources winget (Internet requis).",
+      "syntax": "winget search [[--query] requête] [--id id] [--name nom] [--source source]",
+      "parameters": [
+        {
+          "name": "requête",
+          "description": "Texte recherché."
+        },
+        {
+          "name": "--source",
+          "description": "winget ou msstore."
+        }
+      ],
+      "example": "winget search vlc",
+      "expected_result": "Tableau Nom / ID / Version / Source.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "optional_feature": "Programme d'installation d'application (App Installer, Microsoft Store)",
+      "requires": {
+        "executables": [
+          "winget.exe"
+        ]
+      },
+      "aliases": [
+        "installer logiciel"
+      ],
+      "tags": [
+        "système",
+        "winget"
+      ]
+    },
+    {
+      "id": "sys.winget-install",
+      "name": "winget install",
+      "category": "system",
+      "type": "cmd",
+      "command": "winget install --id <Identifiant> -e",
+      "short_description": "Installe un logiciel avec winget.",
+      "description": "Télécharge et installe un logiciel par son identifiant exact (voir winget search). Internet requis.",
+      "syntax": "winget install [--id id] [-e] [--version version] [--silent] [--scope user|machine] [--accept-package-agreements]",
+      "parameters": [
+        {
+          "name": "--id",
+          "description": "Identifiant du paquet."
+        },
+        {
+          "name": "-e",
+          "description": "Correspondance exacte."
+        },
+        {
+          "name": "--silent",
+          "description": "Sans interface."
+        },
+        {
+          "name": "--scope",
+          "description": "user ou machine."
+        }
+      ],
+      "example": "winget install --id VideoLAN.VLC -e",
+      "expected_result": "Téléchargement, vérification du hachage, installation réussie.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Installe un logiciel : vérifiez l'identifiant et l'éditeur.",
+      "needs_input": true,
+      "optional_feature": "Programme d'installation d'application (App Installer, Microsoft Store)",
+      "requires": {
+        "executables": [
+          "winget.exe"
+        ]
+      },
+      "aliases": [
+        "installer"
+      ],
+      "tags": [
+        "système",
+        "winget"
+      ]
+    },
+    {
+      "id": "sys.winget-uninstall",
+      "name": "winget uninstall",
+      "category": "system",
+      "type": "cmd",
+      "command": "winget uninstall --id <Identifiant> -e",
+      "short_description": "Désinstalle un logiciel avec winget.",
+      "description": "Lance la désinstallation d'un logiciel par son identifiant.",
+      "syntax": "winget uninstall [--id id] [-e] [--silent]",
+      "parameters": [
+        {
+          "name": "--id",
+          "description": "Identifiant."
+        },
+        {
+          "name": "--silent",
+          "description": "Sans interface."
+        }
+      ],
+      "example": "winget uninstall --id VideoLAN.VLC -e",
+      "expected_result": "Désinstallation réussie.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Supprime le logiciel ; ses données peuvent être effacées.",
+      "needs_input": true,
+      "optional_feature": "Programme d'installation d'application (App Installer, Microsoft Store)",
+      "requires": {
+        "executables": [
+          "winget.exe"
+        ]
+      },
+      "aliases": [
+        "désinstaller"
+      ],
+      "tags": [
+        "système",
+        "winget"
+      ]
+    },
+    {
+      "id": "sys.optional-features",
+      "name": "Fonctionnalités facultatives",
+      "category": "system",
+      "type": "powershell",
+      "command": "Get-WindowsOptionalFeature -Online | Where-Object State -eq Enabled | Sort-Object FeatureName | Format-Table FeatureName, State -AutoSize",
+      "short_description": "Liste les fonctionnalités Windows activées (Hyper-V, WSL, .NET 3.5...).",
+      "description": "Affiche les fonctionnalités facultatives et leur état. Enable-WindowsOptionalFeature / Disable-WindowsOptionalFeature les modifient.",
+      "syntax": "Get-WindowsOptionalFeature -Online [-FeatureName <String>]",
+      "parameters": [
+        {
+          "name": "-Online",
+          "description": "Système en cours."
+        },
+        {
+          "name": "-FeatureName",
+          "description": "Fonctionnalité précise."
+        }
+      ],
+      "example": "Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux",
+      "expected_result": "FeatureName / State.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-WindowsOptionalFeature"
+        ]
+      },
+      "aliases": [
+        "fonctionnalités windows"
+      ],
+      "tags": [
+        "système",
+        "powershell"
+      ]
+    },
+    {
+      "id": "sys.capabilities",
+      "name": "Capacités Windows (DISM)",
+      "category": "system",
+      "type": "cmd",
+      "command": "dism /online /get-capabilities /limitaccess /format:table",
+      "short_description": "Liste les capacités Windows (OpenSSH, RSAT, langues, outils...) et leur état.",
+      "description": "Affiche les « Fonctionnalités facultatives » modernes (Features on Demand) : installées ou non présentes.",
+      "syntax": "dism /online /get-capabilities [/limitaccess] [/format:table]",
+      "parameters": [
+        {
+          "name": "/limitaccess",
+          "description": "Ne contacte pas Windows Update."
+        },
+        {
+          "name": "/format:table",
+          "description": "Affichage en tableau."
+        }
+      ],
+      "example": "dism /online /get-capabilities /format:table",
+      "expected_result": "Tableau Identité de la capacité / État.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "dism.exe"
+        ]
+      },
+      "aliases": [
+        "rsat",
+        "features on demand"
+      ],
+      "tags": [
+        "système"
+      ]
+    },
+    {
+      "id": "sys.msinfo32-report",
+      "name": "msinfo32 /report",
+      "category": "system",
+      "type": "cmd",
+      "command": "msinfo32 /report \"%USERPROFILE%\\Desktop\\infos-systeme.txt\"",
+      "short_description": "Exporte les Informations système complètes dans un fichier texte.",
+      "description": "Génère le rapport complet de l'outil Informations système (matériel, composants, environnement logiciel). Peut durer une minute.",
+      "syntax": "msinfo32 [/report fichier] [/nfo fichier] [/categories +all | +catégorie]",
+      "parameters": [
+        {
+          "name": "/report",
+          "description": "Export texte."
+        },
+        {
+          "name": "/nfo",
+          "description": "Export au format NFO."
+        },
+        {
+          "name": "/categories",
+          "description": "Catégories incluses."
+        }
+      ],
+      "example": "msinfo32 /report C:\\Temp\\systeme.txt",
+      "expected_result": "Fichier créé (aucune sortie console).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un fichier ; il contient des informations détaillées sur le PC.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "msinfo32.exe"
+        ]
+      },
+      "aliases": [
+        "rapport système"
+      ],
+      "tags": [
+        "système"
+      ]
+    }
+  ]
+}

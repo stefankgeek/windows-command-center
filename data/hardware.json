@@ -1,0 +1,926 @@
+{
+  "file_version": 1,
+  "description": "Matériel : processeur, mémoire, carte graphique, carte mère, BIOS, TPM, batterie, périphériques, imprimantes.",
+  "commands": [
+    {
+      "id": "hw.cpu",
+      "name": "Processeur",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_Processor | Select-Object Name, Manufacturer, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, CurrentClockSpeed, L2CacheSize, L3CacheSize, LoadPercentage, VirtualizationFirmwareEnabled | Format-List",
+      "short_description": "Affiche le modèle, les cœurs, la fréquence et la charge du processeur.",
+      "description": "Interroge Win32_Processor : modèle, nombre de cœurs et threads, fréquence maximale et actuelle (MHz), caches, charge et virtualisation.",
+      "syntax": "Get-CimInstance Win32_Processor",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores",
+      "expected_result": "Name : Intel(R) Core(TM) i7-10700KF..., NumberOfCores : 8...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "cpu",
+        "processeur"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.ram-modules",
+      "name": "Barrettes mémoire",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_PhysicalMemory | Format-Table BankLabel, DeviceLocator, Manufacturer, PartNumber, @{n='Go';e={$_.Capacity/1GB}}, Speed, ConfiguredClockSpeed -AutoSize",
+      "short_description": "Liste les barrettes de RAM installées (capacité, fréquence, fabricant, emplacement).",
+      "description": "Interroge Win32_PhysicalMemory : chaque module avec son emplacement, sa capacité, sa vitesse nominale et configurée, sa référence.",
+      "syntax": "Get-CimInstance Win32_PhysicalMemory",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum",
+      "expected_result": "Tableau d'une ligne par barrette.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "ram",
+        "mémoire",
+        "barrettes"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.ram-slots",
+      "name": "Emplacements mémoire",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_PhysicalMemoryArray | Select-Object MemoryDevices, @{n='Max (Go)';e={$_.MaxCapacityEx/1MB}}",
+      "short_description": "Indique le nombre d'emplacements RAM et la capacité maximale de la carte mère.",
+      "description": "Interroge Win32_PhysicalMemoryArray : nombre de slots et capacité maximale déclarée par le firmware (indicative).",
+      "syntax": "Get-CimInstance Win32_PhysicalMemoryArray",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_PhysicalMemoryArray",
+      "expected_result": "MemoryDevices : 4, Max (Go) : 128",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "slots ram",
+        "ram max"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.ram-usage",
+      "name": "Utilisation de la mémoire",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "$o = Get-CimInstance Win32_OperatingSystem; \"Total : {0:N1} Go — Libre : {1:N1} Go — Utilisée : {2:N0} %\" -f ($o.TotalVisibleMemorySize/1MB), ($o.FreePhysicalMemory/1MB), (100 - $o.FreePhysicalMemory*100/$o.TotalVisibleMemorySize)",
+      "short_description": "Affiche la mémoire totale, libre et le pourcentage utilisé.",
+      "description": "Calcule l'occupation de la mémoire vive à partir de Win32_OperatingSystem.",
+      "syntax": "Get-CimInstance Win32_OperatingSystem",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory",
+      "expected_result": "Total : 31,9 Go — Libre : 18,2 Go — Utilisée : 43 %",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "mémoire libre"
+      ],
+      "tags": [
+        "matériel",
+        "powershell",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "hw.gpu",
+      "name": "Carte graphique",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, DriverDate, VideoProcessor, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate | Format-List",
+      "short_description": "Affiche la carte graphique, la version du pilote et la résolution.",
+      "description": "Interroge Win32_VideoController. Remarque : AdapterRAM est limité à 4 Go (valeur 32 bits) ; pour la mémoire vidéo exacte, utilisez dxdiag.",
+      "syntax": "Get-CimInstance Win32_VideoController",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion",
+      "expected_result": "Name : AMD Radeon RX 6800 XT, DriverVersion : ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi",
+        "drivers"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "gpu",
+        "carte vidéo",
+        "écran"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.dxdiag",
+      "name": "dxdiag /t",
+      "category": "hardware",
+      "type": "cmd",
+      "command": "dxdiag /t \"%TEMP%\\dxdiag.txt\" & type \"%TEMP%\\dxdiag.txt\"",
+      "short_description": "Génère le rapport DirectX complet (affichage, son, entrées) et l'affiche.",
+      "description": "L'outil de diagnostic DirectX enregistre un rapport texte détaillé : système, carte graphique (mémoire, pilote, fonctionnalités DirectX), audio et périphériques d'entrée. Patientez 10 à 30 secondes.",
+      "syntax": "dxdiag [/t fichier.txt] [/x fichier.xml] [/whql:on|off]",
+      "parameters": [
+        {
+          "name": "/t",
+          "description": "Enregistre un rapport texte."
+        },
+        {
+          "name": "/x",
+          "description": "Enregistre un rapport XML."
+        },
+        {
+          "name": "/whql",
+          "description": "Vérifie les signatures WHQL."
+        }
+      ],
+      "example": "dxdiag /t C:\\Temp\\dxdiag.txt",
+      "expected_result": "Contenu du rapport DirectX.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un fichier dans le dossier temporaire.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "dxdiag.exe"
+        ]
+      },
+      "aliases": [
+        "directx",
+        "diagnostic graphique"
+      ],
+      "tags": [
+        "matériel",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "hw.monitors",
+      "name": "Écrans connectés",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance -Namespace root\\wmi -ClassName WmiMonitorID | ForEach-Object { [pscustomobject]@{ Fabricant = -join [char[]]($_.ManufacturerName -ne 0); Modele = -join [char[]]($_.UserFriendlyName -ne 0); Serie = -join [char[]]($_.SerialNumberID -ne 0); Annee = $_.YearOfManufacture } }",
+      "short_description": "Liste les écrans connectés (fabricant, modèle, numéro de série, année).",
+      "description": "Lit les données EDID des moniteurs via la classe WmiMonitorID.",
+      "syntax": "Get-CimInstance -Namespace root\\wmi -ClassName WmiMonitorID",
+      "parameters": [],
+      "example": "Get-CimInstance -Namespace root\\wmi -ClassName WmiMonitorID",
+      "expected_result": "Fabricant / Modèle / Série / Année.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "moniteur",
+        "écran"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.board",
+      "name": "Carte mère",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer, Product, Version, SerialNumber",
+      "short_description": "Affiche le fabricant et le modèle de la carte mère.",
+      "description": "Interroge Win32_BaseBoard.",
+      "syntax": "Get-CimInstance Win32_BaseBoard",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_BaseBoard",
+      "expected_result": "Manufacturer : ASUSTeK..., Product : ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "carte mère",
+        "motherboard"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.bios",
+      "name": "BIOS / UEFI",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate, SerialNumber; \"Mode de démarrage : \" + $env:firmware_type",
+      "short_description": "Affiche la version du BIOS/UEFI, sa date et le mode de démarrage.",
+      "description": "Interroge Win32_BIOS (version, date, numéro de série du PC) ; la variable firmware_type indique UEFI ou Legacy.",
+      "syntax": "Get-CimInstance Win32_BIOS",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_BIOS",
+      "expected_result": "SMBIOSBIOSVersion, ReleaseDate, Mode de démarrage : UEFI",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi",
+        "system"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "bios",
+        "uefi",
+        "firmware",
+        "numéro de série"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.secureboot",
+      "name": "Confirm-SecureBootUEFI",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Confirm-SecureBootUEFI",
+      "short_description": "Indique si le démarrage sécurisé (Secure Boot) est activé.",
+      "description": "Retourne True si Secure Boot est actif, False s'il est désactivé ; erreur si le PC démarre en mode Legacy (BIOS).",
+      "syntax": "Confirm-SecureBootUEFI",
+      "parameters": [],
+      "example": "Confirm-SecureBootUEFI",
+      "expected_result": "True",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Confirm-SecureBootUEFI"
+        ]
+      },
+      "aliases": [
+        "secure boot",
+        "démarrage sécurisé"
+      ],
+      "tags": [
+        "matériel",
+        "powershell",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "hw.tpm",
+      "name": "Get-Tpm",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-Tpm",
+      "short_description": "Affiche l'état de la puce de sécurité TPM.",
+      "description": "Indique si un TPM est présent, prêt, activé et possédé. Requis par Windows 11 (TPM 2.0) et BitLocker.",
+      "syntax": "Get-Tpm",
+      "parameters": [],
+      "example": "Get-Tpm",
+      "expected_result": "TpmPresent : True, TpmReady : True, TpmEnabled : True...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-Tpm"
+        ]
+      },
+      "aliases": [
+        "tpm",
+        "puce de sécurité"
+      ],
+      "tags": [
+        "matériel",
+        "powershell",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "hw.computer-model",
+      "name": "Modèle de l'ordinateur",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model, SystemType, NumberOfProcessors, @{n='RAM (Go)';e={[math]::Round($_.TotalPhysicalMemory/1GB,1)}}, Domain, Workgroup",
+      "short_description": "Affiche le fabricant, le modèle et la mémoire totale de l'ordinateur.",
+      "description": "Interroge Win32_ComputerSystem.",
+      "syntax": "Get-CimInstance Win32_ComputerSystem",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_ComputerSystem",
+      "expected_result": "Manufacturer / Model / SystemType...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi",
+        "system"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "modèle pc",
+        "fabricant"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.serial",
+      "name": "Numéro de série",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "(Get-CimInstance Win32_BIOS).SerialNumber",
+      "short_description": "Affiche le numéro de série de l'ordinateur (utile pour le support du fabricant).",
+      "description": "Numéro de série enregistré dans le firmware par le fabricant. Peut être vide ou générique sur un PC monté.",
+      "syntax": "(Get-CimInstance Win32_BIOS).SerialNumber",
+      "parameters": [],
+      "example": "(Get-CimInstance Win32_BIOS).SerialNumber",
+      "expected_result": "5CG1234XYZ",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "service tag",
+        "numéro de série"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.battery-report",
+      "name": "powercfg /batteryreport",
+      "category": "hardware",
+      "type": "cmd",
+      "command": "powercfg /batteryreport /output \"%USERPROFILE%\\Desktop\\battery-report.html\"",
+      "short_description": "Génère un rapport HTML sur l'usure et l'historique de la batterie.",
+      "description": "Rapport détaillé : capacité d'origine et capacité actuelle (usure), cycles, historique d'utilisation et autonomie estimée. Uniquement sur les ordinateurs portables.",
+      "syntax": "powercfg /batteryreport [/output fichier] [/xml] [/duration jours]",
+      "parameters": [
+        {
+          "name": "/output",
+          "description": "Fichier de sortie."
+        },
+        {
+          "name": "/xml",
+          "description": "Format XML."
+        },
+        {
+          "name": "/duration",
+          "description": "Nombre de jours analysés."
+        }
+      ],
+      "example": "powercfg /batteryreport /output C:\\Temp\\batterie.html",
+      "expected_result": "Rapport d'autonomie de la batterie enregistré dans ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Crée seulement un fichier.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "powercfg.exe"
+        ]
+      },
+      "aliases": [
+        "batterie",
+        "usure batterie"
+      ],
+      "tags": [
+        "matériel",
+        "diagnostic",
+        "énergie"
+      ]
+    },
+    {
+      "id": "hw.battery",
+      "name": "État de la batterie",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_Battery | Select-Object Name, EstimatedChargeRemaining, EstimatedRunTime, BatteryStatus",
+      "short_description": "Affiche le niveau de charge de la batterie.",
+      "description": "Pourcentage de charge et autonomie estimée (minutes). Aucun résultat sur un ordinateur fixe.",
+      "syntax": "Get-CimInstance Win32_Battery",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_Battery",
+      "expected_result": "EstimatedChargeRemaining : 87",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "batterie"
+      ],
+      "tags": [
+        "matériel",
+        "powershell",
+        "énergie"
+      ]
+    },
+    {
+      "id": "hw.pnp-devices",
+      "name": "Get-PnpDevice",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-PnpDevice -PresentOnly | Sort-Object Class | Format-Table Class, FriendlyName, Status -AutoSize",
+      "short_description": "Liste tous les périphériques présents (comme le Gestionnaire de périphériques).",
+      "description": "Affiche chaque périphérique avec sa classe, son nom et son état (OK, Error, Degraded, Unknown).",
+      "syntax": "Get-PnpDevice [-Class <String[]>] [-FriendlyName <String[]>] [-PresentOnly] [-Status <String[]>]",
+      "parameters": [
+        {
+          "name": "-Class",
+          "description": "Classe : Display, Net, USB, AudioEndpoint, DiskDrive..."
+        },
+        {
+          "name": "-PresentOnly",
+          "description": "Seulement les périphériques branchés."
+        },
+        {
+          "name": "-Status",
+          "description": "OK, ERROR, DEGRADED, UNKNOWN."
+        }
+      ],
+      "example": "Get-PnpDevice -Class USB -PresentOnly",
+      "expected_result": "Tableau Class / FriendlyName / Status.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "drivers"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-PnpDevice"
+        ]
+      },
+      "aliases": [
+        "périphériques"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.pnp-errors",
+      "name": "Périphériques en erreur",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-PnpDevice | Where-Object Status -ne 'OK' | Where-Object Present | Format-Table Class, FriendlyName, Status, InstanceId -AutoSize",
+      "short_description": "Liste les périphériques en erreur (point d'exclamation jaune).",
+      "description": "Affiche les périphériques présents dont l'état n'est pas OK : pilote manquant, désactivé, en conflit...",
+      "syntax": "Get-PnpDevice | Where-Object Status -ne 'OK'",
+      "parameters": [],
+      "example": "Get-PnpDevice -Status ERROR",
+      "expected_result": "Liste vide si tout fonctionne.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "drivers",
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-PnpDevice",
+          "Where-Object"
+        ]
+      },
+      "aliases": [
+        "pilote manquant",
+        "périphérique inconnu"
+      ],
+      "tags": [
+        "matériel",
+        "powershell",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "hw.usb",
+      "name": "Périphériques USB",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-PnpDevice -PresentOnly | Where-Object InstanceId -like 'USB*' | Format-Table FriendlyName, Class, Status -AutoSize",
+      "short_description": "Liste les périphériques USB branchés.",
+      "description": "Affiche les périphériques dont l'identifiant commence par USB (clés, claviers, souris, concentrateurs...).",
+      "syntax": "Get-PnpDevice -PresentOnly | Where-Object InstanceId -like 'USB*'",
+      "parameters": [],
+      "example": "Get-PnpDevice -Class USB -PresentOnly",
+      "expected_result": "Tableau FriendlyName / Class / Status.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-PnpDevice",
+          "Where-Object"
+        ]
+      },
+      "aliases": [
+        "usb"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.audio",
+      "name": "Périphériques audio",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_SoundDevice | Select-Object Name, Manufacturer, Status",
+      "short_description": "Liste les cartes et périphériques audio.",
+      "description": "Interroge Win32_SoundDevice.",
+      "syntax": "Get-CimInstance Win32_SoundDevice",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_SoundDevice",
+      "expected_result": "Name / Manufacturer / Status.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "son",
+        "audio"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.printers",
+      "name": "Get-Printer",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-Printer | Format-Table Name, DriverName, PortName, Shared, PrinterStatus -AutoSize",
+      "short_description": "Liste les imprimantes installées.",
+      "description": "Affiche les imprimantes avec leur pilote, leur port et leur état.",
+      "syntax": "Get-Printer [[-Name] <String[]>]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Imprimante ciblée."
+        }
+      ],
+      "example": "Get-Printer",
+      "expected_result": "Tableau Name / DriverName / PortName.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "drivers"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-Printer"
+        ]
+      },
+      "aliases": [
+        "imprimante"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.printjobs",
+      "name": "Travaux d'impression",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-Printer | ForEach-Object { Get-PrintJob -PrinterName $_.Name }",
+      "short_description": "Liste les documents en attente d'impression.",
+      "description": "Affiche les travaux dans les files d'attente de toutes les imprimantes.",
+      "syntax": "Get-PrintJob -PrinterName <String>",
+      "parameters": [
+        {
+          "name": "-PrinterName",
+          "description": "Imprimante."
+        }
+      ],
+      "example": "Get-PrintJob -PrinterName \"HP LaserJet\"",
+      "expected_result": "Id / DocumentName / JobStatus (vide si aucun).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Printer",
+          "Get-PrintJob"
+        ]
+      },
+      "aliases": [
+        "file d'impression"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    },
+    {
+      "id": "hw.spooler-clear",
+      "name": "Débloquer la file d'impression",
+      "category": "hardware",
+      "type": "cmd",
+      "command": "net stop spooler && del /q /f \"%SystemRoot%\\System32\\spool\\PRINTERS\\*\" && net start spooler",
+      "short_description": "Vide la file d'impression bloquée (arrêt du spouleur, suppression, redémarrage).",
+      "description": "Arrête le service Spouleur d'impression, supprime les travaux bloqués du dossier PRINTERS puis redémarre le service. Solution classique quand un document reste coincé.",
+      "syntax": "net stop spooler && del ... && net start spooler",
+      "parameters": [],
+      "example": "net stop spooler && del /q /f \"%SystemRoot%\\System32\\spool\\PRINTERS\\*\" && net start spooler",
+      "expected_result": "Le service Spouleur d'impression a été arrêté... démarré.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Tous les documents en attente d'impression sont supprimés et devront être relancés.",
+      "also_in": [
+        "repair",
+        "services"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "aliases": [
+        "imprimante bloquée",
+        "spouleur"
+      ],
+      "tags": [
+        "matériel",
+        "réparation"
+      ]
+    },
+    {
+      "id": "hw.wmic-diskdrive",
+      "name": "wmic diskdrive",
+      "category": "hardware",
+      "type": "cmd",
+      "command": "wmic diskdrive get model,size,status,interfacetype",
+      "short_description": "Liste les disques physiques (WMIC, obsolète).",
+      "description": "Méthode WMIC historique pour lister les disques et leur état SMART simplifié (Status OK / Pred Fail).",
+      "syntax": "wmic diskdrive get propriétés",
+      "parameters": [
+        {
+          "name": "propriétés",
+          "description": "model, size, status, interfacetype, serialnumber..."
+        }
+      ],
+      "example": "wmic diskdrive get model,status",
+      "expected_result": "Model / Size / Status.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "notes": "WMIC est déprécié et désactivé par défaut sur Windows 11 24H2 et ultérieur."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks",
+        "wmi"
+      ],
+      "requires": {
+        "executables": [
+          "wmic.exe"
+        ]
+      },
+      "tags": [
+        "matériel",
+        "wmic"
+      ]
+    },
+    {
+      "id": "hw.virtualization",
+      "name": "Virtualisation (VT-x / AMD-V)",
+      "category": "hardware",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_Processor | Select-Object Name, VirtualizationFirmwareEnabled, VMMonitorModeExtensions, SecondLevelAddressTranslationExtensions",
+      "short_description": "Indique si la virtualisation matérielle est activée dans le firmware.",
+      "description": "Vérifie la prise en charge et l'activation de VT-x/AMD-V et SLAT, nécessaires à Hyper-V, WSL 2 et aux machines virtuelles. Si Hyper-V est déjà actif, ces valeurs peuvent apparaître à False.",
+      "syntax": "Get-CimInstance Win32_Processor",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_Processor | Select-Object VirtualizationFirmwareEnabled",
+      "expected_result": "VirtualizationFirmwareEnabled : True",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "aliases": [
+        "vt-x",
+        "amd-v",
+        "hyper-v"
+      ],
+      "tags": [
+        "matériel",
+        "powershell"
+      ]
+    }
+  ]
+}
