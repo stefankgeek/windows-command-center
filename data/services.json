@@ -1,0 +1,724 @@
+{
+  "file_version": 1,
+  "description": "Services Windows : consultation, démarrage, arrêt, configuration (sc, net, PowerShell).",
+  "commands": [
+    {
+      "id": "svc.sc-query",
+      "name": "sc query",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc query state= all",
+      "short_description": "Liste tous les services avec leur état.",
+      "description": "Affiche chaque service : nom, type, état (RUNNING, STOPPED...). Attention : sc exige un espace après « = ».",
+      "syntax": "sc [\\\\serveur] query [nom_service] [type= {driver | service | all}] [state= {active | inactive | all}]",
+      "parameters": [
+        {
+          "name": "nom_service",
+          "description": "Service précis."
+        },
+        {
+          "name": "state=",
+          "description": "active, inactive ou all."
+        },
+        {
+          "name": "type=",
+          "description": "service, driver ou all."
+        }
+      ],
+      "example": "sc query wuauserv",
+      "expected_result": "SERVICE_NAME / TYPE / STATE / WIN32_EXIT_CODE.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "aliases": [
+        "liste services"
+      ],
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.sc-qc",
+      "name": "sc qc",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc qc <NomService>",
+      "short_description": "Affiche la configuration d'un service (type de démarrage, exécutable, compte).",
+      "description": "Montre le type de démarrage (AUTO, DEMAND, DISABLED), le chemin de l'exécutable, les dépendances et le compte utilisé.",
+      "syntax": "sc qc nom_service [taille_tampon]",
+      "parameters": [
+        {
+          "name": "nom_service",
+          "description": "Nom court du service (ex. Spooler)."
+        }
+      ],
+      "example": "sc qc Spooler",
+      "expected_result": "START_TYPE : 2 AUTO_START, BINARY_PATH_NAME : ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.sc-queryex",
+      "name": "sc queryex",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc queryex <NomService>",
+      "short_description": "Affiche l'état d'un service avec son PID.",
+      "description": "Comme sc query, avec le numéro de processus (PID) qui héberge le service.",
+      "syntax": "sc queryex [nom_service]",
+      "parameters": [],
+      "example": "sc queryex Spooler",
+      "expected_result": "STATE : 4 RUNNING, PID : 1234",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.sc-qdescription",
+      "name": "sc qdescription",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc qdescription <NomService>",
+      "short_description": "Affiche la description d'un service.",
+      "description": "Montre le texte de description du service (à quoi il sert).",
+      "syntax": "sc qdescription nom_service",
+      "parameters": [],
+      "example": "sc qdescription wuauserv",
+      "expected_result": "DESCRIPTION : Active la détection, le téléchargement et l'installation des mises à jour...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.sc-enumdepend",
+      "name": "sc enumdepend",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc enumdepend <NomService>",
+      "short_description": "Liste les services qui dépendent d'un service.",
+      "description": "Avant d'arrêter un service, indique quels autres services s'arrêteront avec lui.",
+      "syntax": "sc enumdepend nom_service [taille]",
+      "parameters": [],
+      "example": "sc enumdepend RpcSs",
+      "expected_result": "Liste des services dépendants.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.sc-start",
+      "name": "sc start",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc start <NomService>",
+      "short_description": "Démarre un service.",
+      "description": "Envoie une demande de démarrage au service.",
+      "syntax": "sc start nom_service [arguments]",
+      "parameters": [],
+      "example": "sc start Spooler",
+      "expected_result": "STATE : 2 START_PENDING",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Arrêter ou désactiver un service peut faire cesser une fonction de Windows (réseau, impression, mises à jour, sécurité). Notez l'état d'origine.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.sc-stop",
+      "name": "sc stop",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc stop <NomService>",
+      "short_description": "Arrête un service.",
+      "description": "Envoie une demande d'arrêt au service (les services dépendants doivent être arrêtés d'abord).",
+      "syntax": "sc stop nom_service",
+      "parameters": [],
+      "example": "sc stop Spooler",
+      "expected_result": "STATE : 3 STOP_PENDING",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Arrêter ou désactiver un service peut faire cesser une fonction de Windows (réseau, impression, mises à jour, sécurité). Notez l'état d'origine.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.sc-config",
+      "name": "sc config start=",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc config <NomService> start= demand",
+      "short_description": "Change le type de démarrage d'un service.",
+      "description": "Valeurs : auto (automatique), delayed-auto (automatique différé), demand (manuel), disabled (désactivé). L'espace après « start= » est obligatoire.",
+      "syntax": "sc config nom_service start= {boot | system | auto | demand | disabled | delayed-auto}",
+      "parameters": [
+        {
+          "name": "start=",
+          "description": "Type de démarrage."
+        }
+      ],
+      "example": "sc config DiagTrack start= disabled",
+      "expected_result": "[SC] ChangeServiceConfig réussite",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Arrêter ou désactiver un service peut faire cesser une fonction de Windows (réseau, impression, mises à jour, sécurité). Notez l'état d'origine.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "aliases": [
+        "désactiver service"
+      ],
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.sc-failure",
+      "name": "sc qfailure",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc qfailure <NomService>",
+      "short_description": "Affiche les actions en cas d'échec d'un service (redémarrage...).",
+      "description": "Montre ce que Windows fait si le service plante : redémarrer le service, lancer un programme ou redémarrer l'ordinateur.",
+      "syntax": "sc qfailure nom_service",
+      "parameters": [],
+      "example": "sc qfailure wuauserv",
+      "expected_result": "RESET_PERIOD, FAILURE_ACTIONS : RESTART...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.sc-delete",
+      "name": "sc delete",
+      "category": "services",
+      "type": "cmd",
+      "command": "sc delete <NomService>",
+      "short_description": "Supprime un service du registre.",
+      "description": "Supprime définitivement la déclaration d'un service (souvent un reste de logiciel désinstallé). Le service est effacé après son arrêt.",
+      "syntax": "sc delete nom_service",
+      "parameters": [],
+      "example": "sc delete AncienService",
+      "expected_result": "[SC] DeleteService réussite",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Supprimer un service Windows le rend irrécupérable sans réinstallation/réparation. Vérifiez qu'il ne s'agit pas d'un service système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sc.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.net-start",
+      "name": "net start",
+      "category": "services",
+      "type": "cmd",
+      "command": "net start",
+      "short_description": "Liste les services démarrés (ou démarre un service).",
+      "description": "Sans paramètre, affiche le nom complet des services en cours d'exécution. « net start <service> » démarre un service et attend qu'il soit lancé.",
+      "syntax": "net start [service]",
+      "parameters": [
+        {
+          "name": "service",
+          "description": "Nom court ou nom complet entre guillemets."
+        }
+      ],
+      "example": "net start",
+      "expected_result": "Ces services Windows sont démarrés : ...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.net-stop",
+      "name": "net stop",
+      "category": "services",
+      "type": "cmd",
+      "command": "net stop <NomService>",
+      "short_description": "Arrête un service (et attend son arrêt).",
+      "description": "Arrête un service ; demande confirmation s'il a des services dépendants (répondez avec /y dans une console).",
+      "syntax": "net stop service [/y]",
+      "parameters": [
+        {
+          "name": "/y",
+          "description": "Arrête aussi les services dépendants sans demander."
+        }
+      ],
+      "example": "net stop Spooler",
+      "expected_result": "Le service Spouleur d'impression s'arrête... a été arrêté.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Arrêter ou désactiver un service peut faire cesser une fonction de Windows (réseau, impression, mises à jour, sécurité). Notez l'état d'origine.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "tags": [
+        "services"
+      ]
+    },
+    {
+      "id": "svc.ps-getservice",
+      "name": "Get-Service",
+      "category": "services",
+      "type": "powershell",
+      "command": "Get-Service | Sort-Object Status, DisplayName | Format-Table Status, Name, DisplayName, StartType -AutoSize",
+      "short_description": "Liste les services avec leur état et leur type de démarrage (PowerShell).",
+      "description": "Retourne les services (Status Running/Stopped, Name, DisplayName, StartType).",
+      "syntax": "Get-Service [[-Name] <String[]>] [-DisplayName <String[]>] [-DependentServices] [-RequiredServices]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Nom court (caractères génériques)."
+        },
+        {
+          "name": "-DisplayName",
+          "description": "Nom complet."
+        },
+        {
+          "name": "-DependentServices",
+          "description": "Services dépendants."
+        },
+        {
+          "name": "-RequiredServices",
+          "description": "Services requis."
+        }
+      ],
+      "example": "Get-Service -Name wuauserv, bits, cryptsvc",
+      "expected_result": "Tableau Status / Name / DisplayName / StartType.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-Service",
+          "Sort-Object"
+        ]
+      },
+      "tags": [
+        "services",
+        "powershell"
+      ]
+    },
+    {
+      "id": "svc.ps-auto-stopped",
+      "name": "Services automatiques arrêtés",
+      "category": "services",
+      "type": "powershell",
+      "command": "Get-Service | Where-Object { $_.StartType -eq 'Automatic' -and $_.Status -ne 'Running' } | Format-Table Name, DisplayName, Status -AutoSize",
+      "short_description": "Liste les services censés démarrer automatiquement mais arrêtés.",
+      "description": "Repère les services en démarrage automatique qui ne tournent pas : piste fréquente en cas de dysfonctionnement. Certains (déclencheur, différé) s'arrêtent normalement.",
+      "syntax": "Get-Service | Where-Object StartType -eq Automatic",
+      "parameters": [],
+      "example": "Get-Service | Where-Object StartType -eq 'Automatic'",
+      "expected_result": "Tableau Name / DisplayName / Status.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-Service",
+          "Where-Object"
+        ]
+      },
+      "tags": [
+        "services",
+        "powershell",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "svc.ps-cim-service",
+      "name": "Services (chemin et compte)",
+      "category": "services",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_Service | Select-Object Name, State, StartMode, StartName, PathName | Sort-Object Name | Format-Table -AutoSize -Wrap",
+      "short_description": "Liste les services avec leur exécutable et le compte qui les exécute.",
+      "description": "Win32_Service fournit le chemin du binaire et le compte (LocalSystem, NetworkService...). Un chemin inhabituel peut révéler un logiciel indésirable.",
+      "syntax": "Get-CimInstance Win32_Service",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_Service -Filter \"StartMode='Auto'\"",
+      "expected_result": "Tableau Name / State / StartMode / StartName / PathName.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi",
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "tags": [
+        "services",
+        "powershell",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "svc.ps-restart",
+      "name": "Restart-Service",
+      "category": "services",
+      "type": "powershell",
+      "command": "Restart-Service -Name \"<NomService>\" -Force",
+      "short_description": "Redémarre un service (PowerShell).",
+      "description": "Arrête puis redémarre le service. -Force redémarre aussi un service ayant des dépendants.",
+      "syntax": "Restart-Service [-Name] <String[]> [-Force] [-WhatIf]",
+      "parameters": [
+        {
+          "name": "-Force",
+          "description": "Malgré les services dépendants."
+        }
+      ],
+      "example": "Restart-Service -Name Spooler",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Arrêter ou désactiver un service peut faire cesser une fonction de Windows (réseau, impression, mises à jour, sécurité). Notez l'état d'origine.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Restart-Service"
+        ]
+      },
+      "tags": [
+        "services",
+        "powershell"
+      ]
+    },
+    {
+      "id": "svc.ps-stop",
+      "name": "Stop-Service",
+      "category": "services",
+      "type": "powershell",
+      "command": "Stop-Service -Name \"<NomService>\"",
+      "short_description": "Arrête un service (PowerShell).",
+      "description": "Arrête le service indiqué.",
+      "syntax": "Stop-Service [-Name] <String[]> [-Force] [-WhatIf]",
+      "parameters": [
+        {
+          "name": "-Force",
+          "description": "Arrête aussi les dépendants."
+        }
+      ],
+      "example": "Stop-Service -Name Spooler",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Arrêter ou désactiver un service peut faire cesser une fonction de Windows (réseau, impression, mises à jour, sécurité). Notez l'état d'origine.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Stop-Service"
+        ]
+      },
+      "tags": [
+        "services",
+        "powershell"
+      ]
+    },
+    {
+      "id": "svc.ps-start",
+      "name": "Start-Service",
+      "category": "services",
+      "type": "powershell",
+      "command": "Start-Service -Name \"<NomService>\"",
+      "short_description": "Démarre un service (PowerShell).",
+      "description": "Démarre le service indiqué.",
+      "syntax": "Start-Service [-Name] <String[]> [-WhatIf]",
+      "parameters": [],
+      "example": "Start-Service -Name Spooler",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Arrêter ou désactiver un service peut faire cesser une fonction de Windows (réseau, impression, mises à jour, sécurité). Notez l'état d'origine.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Start-Service"
+        ]
+      },
+      "tags": [
+        "services",
+        "powershell"
+      ]
+    },
+    {
+      "id": "svc.ps-set",
+      "name": "Set-Service -StartupType",
+      "category": "services",
+      "type": "powershell",
+      "command": "Set-Service -Name \"<NomService>\" -StartupType Manual",
+      "short_description": "Change le type de démarrage d'un service (PowerShell).",
+      "description": "Types : Automatic, Manual, Disabled (AutomaticDelayedStart en PowerShell 7 seulement).",
+      "syntax": "Set-Service [-Name] <String> [-StartupType {Automatic | Manual | Disabled}] [-Status {Running | Stopped | Paused}]",
+      "parameters": [
+        {
+          "name": "-StartupType",
+          "description": "Automatic, Manual, Disabled."
+        },
+        {
+          "name": "-Status",
+          "description": "État souhaité."
+        }
+      ],
+      "example": "Set-Service -Name DiagTrack -StartupType Disabled",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Arrêter ou désactiver un service peut faire cesser une fonction de Windows (réseau, impression, mises à jour, sécurité). Notez l'état d'origine.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Set-Service"
+        ]
+      },
+      "tags": [
+        "services",
+        "powershell"
+      ]
+    },
+    {
+      "id": "svc.wu-reset",
+      "name": "Réinitialiser Windows Update",
+      "category": "services",
+      "type": "cmd",
+      "command": "net stop wuauserv && net stop bits && net stop cryptsvc && ren \"%SystemRoot%\\SoftwareDistribution\" SoftwareDistribution.old && ren \"%SystemRoot%\\System32\\catroot2\" catroot2.old && net start cryptsvc && net start bits && net start wuauserv",
+      "short_description": "Réinitialise les composants de Windows Update (cache de téléchargement).",
+      "description": "Arrête les services de mise à jour, renomme les dossiers SoftwareDistribution et catroot2 (cache) puis redémarre les services. Corrige de nombreuses erreurs de Windows Update. Les anciens dossiers .old peuvent être supprimés après vérification.",
+      "syntax": "net stop ... && ren SoftwareDistribution ... && net start ...",
+      "parameters": [],
+      "example": "net stop wuauserv && net stop bits && net stop cryptsvc && ren ... && net start wuauserv",
+      "expected_result": "Arrêts et démarrages des services, renommage des dossiers.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "L'historique des mises à jour affiché dans Paramètres est réinitialisé. Échoue si un dossier .old existe déjà.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "net.exe"
+        ]
+      },
+      "aliases": [
+        "windows update bloqué",
+        "softwaredistribution"
+      ],
+      "tags": [
+        "services",
+        "réparation"
+      ]
+    },
+    {
+      "id": "svc.services-msc",
+      "name": "Services (console)",
+      "category": "services",
+      "type": "gui",
+      "command": "services.msc",
+      "short_description": "Ouvre la console Services.",
+      "description": "Interface graphique de tous les services : démarrer, arrêter, changer le type de démarrage, le compte et les actions de récupération.",
+      "syntax": "services.msc",
+      "parameters": [],
+      "example": "services.msc",
+      "expected_result": "La console Services s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "services.msc"
+        ]
+      },
+      "aliases": [
+        "services windows"
+      ],
+      "tags": [
+        "services"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,813 @@
+{
+  "file_version": 1,
+  "description": "Processus : liste, consommation, emplacement, arrêt, priorité.",
+  "commands": [
+    {
+      "id": "proc.tasklist",
+      "name": "tasklist",
+      "category": "processes",
+      "type": "cmd",
+      "command": "tasklist",
+      "short_description": "Liste les processus en cours (nom, PID, mémoire).",
+      "description": "Affiche tous les processus actifs avec leur identifiant (PID), la session et la mémoire utilisée.",
+      "syntax": "tasklist [/s système [/u utilisateur [/p mdp]]] [/m [module] | /svc | /v] [/fi filtre] [/fo {TABLE | LIST | CSV}] [/nh]",
+      "parameters": [
+        {
+          "name": "/svc",
+          "description": "Services hébergés par chaque processus."
+        },
+        {
+          "name": "/m module",
+          "description": "Processus utilisant une DLL."
+        },
+        {
+          "name": "/v",
+          "description": "Mode détaillé (utilisateur, titre de fenêtre, temps processeur)."
+        },
+        {
+          "name": "/fi filtre",
+          "description": "Filtre, ex. \"IMAGENAME eq chrome.exe\", \"MEMUSAGE gt 500000\", \"STATUS eq NOT RESPONDING\"."
+        },
+        {
+          "name": "/fo",
+          "description": "TABLE, LIST ou CSV."
+        }
+      ],
+      "example": "tasklist /fi \"MEMUSAGE gt 500000\"",
+      "expected_result": "Nom de l'image / PID / Nom de la session / Utilisation de la mémoire.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "requires": {
+        "executables": [
+          "tasklist.exe"
+        ]
+      },
+      "aliases": [
+        "processus",
+        "ps",
+        "programmes en cours"
+      ],
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.tasklist-svc",
+      "name": "tasklist /svc",
+      "category": "processes",
+      "type": "cmd",
+      "command": "tasklist /svc",
+      "short_description": "Liste les services hébergés par chaque processus (svchost...).",
+      "description": "Montre quels services tournent dans chaque processus : indispensable pour identifier un svchost.exe gourmand.",
+      "syntax": "tasklist /svc [/fi filtre]",
+      "parameters": [
+        {
+          "name": "/svc",
+          "description": "Affiche les services."
+        }
+      ],
+      "example": "tasklist /svc /fi \"IMAGENAME eq svchost.exe\"",
+      "expected_result": "Nom de l'image / PID / Services.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "services"
+      ],
+      "requires": {
+        "executables": [
+          "tasklist.exe"
+        ]
+      },
+      "aliases": [
+        "svchost"
+      ],
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.tasklist-notresponding",
+      "name": "Programmes qui ne répondent pas",
+      "category": "processes",
+      "type": "cmd",
+      "command": "tasklist /fi \"STATUS eq NOT RESPONDING\"",
+      "short_description": "Liste les programmes bloqués (« ne répond pas »).",
+      "description": "Filtre les processus dont la fenêtre ne répond plus.",
+      "syntax": "tasklist /fi \"STATUS eq NOT RESPONDING\"",
+      "parameters": [],
+      "example": "tasklist /fi \"STATUS eq NOT RESPONDING\"",
+      "expected_result": "Liste des processus bloqués ou « Aucune tâche en cours d'exécution ne correspond ».",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "tasklist.exe"
+        ]
+      },
+      "aliases": [
+        "programme bloqué",
+        "ne répond pas"
+      ],
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.tasklist-modules",
+      "name": "tasklist /m",
+      "category": "processes",
+      "type": "cmd",
+      "command": "tasklist /m <module.dll>",
+      "short_description": "Indique quels processus utilisent une DLL.",
+      "description": "Liste les processus ayant chargé le module indiqué (utile quand un fichier est « utilisé par un autre programme »).",
+      "syntax": "tasklist /m [module]",
+      "parameters": [
+        {
+          "name": "module",
+          "description": "Nom de la DLL (caractères génériques acceptés)."
+        }
+      ],
+      "example": "tasklist /m ntdll.dll",
+      "expected_result": "Nom de l'image / PID / Modules.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "tasklist.exe"
+        ]
+      },
+      "aliases": [
+        "dll"
+      ],
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.taskkill-pid",
+      "name": "taskkill /pid",
+      "category": "processes",
+      "type": "cmd",
+      "command": "taskkill /pid <PID>",
+      "short_description": "Ferme un processus par son identifiant (PID).",
+      "description": "Demande la fermeture du processus. /f force l'arrêt immédiat, /t arrête aussi ses processus enfants.",
+      "syntax": "taskkill [/s système] {[/fi filtre] [/pid PID | /im image]} [/t] [/f]",
+      "parameters": [
+        {
+          "name": "/pid",
+          "description": "Identifiant du processus (voir tasklist)."
+        },
+        {
+          "name": "/im",
+          "description": "Nom de l'image (caractères génériques acceptés)."
+        },
+        {
+          "name": "/f",
+          "description": "Arrêt forcé."
+        },
+        {
+          "name": "/t",
+          "description": "Arrête l'arborescence de processus."
+        },
+        {
+          "name": "/fi",
+          "description": "Filtre."
+        }
+      ],
+      "example": "taskkill /pid 1234 /f",
+      "expected_result": "OPÉRATION RÉUSSIE : le processus avec PID 1234 a été arrêté.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Le programme est fermé sans enregistrer : les données non sauvegardées sont perdues. Terminer un processus système peut provoquer un écran bleu.",
+      "also_in": [
+        "cmd"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "taskkill.exe"
+        ]
+      },
+      "aliases": [
+        "tuer processus",
+        "kill",
+        "fermer programme"
+      ],
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.taskkill-im",
+      "name": "taskkill /im",
+      "category": "processes",
+      "type": "cmd",
+      "command": "taskkill /im <programme.exe> /f",
+      "short_description": "Ferme toutes les instances d'un programme par son nom.",
+      "description": "Arrête de force tous les processus portant ce nom (ex. chrome.exe).",
+      "syntax": "taskkill /im image [/f] [/t]",
+      "parameters": [
+        {
+          "name": "/im",
+          "description": "Nom de l'exécutable."
+        },
+        {
+          "name": "/f",
+          "description": "Forcé."
+        },
+        {
+          "name": "/t",
+          "description": "Avec les processus enfants."
+        }
+      ],
+      "example": "taskkill /im notepad.exe /f",
+      "expected_result": "OPÉRATION RÉUSSIE : le processus « notepad.exe » de PID ... a été arrêté.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Le programme est fermé sans enregistrer : les données non sauvegardées sont perdues. Terminer un processus système peut provoquer un écran bleu.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "taskkill.exe"
+        ]
+      },
+      "aliases": [
+        "fermer programme"
+      ],
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.taskkill-notresponding",
+      "name": "Fermer les programmes bloqués",
+      "category": "processes",
+      "type": "cmd",
+      "command": "taskkill /fi \"STATUS eq NOT RESPONDING\" /f",
+      "short_description": "Force la fermeture de tous les programmes qui ne répondent pas.",
+      "description": "Arrête de force chaque processus dont l'état est « Ne répond pas ».",
+      "syntax": "taskkill /fi \"STATUS eq NOT RESPONDING\" /f",
+      "parameters": [],
+      "example": "taskkill /fi \"STATUS eq NOT RESPONDING\" /f",
+      "expected_result": "Liste des processus arrêtés.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Le programme est fermé sans enregistrer : les données non sauvegardées sont perdues. Terminer un processus système peut provoquer un écran bleu.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "taskkill.exe"
+        ]
+      },
+      "aliases": [
+        "programme bloqué"
+      ],
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.restart-explorer",
+      "name": "Redémarrer l'Explorateur",
+      "category": "processes",
+      "type": "cmd",
+      "command": "taskkill /im explorer.exe /f && start explorer.exe",
+      "short_description": "Redémarre l'Explorateur Windows (barre des tâches, bureau).",
+      "description": "Ferme puis relance explorer.exe : corrige une barre des tâches, un menu Démarrer ou un bureau figés. Les fenêtres de dossiers ouvertes sont fermées.",
+      "syntax": "taskkill /im explorer.exe /f && start explorer.exe",
+      "parameters": [],
+      "example": "taskkill /im explorer.exe /f && start explorer.exe",
+      "expected_result": "Le bureau disparaît une seconde puis revient.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les fenêtres de l'Explorateur ouvertes sont fermées.",
+      "also_in": [
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "taskkill.exe"
+        ]
+      },
+      "aliases": [
+        "barre des tâches figée",
+        "explorer"
+      ],
+      "tags": [
+        "processus",
+        "réparation"
+      ]
+    },
+    {
+      "id": "proc.ps-getprocess",
+      "name": "Get-Process",
+      "category": "processes",
+      "type": "powershell",
+      "command": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 15 Name, Id, CPU, @{n='Mémoire (Mo)';e={[math]::Round($_.WorkingSet64/1MB)}}",
+      "short_description": "Liste les 15 processus ayant consommé le plus de temps processeur.",
+      "description": "Get-Process retourne les processus (nom, PID, temps CPU cumulé en secondes, mémoire). Alias : ps, gps.",
+      "syntax": "Get-Process [[-Name] <String[]>] [-Id <Int32[]>] [-IncludeUserName] [-FileVersionInfo] [-Module]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Nom du processus (sans .exe)."
+        },
+        {
+          "name": "-Id",
+          "description": "PID."
+        },
+        {
+          "name": "-IncludeUserName",
+          "description": "Propriétaire (administrateur)."
+        }
+      ],
+      "example": "Get-Process -Name chrome",
+      "expected_result": "Tableau Name / Id / CPU / Mémoire.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "powershell",
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-Process",
+          "Sort-Object",
+          "Select-Object"
+        ]
+      },
+      "aliases": [
+        "ps",
+        "top",
+        "processus gourmands"
+      ],
+      "tags": [
+        "processus",
+        "powershell"
+      ]
+    },
+    {
+      "id": "proc.ps-memory",
+      "name": "Processus les plus gourmands en mémoire",
+      "category": "processes",
+      "type": "powershell",
+      "command": "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 15 Name, Id, @{n='Mémoire (Mo)';e={[math]::Round($_.WorkingSet64/1MB)}}",
+      "short_description": "Liste les 15 processus qui utilisent le plus de mémoire vive.",
+      "description": "Trie les processus selon leur jeu de travail (mémoire physique utilisée).",
+      "syntax": "Get-Process | Sort-Object WorkingSet64 -Descending",
+      "parameters": [],
+      "example": "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 5",
+      "expected_result": "Tableau Name / Id / Mémoire (Mo).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-Process",
+          "Sort-Object",
+          "Select-Object"
+        ]
+      },
+      "aliases": [
+        "ram utilisée"
+      ],
+      "tags": [
+        "processus",
+        "powershell"
+      ]
+    },
+    {
+      "id": "proc.ps-path",
+      "name": "Chemin des processus",
+      "category": "processes",
+      "type": "powershell",
+      "command": "Get-Process | Where-Object Path | Sort-Object Name | Format-Table Name, Id, Path -AutoSize",
+      "short_description": "Affiche l'emplacement de l'exécutable de chaque processus.",
+      "description": "Permet de vérifier d'où s'exécute un programme (un processus système hors de C:\\Windows\\System32 peut être suspect).",
+      "syntax": "Get-Process | Select-Object Name, Id, Path",
+      "parameters": [],
+      "example": "(Get-Process -Name explorer).Path",
+      "expected_result": "Tableau Name / Id / Path.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-Process",
+          "Where-Object"
+        ]
+      },
+      "aliases": [
+        "emplacement programme"
+      ],
+      "tags": [
+        "processus",
+        "powershell",
+        "sécurité"
+      ]
+    },
+    {
+      "id": "proc.ps-cmdline",
+      "name": "Ligne de commande des processus",
+      "category": "processes",
+      "type": "powershell",
+      "command": "Get-CimInstance Win32_Process | Select-Object ProcessId, Name, CommandLine | Format-Table -Wrap",
+      "short_description": "Affiche la ligne de commande complète de chaque processus.",
+      "description": "Interroge Win32_Process pour voir les arguments utilisés au lancement (utile pour distinguer plusieurs svchost ou scripts).",
+      "syntax": "Get-CimInstance Win32_Process",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_Process -Filter \"Name='svchost.exe'\" | Select-Object ProcessId, CommandLine",
+      "expected_result": "Tableau ProcessId / Name / CommandLine.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "wmi",
+        "security"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance"
+        ]
+      },
+      "tags": [
+        "processus",
+        "powershell"
+      ]
+    },
+    {
+      "id": "proc.ps-stop",
+      "name": "Stop-Process",
+      "category": "processes",
+      "type": "powershell",
+      "command": "Stop-Process -Name \"<nom>\"",
+      "short_description": "Arrête un processus (PowerShell).",
+      "description": "Termine un processus par nom ou PID. -Force évite la confirmation pour les processus d'autres utilisateurs.",
+      "syntax": "Stop-Process [-Id] <Int32[]> | -Name <String[]> [-Force] [-WhatIf]",
+      "parameters": [
+        {
+          "name": "-Name",
+          "description": "Nom sans .exe."
+        },
+        {
+          "name": "-Id",
+          "description": "PID."
+        },
+        {
+          "name": "-Force",
+          "description": "Sans confirmation."
+        }
+      ],
+      "example": "Stop-Process -Name notepad",
+      "expected_result": "Aucun affichage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Le programme est fermé sans enregistrer : les données non sauvegardées sont perdues. Terminer un processus système peut provoquer un écran bleu.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Stop-Process"
+        ]
+      },
+      "aliases": [
+        "kill"
+      ],
+      "tags": [
+        "processus",
+        "powershell"
+      ]
+    },
+    {
+      "id": "proc.ps-start",
+      "name": "Start-Process",
+      "category": "processes",
+      "type": "powershell",
+      "command": "Start-Process -FilePath \"<programme>\"",
+      "short_description": "Lance un programme (éventuellement en tant qu'administrateur).",
+      "description": "Démarre un programme ou ouvre un fichier. -Verb RunAs demande l'élévation (fenêtre UAC).",
+      "syntax": "Start-Process [-FilePath] <String> [[-ArgumentList] <String[]>] [-Verb <String>] [-WorkingDirectory <String>] [-Wait] [-WindowStyle <ProcessWindowStyle>]",
+      "parameters": [
+        {
+          "name": "-ArgumentList",
+          "description": "Arguments."
+        },
+        {
+          "name": "-Verb RunAs",
+          "description": "Exécuter en tant qu'administrateur."
+        },
+        {
+          "name": "-Wait",
+          "description": "Attend la fin."
+        },
+        {
+          "name": "-WindowStyle",
+          "description": "Normal, Hidden, Minimized, Maximized."
+        }
+      ],
+      "example": "Start-Process -FilePath powershell.exe -Verb RunAs",
+      "expected_result": "Le programme démarre (fenêtre UAC si -Verb RunAs).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "automation"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Start-Process"
+        ]
+      },
+      "aliases": [
+        "lancer",
+        "exécuter en administrateur"
+      ],
+      "tags": [
+        "processus",
+        "powershell"
+      ]
+    },
+    {
+      "id": "proc.ps-priority",
+      "name": "Priorité d'un processus",
+      "category": "processes",
+      "type": "powershell",
+      "command": "(Get-Process -Name \"<nom>\").PriorityClass = \"BelowNormal\"",
+      "short_description": "Change la priorité d'un processus en cours.",
+      "description": "Modifie la classe de priorité : Idle, BelowNormal, Normal, AboveNormal, High, RealTime. Évitez High et RealTime.",
+      "syntax": "(Get-Process -Name nom).PriorityClass = 'classe'",
+      "parameters": [
+        {
+          "name": "classe",
+          "description": "Idle, BelowNormal, Normal, AboveNormal, High, RealTime."
+        }
+      ],
+      "example": "(Get-Process -Name 7zG).PriorityClass = 'BelowNormal'",
+      "expected_result": "Aucun affichage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Une priorité High/RealTime peut figer le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-Process"
+        ]
+      },
+      "aliases": [
+        "priorité"
+      ],
+      "tags": [
+        "processus",
+        "powershell"
+      ]
+    },
+    {
+      "id": "proc.taskmgr",
+      "name": "Gestionnaire des tâches",
+      "category": "processes",
+      "type": "gui",
+      "command": "taskmgr",
+      "short_description": "Ouvre le Gestionnaire des tâches.",
+      "description": "Interface graphique des processus, performances, historique des applications, démarrage, utilisateurs, détails et services.",
+      "syntax": "taskmgr [/0 /startup]",
+      "parameters": [
+        {
+          "name": "/0 /startup",
+          "description": "Ouvre directement l'onglet Démarrage."
+        }
+      ],
+      "example": "taskmgr /0 /startup",
+      "expected_result": "Le Gestionnaire des tâches s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "taskmgr.exe"
+        ]
+      },
+      "aliases": [
+        "ctrl alt suppr",
+        "gestionnaire des tâches"
+      ],
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.resmon",
+      "name": "Moniteur de ressources",
+      "category": "processes",
+      "type": "gui",
+      "command": "resmon",
+      "short_description": "Ouvre le Moniteur de ressources (processeur, mémoire, disque, réseau en détail).",
+      "description": "Montre en temps réel quel processus utilise le disque, le réseau ou la mémoire ; permet aussi de trouver quel programme verrouille un fichier (onglet Processeur > Handles associés).",
+      "syntax": "resmon",
+      "parameters": [],
+      "example": "resmon",
+      "expected_result": "Le Moniteur de ressources s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "resmon.exe"
+        ]
+      },
+      "aliases": [
+        "fichier verrouillé",
+        "utilisation disque"
+      ],
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.query-process",
+      "name": "query process",
+      "category": "processes",
+      "type": "cmd",
+      "command": "query process *",
+      "short_description": "Liste les processus de toutes les sessions avec leur utilisateur.",
+      "description": "Affiche les processus par session et par utilisateur (utile avec plusieurs utilisateurs connectés).",
+      "syntax": "query process [* | processus | /id:n | nom_utilisateur | nom_session] [/server:serveur] [/system]",
+      "parameters": [
+        {
+          "name": "*",
+          "description": "Tous les processus."
+        },
+        {
+          "name": "/id:n",
+          "description": "Processus d'une session."
+        }
+      ],
+      "example": "query process *",
+      "expected_result": "UTILISATEUR / SESSION / ID / PID / IMAGE.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "notes": "query.exe n'est pas fourni avec l'édition Famille."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "users"
+      ],
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education"
+      ],
+      "requires": {
+        "executables": [
+          "query.exe"
+        ]
+      },
+      "tags": [
+        "processus"
+      ]
+    },
+    {
+      "id": "proc.query-user",
+      "name": "query user",
+      "category": "processes",
+      "type": "cmd",
+      "command": "query user",
+      "short_description": "Liste les utilisateurs connectés et leurs sessions.",
+      "description": "Affiche les sessions ouvertes : utilisateur, nom et ID de session, état, temps d'inactivité, heure de connexion.",
+      "syntax": "query user [nom | nom_session | id_session] [/server:serveur]",
+      "parameters": [
+        {
+          "name": "/server",
+          "description": "Ordinateur distant."
+        }
+      ],
+      "example": "query user",
+      "expected_result": "UTILISATEUR / SESSION / ID / ÉTAT / TEMPS INACT / TEMPS SESSION.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true,
+        "notes": "query.exe n'est pas fourni avec l'édition Famille."
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "users"
+      ],
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Education"
+      ],
+      "requires": {
+        "executables": [
+          "query.exe"
+        ]
+      },
+      "aliases": [
+        "quser",
+        "qui est connecté"
+      ],
+      "tags": [
+        "processus"
+      ]
+    }
+  ]
+}

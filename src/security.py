@@ -118,7 +118,7 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
     (_S, r"\b(restart|stop)-computer\b"),
     (_S, r"\blogoff\b"),
     (_S, r"\bsc(\.exe)?\s+(\\\\\S+\s+)?(stop|start|pause|continue|config|failure|create|sdset|privs)\b"),
-    (_S, r"\bnet(\.exe)?\s+(stop|start|pause|continue)\b"),
+    (_S, r"\bnet(\.exe)?\s+(stop|start|pause|continue)\s+\S"),  # « net start » seul = liste
     (_S, r"\bnet(\.exe)?\s+(user|localgroup|accounts|share)\b.*(\s/(add|active|expires|passwordreq|maxpwage|minpwlen)|=)"),
     (_S, r"\b(stop|restart|suspend|set)-service\b"),
     (_S, r"\b(stop-process|taskkill)\b"),
