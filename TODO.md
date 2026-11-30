@@ -6,7 +6,7 @@
 | 1 | Moteur (catalogue, détection, exécuteur QProcess, sécurité, logs) | ✅ Terminé (56 tests OK) |
 | 2 | Catalogue JSON (400+ commandes) | ✅ Terminé (638 commandes, 21 fichiers, 95 tests OK) |
 | 3 | Interface PySide6 complète | ✅ Terminé (main.py, ui/, 123 tests OK, lancement réel vérifié) |
-| 4 | Tests (catalogue, UI, commandes réelles en lecture seule) | ⏳ À faire |
+| 4 | Tests (catalogue, UI, commandes réelles en lecture seule) | ✅ Terminé (131 tests, couverture 81 %) — reste : `tests\run_admin_checks.bat` à lancer par l'utilisateur |
 | 5 | Build EXE, icône, README, scripts | ⏳ À faire |
 
 ## Notes pour l'étape 3 (interface)
