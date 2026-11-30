@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wcc-catalog.schema.json",
+  "title": "Catalogue Windows Command Center",
+  "type": "object",
+  "required": ["file_version", "commands"],
+  "additionalProperties": false,
+  "properties": {
+    "file_version": {"type": "integer", "minimum": 1},
+    "description": {"type": "string"},
+    "commands": {"type": "array", "items": {"$ref": "#/$defs/command"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "category": {
+      "enum": ["cmd", "powershell", "system", "hardware", "network", "disks", "files",
+               "processes", "services", "users", "registry", "security", "firewall",
+               "repair", "diagnostics", "drivers", "automation", "gui_tools",
+               "diskpart", "netsh", "wmi"]
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "type", "command", "short_description",
+                   "description", "syntax", "parameters", "example", "expected_result",
+                   "privilege", "compatibility", "risk", "risks"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+        "name": {"$ref": "#/$defs/text"},
+        "category": {"$ref": "#/$defs/category"},
+        "also_in": {"type": "array", "items": {"$ref": "#/$defs/category"}, "uniqueItems": true},
+        "type": {"enum": ["cmd", "powershell", "gui", "diskpart"]},
+        "command": {"$ref": "#/$defs/text"},
+        "needs_input": {"type": "boolean"},
+        "short_description": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "syntax": {"$ref": "#/$defs/text"},
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "description"],
+            "properties": {
+              "name": {"$ref": "#/$defs/text"},
+              "description": {"$ref": "#/$defs/text"}
+            }
+          }
+        },
+        "example": {"$ref": "#/$defs/text"},
+        "expected_result": {"$ref": "#/$defs/text"},
+        "privilege": {"enum": ["user", "admin"]},
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["windows10", "windows11"],
+          "properties": {
+            "windows10": {"type": "boolean"},
+            "windows11": {"type": "boolean"},
+            "min_build": {"type": "integer", "minimum": 0},
+            "notes": {"type": "string"}
+          }
+        },
+        "editions": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+        "optional_feature": {"type": "string"},
+        "environment": {"enum": ["windows", "winre"]},
+        "risk": {"enum": ["information", "standard", "sensitive", "destructive"]},
+        "risks": {"$ref": "#/$defs/text"},
+        "requires": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "executables": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+            "ps_modules": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+            "ps_commands": {"type": "array", "items": {"$ref": "#/$defs/text"}}
+          }
+        },
+        "aliases": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "tags": {"type": "array", "items": {"$ref": "#/$defs/text"}}
+      }
+    }
+  }
+}
