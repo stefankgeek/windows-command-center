@@ -56,6 +56,19 @@ def test_logs_fall_back_to_localappdata_when_app_folder_protected(readonly_dir, 
         subprocess.run(["icacls", str(app / "logs"), "/remove:d", getpass.getuser()], capture_output=True)
 
 
+def test_settings_write_fails_fast_on_protected_folder(readonly_dir):
+    """Enregistrer les paramètres dans un dossier protégé : erreur immédiate, jamais de blocage."""
+    from src.settings import write_json_atomic
+
+    def attempt():
+        try:
+            write_json_atomic(readonly_dir / "settings.json", {"a": 1})
+            return "écrit"
+        except OSError:
+            return "erreur"
+    assert call_with_timeout(attempt) == "erreur"
+
+
 def test_missing_protected_parent(readonly_dir):
     """Le dossier n'existe pas et ne peut pas être créé : réponse immédiate, pas d'exception."""
     assert call_with_timeout(paths._is_writable, readonly_dir / "logs") is False
