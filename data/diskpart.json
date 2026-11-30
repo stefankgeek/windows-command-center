@@ -1,0 +1,976 @@
+{
+  "file_version": 1,
+  "description": "DISKPART : partitionnement des disques (exécuté en script diskpart /s, droits administrateur).",
+  "commands": [
+    {
+      "id": "diskpart.list-disk",
+      "name": "list disk",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "list disk",
+      "short_description": "Liste les disques avec leur numéro, taille, espace libre et style (GPT).",
+      "description": "Affiche tous les disques reconnus : numéro (à utiliser avec select disk), état, taille, espace non alloué, astérisque dans la colonne GPT pour les disques GPT. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "list disk",
+      "parameters": [],
+      "example": "list disk",
+      "expected_result": "N° disque / Statut / Taille / Libre / Dyn / GPT",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks"
+      ],
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "aliases": [
+        "disques"
+      ],
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.list-volume",
+      "name": "list volume",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "list volume",
+      "short_description": "Liste tous les volumes (lettre, nom, système de fichiers, type, taille, état).",
+      "description": "Affiche les volumes de tous les disques, y compris les partitions système EFI et de récupération sans lettre. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "list volume",
+      "parameters": [],
+      "example": "list volume",
+      "expected_result": "N° volume / Ltr / Nom / Fs / Type / Taille / Statut / Info",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "disks"
+      ],
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "aliases": [
+        "volumes"
+      ],
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.list-partition",
+      "name": "list partition",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nlist partition",
+      "short_description": "Liste les partitions d'un disque.",
+      "description": "Sélectionne le disque puis affiche ses partitions (numéro, type, taille, décalage). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nlist partition",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Numéro du disque (list disk)."
+        }
+      ],
+      "example": "select disk <N>\nlist partition",
+      "expected_result": "N° partition / Type / Taille / Décalage",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.detail-disk",
+      "name": "detail disk",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\ndetail disk",
+      "short_description": "Affiche le détail d'un disque (modèle, type de bus, volumes).",
+      "description": "Montre le modèle, l'identifiant, le type (SATA, NVMe, USB), l'état en lecture seule, le disque de démarrage et ses volumes. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\ndetail disk",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Numéro du disque."
+        }
+      ],
+      "example": "select disk <N>\ndetail disk",
+      "expected_result": "Modèle, ID du disque, Type, Volumes...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.detail-volume",
+      "name": "detail volume",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select volume <N>\ndetail volume",
+      "short_description": "Affiche le détail d'un volume (disques sous-jacents, attributs).",
+      "description": "Montre les disques qui portent le volume, s'il est en lecture seule, caché, sans lettre par défaut... Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select volume n\ndetail volume",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Numéro ou lettre du volume."
+        }
+      ],
+      "example": "select volume <N>\ndetail volume",
+      "expected_result": "Disque, Lecture seule, Masqué...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.detail-partition",
+      "name": "detail partition",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nselect partition <P>\ndetail partition",
+      "short_description": "Affiche le détail d'une partition (type GUID, attributs, volume).",
+      "description": "Montre le type de partition, son identifiant, ses attributs (requis, masquée) et le volume associé. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nselect partition p\ndetail partition",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Disque."
+        },
+        {
+          "name": "p",
+          "description": "Partition."
+        }
+      ],
+      "example": "select disk <N>\nselect partition <P>\ndetail partition",
+      "expected_result": "Type, Masquée, Requis, Attrib...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.attributes-disk",
+      "name": "attributes disk",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nattributes disk",
+      "short_description": "Affiche les attributs d'un disque (lecture seule, etc.).",
+      "description": "Indique si le disque est en lecture seule (en cours ou de façon permanente). « attributes disk clear readonly » enlève la protection. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nattributes disk [set | clear] [readonly]",
+      "parameters": [
+        {
+          "name": "set / clear readonly",
+          "description": "Active / retire la lecture seule."
+        }
+      ],
+      "example": "select disk <N>\nattributes disk",
+      "expected_result": "Lecture seule actuelle : Non...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "aliases": [
+        "lecture seule"
+      ],
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.clear-readonly",
+      "name": "attributes disk clear readonly",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nattributes disk clear readonly",
+      "short_description": "Retire la protection en écriture d'un disque (clé USB, disque en lecture seule).",
+      "description": "Supprime l'attribut lecture seule logiciel d'un disque. Sans effet sur une protection matérielle (interrupteur de carte SD). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nattributes disk clear readonly",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Disque à déprotéger."
+        }
+      ],
+      "example": "select disk <N>\nattributes disk clear readonly",
+      "expected_result": "Attributs du disque effacés.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Le disque devient modifiable : s'il était protégé volontairement, ses données ne le sont plus.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "aliases": [
+        "protégé en écriture"
+      ],
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.assign-letter",
+      "name": "assign letter",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select volume <N>\nassign letter=<lettre>",
+      "short_description": "Attribue une lettre à un volume.",
+      "description": "Donne une lettre de lecteur à un volume (par exemple une partition sans lettre ou un disque USB non visible). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select volume n\nassign [letter=l | mount=chemin] [noerr]",
+      "parameters": [
+        {
+          "name": "letter",
+          "description": "Lettre libre."
+        },
+        {
+          "name": "mount",
+          "description": "Dossier de montage NTFS vide."
+        }
+      ],
+      "example": "select volume <N>\nassign letter=<lettre>",
+      "expected_result": "DiskPart a correctement assigné la lettre de lecteur.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Changer la lettre d'un volume utilisé par des programmes peut les empêcher de fonctionner. Ne modifiez jamais C:.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.remove-letter",
+      "name": "remove letter",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select volume <N>\nremove letter=<lettre>",
+      "short_description": "Retire la lettre d'un volume (le masque dans l'Explorateur).",
+      "description": "Supprime la lettre de lecteur ; les données restent intactes mais ne sont plus accessibles par cette lettre. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select volume n\nremove [letter=l | mount=chemin | all] [dismount]",
+      "parameters": [
+        {
+          "name": "letter",
+          "description": "Lettre à retirer."
+        }
+      ],
+      "example": "select volume <N>\nremove letter=<lettre>",
+      "expected_result": "DiskPart a correctement supprimé la lettre de lecteur.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Les programmes utilisant cette lettre ne trouvent plus leurs fichiers.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.active",
+      "name": "active",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nselect partition <P>\nactive",
+      "short_description": "Marque une partition comme active (démarrage BIOS/MBR).",
+      "description": "Indique au BIOS la partition de démarrage d'un disque MBR. Sans objet pour les disques GPT/UEFI. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nselect partition p\nactive",
+      "parameters": [
+        {
+          "name": "p",
+          "description": "Partition système."
+        }
+      ],
+      "example": "select disk <N>\nselect partition <P>\nactive",
+      "expected_result": "DiskPart a marqué la partition active.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Une mauvaise partition active empêche le démarrage (MBR).",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.online-disk",
+      "name": "online disk",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nonline disk",
+      "short_description": "Met en ligne un disque hors connexion.",
+      "description": "Rend disponible un disque marqué « Hors ligne » (souvent un second disque ou un disque de signature en conflit). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nonline disk",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Disque hors ligne."
+        }
+      ],
+      "example": "select disk <N>\nonline disk",
+      "expected_result": "DiskPart a mis en ligne le disque sélectionné.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Mettre en ligne un disque utilisé par une autre machine (SAN, cluster) peut corrompre ses données.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.offline-disk",
+      "name": "offline disk",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\noffline disk",
+      "short_description": "Met un disque hors ligne.",
+      "description": "Rend un disque indisponible pour Windows (ses volumes disparaissent) sans toucher aux données. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\noffline disk",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Disque."
+        }
+      ],
+      "example": "select disk <N>\noffline disk",
+      "expected_result": "DiskPart a mis hors connexion le disque sélectionné.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Ne jamais mettre hors ligne le disque système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.create-partition",
+      "name": "create partition primary",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\ncreate partition primary\nformat fs=ntfs quick label=\"<nom>\"\nassign",
+      "short_description": "Crée une partition dans l'espace non alloué, la formate et lui donne une lettre.",
+      "description": "Crée une partition principale occupant tout l'espace libre (ou size= en Mo), la formate en NTFS rapidement et lui attribue une lettre. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "create partition primary [size=n] [offset=n] [align=n]\nformat fs=ntfs quick label=\"nom\"\nassign",
+      "parameters": [
+        {
+          "name": "size",
+          "description": "Taille en Mo (tout l'espace libre si absent)."
+        },
+        {
+          "name": "fs",
+          "description": "ntfs, fat32, exfat."
+        },
+        {
+          "name": "label",
+          "description": "Nom du volume."
+        }
+      ],
+      "example": "select disk <N>\ncreate partition primary\nformat fs=ntfs quick label=\"<nom>\"\nassign",
+      "expected_result": "DiskPart a réussi à créer la partition / à formater le volume / à assigner la lettre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Efface définitivement les données de la cible. Vérifiez le numéro avec « list disk » et « detail disk » juste avant.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.extend",
+      "name": "extend",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select volume <N>\nextend",
+      "short_description": "Étend un volume dans l'espace non alloué contigu.",
+      "description": "Agrandit le volume sélectionné avec l'espace libre situé immédiatement après lui sur le même disque (size= en Mo pour limiter). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select volume n\nextend [size=n] [disk=n] [noerr]",
+      "parameters": [
+        {
+          "name": "size",
+          "description": "Mo à ajouter."
+        }
+      ],
+      "example": "select volume <N>\nextend",
+      "expected_result": "DiskPart a correctement étendu le volume.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Une coupure pendant l'opération peut endommager le volume : sauvegardez avant.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.shrink-query",
+      "name": "shrink querymax",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select volume <N>\nshrink querymax",
+      "short_description": "Indique de combien un volume peut être réduit.",
+      "description": "Calcule l'espace maximal récupérable sur un volume (limité par les fichiers non déplaçables). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select volume n\nshrink querymax",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Volume."
+        }
+      ],
+      "example": "select volume <N>\nshrink querymax",
+      "expected_result": "Le nombre maximal d'octets récupérables est : xx Go",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.shrink",
+      "name": "shrink",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select volume <N>\nshrink desired=<Mo>",
+      "short_description": "Réduit un volume pour libérer de l'espace non alloué.",
+      "description": "Diminue la taille du volume de la quantité indiquée (en Mo) ; l'espace libéré devient non alloué. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select volume n\nshrink [desired=n] [minimum=n] [nowait] [noerr]",
+      "parameters": [
+        {
+          "name": "desired",
+          "description": "Mo à libérer."
+        },
+        {
+          "name": "minimum",
+          "description": "Minimum acceptable."
+        }
+      ],
+      "example": "select volume <N>\nshrink desired=<Mo>",
+      "expected_result": "DiskPart a réduit le volume de : xx Mo",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Sauvegardez avant toute modification de partition.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.delete-partition",
+      "name": "delete partition",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nselect partition <P>\ndelete partition",
+      "short_description": "Supprime une partition.",
+      "description": "Supprime la partition sélectionnée et toutes ses données. « override » permet de supprimer une partition protégée (récupération, OEM). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select partition p\ndelete partition [noerr] [override]",
+      "parameters": [
+        {
+          "name": "override",
+          "description": "Supprime aussi les partitions protégées."
+        }
+      ],
+      "example": "select disk <N>\nselect partition <P>\ndelete partition",
+      "expected_result": "DiskPart a supprimé la partition sélectionnée.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Efface définitivement les données de la cible. Vérifiez le numéro avec « list disk » et « detail disk » juste avant.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.delete-volume",
+      "name": "delete volume",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select volume <N>\ndelete volume",
+      "short_description": "Supprime un volume.",
+      "description": "Supprime le volume sélectionné et toutes ses données. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select volume n\ndelete volume [noerr]",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Volume à supprimer."
+        }
+      ],
+      "example": "select volume <N>\ndelete volume",
+      "expected_result": "DiskPart a correctement supprimé le volume.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Efface définitivement les données de la cible. Vérifiez le numéro avec « list disk » et « detail disk » juste avant.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.clean",
+      "name": "clean",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nclean",
+      "short_description": "Efface toutes les partitions d'un disque (disque vierge non initialisé).",
+      "description": "Supprime la table des partitions : toutes les partitions et volumes du disque disparaissent. Les données restent techniquement récupérables par des outils spécialisés. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nclean",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Disque à vider."
+        }
+      ],
+      "example": "select disk <N>\nclean",
+      "expected_result": "DiskPart a réussi à nettoyer le disque.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Efface définitivement les données de la cible. Vérifiez le numéro avec « list disk » et « detail disk » juste avant.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "aliases": [
+        "effacer disque",
+        "réinitialiser clé usb"
+      ],
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.clean-all",
+      "name": "clean all",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nclean all",
+      "short_description": "Efface entièrement un disque en écrivant des zéros sur chaque secteur.",
+      "description": "Comme clean, puis remplit tout le disque de zéros : les données ne sont plus récupérables. Très long (plusieurs heures). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nclean all",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Disque à effacer."
+        }
+      ],
+      "example": "select disk <N>\nclean all",
+      "expected_result": "DiskPart a réussi à nettoyer le disque.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Efface définitivement les données de la cible. Vérifiez le numéro avec « list disk » et « detail disk » juste avant. Opération irréversible et très longue.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "aliases": [
+        "effacement sécurisé"
+      ],
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.convert-gpt",
+      "name": "convert gpt",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nconvert gpt",
+      "short_description": "Convertit un disque vide de MBR en GPT.",
+      "description": "Change le style de partition d'un disque VIDE (après clean). Pour un disque système avec données, utilisez plutôt mbr2gpt. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nconvert gpt [noerr]",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Disque vide."
+        }
+      ],
+      "example": "select disk <N>\nconvert gpt",
+      "expected_result": "DiskPart a converti le disque au format GPT.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Le disque doit être vide : la commande échoue sinon ; ne la précédez d'un clean que sur le bon disque.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.convert-mbr",
+      "name": "convert mbr",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nconvert mbr",
+      "short_description": "Convertit un disque vide de GPT en MBR.",
+      "description": "Change le style de partition d'un disque VIDE vers MBR (limité à 2 To et 4 partitions principales). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n\nconvert mbr [noerr]",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Disque vide."
+        }
+      ],
+      "example": "select disk <N>\nconvert mbr",
+      "expected_result": "DiskPart a converti le disque au format MBR.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Le disque doit être vide.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.usb-format",
+      "name": "Préparer une clé USB",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select disk <N>\nclean\ncreate partition primary\nformat fs=fat32 quick label=\"USB\"\nactive\nassign",
+      "short_description": "Efface et prépare une clé USB (FAT32, partition active, lettre).",
+      "description": "Script complet : vide la clé, crée une partition, la formate en FAT32, la rend active (démarrage BIOS) et lui attribue une lettre. FAT32 limite la taille des fichiers à 4 Go (utilisez fs=exfat ou ntfs sinon). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select disk n / clean / create partition primary / format / active / assign",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Numéro de la CLÉ USB (vérifiez la taille !)."
+        }
+      ],
+      "example": "select disk <N>\nclean\ncreate partition primary\nformat fs=fat32 quick label=\"USB\"\nactive\nassign",
+      "expected_result": "Messages de réussite pour chaque étape.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Efface définitivement les données de la cible. Vérifiez le numéro avec « list disk » et « detail disk » juste avant.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "aliases": [
+        "clé bootable",
+        "formater clé"
+      ],
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.rescan",
+      "name": "rescan",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "rescan",
+      "short_description": "Recherche les nouveaux disques connectés.",
+      "description": "Force Windows à détecter les disques ajoutés ou modifiés (équivalent de « Analyser les disques de nouveau »). Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "rescan",
+      "parameters": [],
+      "example": "rescan",
+      "expected_result": "DiskPart a fini d'analyser votre configuration.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.filesystems",
+      "name": "filesystems",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "select volume <N>\nfilesystems",
+      "short_description": "Affiche le système de fichiers d'un volume et ceux possibles pour un formatage.",
+      "description": "Montre le système de fichiers actuel et les tailles d'unité d'allocation prises en charge. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "select volume n\nfilesystems",
+      "parameters": [
+        {
+          "name": "n",
+          "description": "Volume."
+        }
+      ],
+      "example": "select volume <N>\nfilesystems",
+      "expected_result": "Système de fichiers actuel / Systèmes de fichiers pris en charge pour le formatage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    },
+    {
+      "id": "diskpart.list-vdisk",
+      "name": "list vdisk",
+      "category": "diskpart",
+      "type": "diskpart",
+      "command": "list vdisk",
+      "short_description": "Liste les disques virtuels (VHD/VHDX) attachés.",
+      "description": "Affiche les disques virtuels connus de DISKPART avec leur état et leur chemin. Exécuté comme script DISKPART (diskpart /s). Droits administrateur requis. Chaque script commence par sélectionner sa cible : remplacez les <...> par les numéros relevés avec « list disk » / « list volume ».",
+      "syntax": "list vdisk",
+      "parameters": [],
+      "example": "list vdisk",
+      "expected_result": "N° VDisk / Disque / État / Type / Fichier (vide si aucun).",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "diskpart.exe"
+        ]
+      },
+      "tags": [
+        "diskpart",
+        "disques"
+      ]
+    }
+  ]
+}

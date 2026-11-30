@@ -1,0 +1,1536 @@
+{
+  "file_version": 1,
+  "description": "Disques et partitions : vérification, réparation, optimisation, espace, volumes (CMD, fsutil, PowerShell Storage).",
+  "commands": [
+    {
+      "id": "disk.vol",
+      "name": "vol",
+      "category": "disks",
+      "type": "cmd",
+      "command": "vol C:",
+      "short_description": "Affiche le nom et le numéro de série d'un volume.",
+      "description": "Affiche le nom (étiquette) et le numéro de série du volume indiqué.",
+      "syntax": "vol [lecteur:]",
+      "parameters": [
+        {
+          "name": "lecteur:",
+          "description": "Lettre du volume."
+        }
+      ],
+      "example": "vol C:",
+      "expected_result": "Le volume dans le lecteur C n'a pas de nom. Le numéro de série du volume est XXXX-XXXX",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "cmd"
+      ],
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.label",
+      "name": "label",
+      "category": "disks",
+      "type": "cmd",
+      "command": "label <lecteur:> <nouveau nom>",
+      "short_description": "Change le nom (étiquette) d'un volume.",
+      "description": "Crée, modifie ou supprime l'étiquette d'un volume. Sans nom, propose de saisir l'étiquette (non disponible dans le terminal intégré).",
+      "syntax": "label [lecteur:][étiquette]\nlabel /mp [volume] [étiquette]",
+      "parameters": [
+        {
+          "name": "lecteur:",
+          "description": "Volume ciblé."
+        },
+        {
+          "name": "étiquette",
+          "description": "Nouveau nom (32 caractères max en NTFS)."
+        }
+      ],
+      "example": "label D: Données",
+      "expected_result": "Aucun message en cas de succès.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "label.exe"
+        ]
+      },
+      "aliases": [
+        "renommer disque"
+      ],
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.chkdsk-scan",
+      "name": "chkdsk (lecture seule)",
+      "category": "disks",
+      "type": "cmd",
+      "command": "chkdsk C:",
+      "short_description": "Vérifie l'état du système de fichiers d'un volume sans rien corriger.",
+      "description": "Analyse le volume en lecture seule et indique s'il contient des erreurs. Aucune réparation n'est faite sans /f ou /r.",
+      "syntax": "chkdsk [volume[[chemin]fichier]] [/f] [/v] [/r] [/x] [/i] [/c] [/l[:taille]] [/b] [/scan] [/spotfix] [/offlinescanandfix] [/perf]",
+      "parameters": [
+        {
+          "name": "volume",
+          "description": "Lettre du lecteur (C:)."
+        },
+        {
+          "name": "/scan",
+          "description": "Analyse en ligne NTFS (sans démontage)."
+        },
+        {
+          "name": "/v",
+          "description": "Affiche chaque fichier vérifié."
+        },
+        {
+          "name": "/i",
+          "description": "Vérification moins poussée des index (NTFS)."
+        },
+        {
+          "name": "/c",
+          "description": "Ignore les cycles dans l'arborescence (NTFS)."
+        }
+      ],
+      "example": "chkdsk D:",
+      "expected_result": "Rapport d'analyse : « Windows a analysé le système de fichiers et n'a trouvé aucun problème ».",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "repair",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "chkdsk.exe"
+        ]
+      },
+      "aliases": [
+        "vérifier disque",
+        "check disk"
+      ],
+      "tags": [
+        "disques",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "disk.chkdsk-scan-online",
+      "name": "chkdsk /scan",
+      "category": "disks",
+      "type": "cmd",
+      "command": "chkdsk C: /scan",
+      "short_description": "Analyse en ligne d'un volume NTFS (sans redémarrage).",
+      "description": "Analyse approfondie du volume pendant qu'il est utilisé ; les corrections éventuelles sont mises en file d'attente pour /spotfix.",
+      "syntax": "chkdsk volume /scan [/forceofflinefix] [/perf]",
+      "parameters": [
+        {
+          "name": "/scan",
+          "description": "Analyse en ligne."
+        },
+        {
+          "name": "/perf",
+          "description": "Utilise plus de ressources pour aller plus vite."
+        },
+        {
+          "name": "/forceofflinefix",
+          "description": "Réserve les réparations pour une correction hors ligne."
+        }
+      ],
+      "example": "chkdsk C: /scan /perf",
+      "expected_result": "Étapes d'analyse et résultat.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "repair",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "chkdsk.exe"
+        ]
+      },
+      "tags": [
+        "disques",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "disk.chkdsk-f",
+      "name": "chkdsk /f",
+      "category": "disks",
+      "type": "cmd",
+      "command": "chkdsk <lecteur:> /f",
+      "short_description": "Corrige les erreurs du système de fichiers d'un volume.",
+      "description": "Analyse et répare les erreurs logiques. Sur le disque système (C:), la vérification est programmée au prochain redémarrage (la question O/N reçoit « non » dans le terminal intégré : utilisez une vraie console pour C:).",
+      "syntax": "chkdsk volume /f [/x]",
+      "parameters": [
+        {
+          "name": "/f",
+          "description": "Corrige les erreurs."
+        },
+        {
+          "name": "/x",
+          "description": "Force le démontage du volume (implique /f)."
+        }
+      ],
+      "example": "chkdsk D: /f /x",
+      "expected_result": "Rapport de vérification et de correction.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Le volume est démonté pendant l'opération : fermez les fichiers ouverts. Sur un disque très endommagé, des fichiers peuvent être déplacés dans found.000.",
+      "also_in": [
+        "repair"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "chkdsk.exe"
+        ]
+      },
+      "aliases": [
+        "réparer disque"
+      ],
+      "tags": [
+        "disques",
+        "réparation"
+      ]
+    },
+    {
+      "id": "disk.chkdsk-r",
+      "name": "chkdsk /r",
+      "category": "disks",
+      "type": "cmd",
+      "command": "chkdsk <lecteur:> /r",
+      "short_description": "Recherche les secteurs défectueux et récupère les données lisibles.",
+      "description": "Inclut /f et parcourt toute la surface du disque pour repérer les secteurs défectueux. Peut durer plusieurs heures sur un gros disque dur.",
+      "syntax": "chkdsk volume /r [/x]",
+      "parameters": [
+        {
+          "name": "/r",
+          "description": "Recherche des secteurs défectueux (implique /f)."
+        },
+        {
+          "name": "/x",
+          "description": "Force le démontage."
+        }
+      ],
+      "example": "chkdsk D: /r",
+      "expected_result": "Rapport incluant les secteurs défectueux.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Très long ; ne pas interrompre. Sur un disque en fin de vie, sauvegardez vos données AVANT de lancer /r.",
+      "also_in": [
+        "repair"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "chkdsk.exe"
+        ]
+      },
+      "aliases": [
+        "secteurs défectueux"
+      ],
+      "tags": [
+        "disques",
+        "réparation"
+      ]
+    },
+    {
+      "id": "disk.chkntfs",
+      "name": "chkntfs",
+      "category": "disks",
+      "type": "cmd",
+      "command": "chkntfs C:",
+      "short_description": "Indique si une vérification de disque est programmée au démarrage.",
+      "description": "Affiche si le volume est marqué « sale » (vérification automatique au prochain démarrage). /x exclut un volume, /d rétablit le comportement par défaut.",
+      "syntax": "chkntfs volume [...]\nchkntfs /d\nchkntfs /t[:durée]\nchkntfs /x volume\nchkntfs /c volume",
+      "parameters": [
+        {
+          "name": "/d",
+          "description": "Comportement par défaut."
+        },
+        {
+          "name": "/t",
+          "description": "Délai du compte à rebours de chkdsk au démarrage."
+        },
+        {
+          "name": "/x",
+          "description": "Exclut un volume."
+        },
+        {
+          "name": "/c",
+          "description": "Programme une vérification."
+        }
+      ],
+      "example": "chkntfs C:",
+      "expected_result": "Le type du système de fichiers est NTFS. C: n'est pas défectueux.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "chkntfs.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.fsutil-dirty",
+      "name": "fsutil dirty query",
+      "category": "disks",
+      "type": "cmd",
+      "command": "fsutil dirty query C:",
+      "short_description": "Indique si un volume est marqué comme défectueux (« dirty »).",
+      "description": "Un volume « dirty » sera vérifié par chkdsk au prochain démarrage.",
+      "syntax": "fsutil dirty {query | set} volume",
+      "parameters": [
+        {
+          "name": "query",
+          "description": "Interroge l'état."
+        },
+        {
+          "name": "set",
+          "description": "Marque le volume (administrateur)."
+        }
+      ],
+      "example": "fsutil dirty query C:",
+      "expected_result": "Le volume - C: n'est PAS défectueux",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "fsutil.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.fsutil-drives",
+      "name": "fsutil fsinfo drives",
+      "category": "disks",
+      "type": "cmd",
+      "command": "fsutil fsinfo drives",
+      "short_description": "Liste toutes les lettres de lecteur.",
+      "description": "Affiche les lecteurs présents (disques, lecteurs réseau, USB).",
+      "syntax": "fsutil fsinfo drives",
+      "parameters": [],
+      "example": "fsutil fsinfo drives",
+      "expected_result": "Lecteurs : C:\\ D:\\ E:\\",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "requires": {
+        "executables": [
+          "fsutil.exe"
+        ]
+      },
+      "aliases": [
+        "lecteurs"
+      ],
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.fsutil-volumeinfo",
+      "name": "fsutil fsinfo volumeinfo",
+      "category": "disks",
+      "type": "cmd",
+      "command": "fsutil fsinfo volumeinfo C:",
+      "short_description": "Affiche le système de fichiers et les capacités d'un volume.",
+      "description": "Nom, numéro de série, système de fichiers (NTFS, FAT32, exFAT, ReFS) et fonctions prises en charge (compression, chiffrement, quotas...).",
+      "syntax": "fsutil fsinfo volumeinfo lecteur:",
+      "parameters": [],
+      "example": "fsutil fsinfo volumeinfo D:",
+      "expected_result": "Nom du volume, Système de fichiers : NTFS...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "fsutil.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.fsutil-ntfsinfo",
+      "name": "fsutil fsinfo ntfsinfo",
+      "category": "disks",
+      "type": "cmd",
+      "command": "fsutil fsinfo ntfsinfo C:",
+      "short_description": "Affiche les informations NTFS d'un volume (taille de cluster, MFT...).",
+      "description": "Taille des secteurs et clusters, taille de la MFT, nombre total de clusters, version NTFS.",
+      "syntax": "fsutil fsinfo ntfsinfo lecteur:",
+      "parameters": [],
+      "example": "fsutil fsinfo ntfsinfo C:",
+      "expected_result": "Octets par cluster : 4096...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "fsutil.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.fsutil-sectorinfo",
+      "name": "fsutil fsinfo sectorinfo",
+      "category": "disks",
+      "type": "cmd",
+      "command": "fsutil fsinfo sectorinfo C:",
+      "short_description": "Indique si le disque est un SSD (TRIM) et la taille physique des secteurs.",
+      "description": "Affiche la taille des secteurs logiques et physiques, l'alignement et si le disque prend en charge TRIM (SSD).",
+      "syntax": "fsutil fsinfo sectorinfo lecteur:",
+      "parameters": [],
+      "example": "fsutil fsinfo sectorinfo C:",
+      "expected_result": "Trim pris en charge, Device is SSD...",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "fsutil.exe"
+        ]
+      },
+      "aliases": [
+        "ssd"
+      ],
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.fsutil-trim",
+      "name": "fsutil behavior query DisableDeleteNotify",
+      "category": "disks",
+      "type": "cmd",
+      "command": "fsutil behavior query DisableDeleteNotify",
+      "short_description": "Vérifie que la commande TRIM est activée pour les SSD.",
+      "description": "DisableDeleteNotify = 0 signifie que TRIM est activé (recommandé pour les SSD).",
+      "syntax": "fsutil behavior query DisableDeleteNotify",
+      "parameters": [],
+      "example": "fsutil behavior query DisableDeleteNotify",
+      "expected_result": "NTFS DisableDeleteNotify = 0 (Désactivé)",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "fsutil.exe"
+        ]
+      },
+      "aliases": [
+        "trim",
+        "ssd"
+      ],
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.fsutil-createnew",
+      "name": "fsutil file createnew",
+      "category": "disks",
+      "type": "cmd",
+      "command": "fsutil file createnew \"<fichier>\" <taille en octets>",
+      "short_description": "Crée un fichier vide de la taille indiquée (tests).",
+      "description": "Crée instantanément un fichier rempli de zéros de la taille donnée, utile pour tester un transfert ou l'espace disque.",
+      "syntax": "fsutil file createnew fichier taille",
+      "parameters": [
+        {
+          "name": "taille",
+          "description": "Taille en octets (1073741824 = 1 Go)."
+        }
+      ],
+      "example": "fsutil file createnew C:\\Temp\\test-1Go.bin 1073741824",
+      "expected_result": "Le fichier ... est créé",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Occupe de l'espace disque ; supprimez le fichier après le test.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "fsutil.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.defrag-analyze",
+      "name": "defrag /a",
+      "category": "disks",
+      "type": "cmd",
+      "command": "defrag C: /a /v",
+      "short_description": "Analyse la fragmentation d'un volume.",
+      "description": "Indique le taux de fragmentation et si une optimisation est recommandée. Sur un SSD, Windows effectue un TRIM au lieu d'une défragmentation.",
+      "syntax": "defrag volume [/a] [/o] [/l] [/x] [/k] [/v] [/u] [/h] [/m]",
+      "parameters": [
+        {
+          "name": "/a",
+          "description": "Analyse seulement."
+        },
+        {
+          "name": "/o",
+          "description": "Optimisation adaptée au type de média (défragmentation ou TRIM)."
+        },
+        {
+          "name": "/l",
+          "description": "TRIM (SSD)."
+        },
+        {
+          "name": "/x",
+          "description": "Consolidation de l'espace libre."
+        },
+        {
+          "name": "/u",
+          "description": "Progression."
+        },
+        {
+          "name": "/v",
+          "description": "Détails."
+        },
+        {
+          "name": "/h",
+          "description": "Priorité normale."
+        }
+      ],
+      "example": "defrag C: /a /v",
+      "expected_result": "Rapport d'analyse et recommandation.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "L'analyse est sans danger ; l'optimisation (/o) sollicite le disque pendant un moment.",
+      "requires": {
+        "executables": [
+          "defrag.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.defrag-optimize",
+      "name": "defrag /o",
+      "category": "disks",
+      "type": "cmd",
+      "command": "defrag <lecteur:> /o /u /v",
+      "short_description": "Optimise un volume (défragmentation sur HDD, TRIM sur SSD).",
+      "description": "Lance l'optimisation adaptée : défragmentation pour un disque dur, TRIM pour un SSD.",
+      "syntax": "defrag volume /o [/u] [/v]",
+      "parameters": [
+        {
+          "name": "/o",
+          "description": "Optimisation adaptée."
+        },
+        {
+          "name": "/u",
+          "description": "Progression."
+        },
+        {
+          "name": "/v",
+          "description": "Détails."
+        }
+      ],
+      "example": "defrag D: /o /u /v",
+      "expected_result": "Progression puis rapport.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Peut durer longtemps sur un disque dur ; ne pas éteindre le PC pendant l'opération.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "defrag.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.cleanmgr",
+      "name": "cleanmgr",
+      "category": "disks",
+      "type": "gui",
+      "command": "cleanmgr",
+      "short_description": "Ouvre le Nettoyage de disque.",
+      "description": "Outil de suppression des fichiers temporaires, de la Corbeille, des anciennes mises à jour (bouton « Nettoyer les fichiers système »).",
+      "syntax": "cleanmgr [/d lecteur] [/sageset:n] [/sagerun:n] [/verylowdisk] [/lowdisk]",
+      "parameters": [
+        {
+          "name": "/d",
+          "description": "Lecteur à nettoyer."
+        },
+        {
+          "name": "/sageset:n",
+          "description": "Mémorise une sélection."
+        },
+        {
+          "name": "/sagerun:n",
+          "description": "Exécute la sélection mémorisée."
+        }
+      ],
+      "example": "cleanmgr /d C:",
+      "expected_result": "La fenêtre Nettoyage de disque s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les éléments cochés sont supprimés définitivement (Corbeille, anciennes installations de Windows...).",
+      "also_in": [
+        "gui_tools",
+        "repair"
+      ],
+      "requires": {
+        "executables": [
+          "cleanmgr.exe"
+        ]
+      },
+      "aliases": [
+        "nettoyage",
+        "libérer de l'espace"
+      ],
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.mountvol",
+      "name": "mountvol",
+      "category": "disks",
+      "type": "cmd",
+      "command": "mountvol",
+      "short_description": "Liste les volumes et leurs points de montage.",
+      "description": "Affiche les noms GUID des volumes (\\\\?\\Volume{...}) et leurs lettres ou dossiers de montage, y compris les volumes sans lettre.",
+      "syntax": "mountvol [lecteur:]chemin nom_volume\nmountvol [lecteur:]chemin /d | /l | /p\nmountvol /r | /n | /e\nmountvol lecteur: /s",
+      "parameters": [
+        {
+          "name": "/l",
+          "description": "Nom du volume monté à un emplacement."
+        },
+        {
+          "name": "/d",
+          "description": "Retire le point de montage."
+        },
+        {
+          "name": "/p",
+          "description": "Retire le point et met le volume hors ligne."
+        },
+        {
+          "name": "/s",
+          "description": "Monte la partition système EFI (administrateur)."
+        }
+      ],
+      "example": "mountvol",
+      "expected_result": "Aide puis liste des volumes avec leurs points de montage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "mountvol.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.subst",
+      "name": "subst",
+      "category": "disks",
+      "type": "cmd",
+      "command": "subst",
+      "short_description": "Liste les lecteurs virtuels associés à des dossiers.",
+      "description": "subst associe une lettre de lecteur à un dossier (ex. subst X: C:\\Projets). Sans paramètre, liste les associations actives.",
+      "syntax": "subst [lecteur1: [lecteur2:]chemin]\nsubst lecteur1: /d",
+      "parameters": [
+        {
+          "name": "lecteur1:",
+          "description": "Lettre virtuelle."
+        },
+        {
+          "name": "chemin",
+          "description": "Dossier associé."
+        },
+        {
+          "name": "/d",
+          "description": "Supprime le lecteur virtuel."
+        }
+      ],
+      "example": "subst X: \"%USERPROFILE%\\Documents\"",
+      "expected_result": "Liste « X:\\: => C:\\... » (vide si aucune).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "requires": {
+        "executables": [
+          "subst.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.format",
+      "name": "format",
+      "category": "disks",
+      "type": "cmd",
+      "command": "format <lecteur:> /fs:NTFS /v:<nom> /q",
+      "short_description": "Formate un volume (efface tout son contenu).",
+      "description": "Crée un nouveau système de fichiers sur le volume. /q effectue un formatage rapide. Les données ne sont plus accessibles. La confirmation O/N et la saisie de l'étiquette actuelle ne fonctionnent pas dans le terminal intégré : utilisez une console administrateur.",
+      "syntax": "format volume [/fs:système] [/v:étiquette] [/q] [/a:taille] [/c] [/x] [/p:passes]",
+      "parameters": [
+        {
+          "name": "/fs:",
+          "description": "NTFS, FAT32, exFAT, ReFS (selon édition)."
+        },
+        {
+          "name": "/v:",
+          "description": "Nom du volume."
+        },
+        {
+          "name": "/q",
+          "description": "Formatage rapide."
+        },
+        {
+          "name": "/a:",
+          "description": "Taille d'unité d'allocation."
+        },
+        {
+          "name": "/x",
+          "description": "Force le démontage."
+        },
+        {
+          "name": "/p:n",
+          "description": "Écrit des zéros n fois (effacement sûr)."
+        }
+      ],
+      "example": "format E: /fs:exFAT /v:CLE /q",
+      "expected_result": "Formatage... terminé.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Toutes les données du disque ou de la partition ciblée sont effacées définitivement. Vérifiez trois fois le numéro et ayez une sauvegarde.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "format.com"
+        ]
+      },
+      "aliases": [
+        "formater"
+      ],
+      "tags": [
+        "disques",
+        "suppression"
+      ]
+    },
+    {
+      "id": "disk.convert",
+      "name": "convert",
+      "category": "disks",
+      "type": "cmd",
+      "command": "convert <lecteur:> /fs:ntfs",
+      "short_description": "Convertit un volume FAT/FAT32 en NTFS sans perte de données.",
+      "description": "Conversion en place vers NTFS (aller simple : pas de retour arrière possible sans formatage).",
+      "syntax": "convert volume /fs:ntfs [/v] [/cvtarea:fichier] [/nosecurity] [/x]",
+      "parameters": [
+        {
+          "name": "/fs:ntfs",
+          "description": "Système cible."
+        },
+        {
+          "name": "/x",
+          "description": "Force le démontage."
+        },
+        {
+          "name": "/nosecurity",
+          "description": "Accès à tous."
+        }
+      ],
+      "example": "convert E: /fs:ntfs",
+      "expected_result": "Conversion terminée.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Irréversible. Une coupure pendant la conversion peut rendre le volume illisible : sauvegardez avant.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "convert.exe"
+        ]
+      },
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.vssadmin-list",
+      "name": "vssadmin list shadows",
+      "category": "disks",
+      "type": "cmd",
+      "command": "vssadmin list shadows",
+      "short_description": "Liste les clichés instantanés (points de restauration, sauvegardes VSS).",
+      "description": "Affiche les copies de clichés instantanés existantes avec leur date et leur volume d'origine.",
+      "syntax": "vssadmin list {shadows | shadowstorage | volumes | writers | providers}",
+      "parameters": [
+        {
+          "name": "shadows",
+          "description": "Clichés existants."
+        },
+        {
+          "name": "shadowstorage",
+          "description": "Espace réservé aux clichés."
+        },
+        {
+          "name": "writers",
+          "description": "Rédacteurs VSS et leur état."
+        }
+      ],
+      "example": "vssadmin list shadowstorage",
+      "expected_result": "Contenu de l'ID de jeu de clichés instantanés... (ou « Aucun élément »).",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "repair",
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "vssadmin.exe"
+        ]
+      },
+      "aliases": [
+        "clichés instantanés",
+        "vss",
+        "points de restauration"
+      ],
+      "tags": [
+        "disques"
+      ]
+    },
+    {
+      "id": "disk.vssadmin-writers",
+      "name": "vssadmin list writers",
+      "category": "disks",
+      "type": "cmd",
+      "command": "vssadmin list writers",
+      "short_description": "Vérifie l'état des rédacteurs VSS (diagnostic des sauvegardes).",
+      "description": "Chaque rédacteur doit être « Stable » sans erreur pour que les sauvegardes et points de restauration fonctionnent.",
+      "syntax": "vssadmin list writers",
+      "parameters": [],
+      "example": "vssadmin list writers",
+      "expected_result": "Nom du rédacteur, État : [1] Stable, Dernière erreur : Pas d'erreur.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "diagnostics"
+      ],
+      "requires": {
+        "executables": [
+          "vssadmin.exe"
+        ]
+      },
+      "tags": [
+        "disques",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "disk.ps-disk",
+      "name": "Get-Disk",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Get-Disk | Format-Table Number, FriendlyName, PartitionStyle, OperationalStatus, HealthStatus, @{n='Taille (Go)';e={[math]::Round($_.Size/1GB)}} -AutoSize",
+      "short_description": "Liste les disques physiques (numéro, modèle, MBR/GPT, état, taille).",
+      "description": "Affiche chaque disque avec son numéro (utilisé par DISKPART et les autres cmdlets), son style de partition et son état de santé.",
+      "syntax": "Get-Disk [[-Number] <UInt32[]>] [-FriendlyName <String[]>]",
+      "parameters": [
+        {
+          "name": "-Number",
+          "description": "Numéro du disque."
+        }
+      ],
+      "example": "Get-Disk -Number 0 | Format-List *",
+      "expected_result": "Tableau Number / FriendlyName / PartitionStyle / Health / Taille.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-Disk"
+        ]
+      },
+      "aliases": [
+        "disques",
+        "mbr",
+        "gpt"
+      ],
+      "tags": [
+        "disques",
+        "powershell"
+      ]
+    },
+    {
+      "id": "disk.ps-physical",
+      "name": "Get-PhysicalDisk",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Get-PhysicalDisk | Format-Table DeviceId, FriendlyName, MediaType, BusType, HealthStatus, OperationalStatus, @{n='Taille (Go)';e={[math]::Round($_.Size/1GB)}} -AutoSize",
+      "short_description": "Affiche le type (SSD/HDD), l'interface et la santé des disques physiques.",
+      "description": "Indique le type de média (SSD, HDD), le bus (NVMe, SATA, USB) et l'état de santé (Healthy, Warning, Unhealthy).",
+      "syntax": "Get-PhysicalDisk [-FriendlyName <String[]>] [-MediaType <MediaType[]>]",
+      "parameters": [
+        {
+          "name": "-MediaType",
+          "description": "SSD, HDD, SCM, Unspecified."
+        }
+      ],
+      "example": "Get-PhysicalDisk | Where-Object MediaType -eq SSD",
+      "expected_result": "Tableau DeviceId / FriendlyName / MediaType / BusType / Health.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware",
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-PhysicalDisk"
+        ]
+      },
+      "aliases": [
+        "ssd",
+        "hdd",
+        "nvme",
+        "santé disque"
+      ],
+      "tags": [
+        "disques",
+        "powershell",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "disk.ps-reliability",
+      "name": "Get-StorageReliabilityCounter",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Get-PhysicalDisk | Get-StorageReliabilityCounter | Format-Table DeviceId, Temperature, Wear, ReadErrorsTotal, WriteErrorsTotal, PowerOnHours -AutoSize",
+      "short_description": "Affiche les compteurs de fiabilité (SMART) des disques : température, usure, erreurs.",
+      "description": "Lit les compteurs de fiabilité fournis par le disque : température, usure (SSD, en %), erreurs de lecture/écriture, heures de fonctionnement. Certaines valeurs sont vides selon le modèle de disque ou de contrôleur.",
+      "syntax": "Get-PhysicalDisk | Get-StorageReliabilityCounter",
+      "parameters": [],
+      "example": "Get-PhysicalDisk | Get-StorageReliabilityCounter | Format-List *",
+      "expected_result": "Tableau DeviceId / Temperature / Wear / Errors / PowerOnHours.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware",
+        "diagnostics"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-PhysicalDisk",
+          "Get-StorageReliabilityCounter"
+        ]
+      },
+      "aliases": [
+        "smart",
+        "température disque",
+        "usure ssd"
+      ],
+      "tags": [
+        "disques",
+        "powershell",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "disk.ps-partition",
+      "name": "Get-Partition",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Get-Partition | Format-Table DiskNumber, PartitionNumber, DriveLetter, Type, @{n='Taille (Go)';e={[math]::Round($_.Size/1GB,1)}}, IsActive, IsBoot, IsSystem -AutoSize",
+      "short_description": "Liste les partitions de tous les disques.",
+      "description": "Affiche chaque partition : disque, numéro, lettre, type (Système, Réservée, De base, Récupération), taille et indicateurs démarrage/système.",
+      "syntax": "Get-Partition [[-DiskNumber] <UInt32[]>] [[-PartitionNumber] <UInt32[]>] [-DriveLetter <Char[]>]",
+      "parameters": [
+        {
+          "name": "-DiskNumber",
+          "description": "Disque."
+        },
+        {
+          "name": "-DriveLetter",
+          "description": "Lettre."
+        }
+      ],
+      "example": "Get-Partition -DiskNumber 0",
+      "expected_result": "Tableau DiskNumber / PartitionNumber / DriveLetter / Type / Taille.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "ps_commands": [
+          "Get-Partition"
+        ]
+      },
+      "aliases": [
+        "partitions"
+      ],
+      "tags": [
+        "disques",
+        "powershell"
+      ]
+    },
+    {
+      "id": "disk.ps-volume",
+      "name": "Get-Volume",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Get-Volume | Format-Table DriveLetter, FileSystemLabel, FileSystem, DriveType, HealthStatus, @{n='Libre (Go)';e={[math]::Round($_.SizeRemaining/1GB,1)}}, @{n='Taille (Go)';e={[math]::Round($_.Size/1GB,1)}} -AutoSize",
+      "short_description": "Liste les volumes avec leur espace libre et leur état.",
+      "description": "Affiche lettre, nom, système de fichiers, type (Fixed, Removable), santé, espace libre et taille de chaque volume.",
+      "syntax": "Get-Volume [[-DriveLetter] <Char[]>] [-FileSystemLabel <String[]>]",
+      "parameters": [
+        {
+          "name": "-DriveLetter",
+          "description": "Lettre du volume."
+        }
+      ],
+      "example": "Get-Volume -DriveLetter C",
+      "expected_result": "Tableau des volumes.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-Volume"
+        ]
+      },
+      "aliases": [
+        "espace libre",
+        "volumes"
+      ],
+      "tags": [
+        "disques",
+        "powershell"
+      ]
+    },
+    {
+      "id": "disk.ps-psdrive",
+      "name": "Espace libre des lecteurs",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n='Utilisé (Go)';e={[math]::Round($_.Used/1GB,1)}}, @{n='Libre (Go)';e={[math]::Round($_.Free/1GB,1)}}, Root -AutoSize",
+      "short_description": "Affiche l'espace utilisé et libre de chaque lecteur.",
+      "description": "Liste les lecteurs du système de fichiers (y compris réseau) avec leur occupation.",
+      "syntax": "Get-PSDrive -PSProvider FileSystem",
+      "parameters": [],
+      "example": "Get-PSDrive C",
+      "expected_result": "Name / Utilisé / Libre / Root.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-PSDrive"
+        ]
+      },
+      "aliases": [
+        "espace disque",
+        "place libre"
+      ],
+      "tags": [
+        "disques",
+        "powershell"
+      ]
+    },
+    {
+      "id": "disk.ps-optimize",
+      "name": "Optimize-Volume",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Optimize-Volume -DriveLetter <lettre> -Verbose",
+      "short_description": "Optimise un volume (TRIM sur SSD, défragmentation sur HDD).",
+      "description": "Équivalent PowerShell de defrag /o. -Analyze analyse seulement, -ReTrim force un TRIM, -Defrag force une défragmentation.",
+      "syntax": "Optimize-Volume -DriveLetter <Char[]> [-Analyze] [-Defrag] [-ReTrim] [-SlabConsolidate] [-Verbose]",
+      "parameters": [
+        {
+          "name": "-Analyze",
+          "description": "Analyse seulement."
+        },
+        {
+          "name": "-ReTrim",
+          "description": "TRIM (SSD)."
+        },
+        {
+          "name": "-Defrag",
+          "description": "Défragmentation (HDD)."
+        },
+        {
+          "name": "-Verbose",
+          "description": "Progression détaillée."
+        }
+      ],
+      "example": "Optimize-Volume -DriveLetter C -ReTrim -Verbose",
+      "expected_result": "Messages de progression.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Sollicite le disque pendant l'opération.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Optimize-Volume"
+        ]
+      },
+      "aliases": [
+        "trim",
+        "défragmenter"
+      ],
+      "tags": [
+        "disques",
+        "powershell"
+      ]
+    },
+    {
+      "id": "disk.ps-repair-volume",
+      "name": "Repair-Volume",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Repair-Volume -DriveLetter <lettre> -Scan",
+      "short_description": "Analyse (ou répare) un volume (équivalent PowerShell de chkdsk).",
+      "description": "-Scan analyse en ligne, -SpotFix corrige rapidement les problèmes trouvés (démontage bref), -OfflineScanAndFix programme une réparation hors ligne.",
+      "syntax": "Repair-Volume -DriveLetter <Char[]> {-Scan | -SpotFix | -OfflineScanAndFix}",
+      "parameters": [
+        {
+          "name": "-Scan",
+          "description": "Analyse."
+        },
+        {
+          "name": "-SpotFix",
+          "description": "Correction rapide."
+        },
+        {
+          "name": "-OfflineScanAndFix",
+          "description": "Analyse et correction hors ligne."
+        }
+      ],
+      "example": "Repair-Volume -DriveLetter C -Scan",
+      "expected_result": "NoErrorsFound",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "-Scan est sans danger ; -SpotFix et -OfflineScanAndFix démontent le volume.",
+      "also_in": [
+        "repair"
+      ],
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Repair-Volume"
+        ]
+      },
+      "tags": [
+        "disques",
+        "powershell",
+        "réparation"
+      ]
+    },
+    {
+      "id": "disk.ps-resize-supported",
+      "name": "Get-PartitionSupportedSize",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Get-PartitionSupportedSize -DriveLetter <lettre>",
+      "short_description": "Indique la taille minimale et maximale possible d'une partition.",
+      "description": "Avant de réduire ou d'étendre une partition, indique les tailles autorisées (en octets).",
+      "syntax": "Get-PartitionSupportedSize -DriveLetter <Char>",
+      "parameters": [
+        {
+          "name": "-DriveLetter",
+          "description": "Lettre de la partition."
+        }
+      ],
+      "example": "Get-PartitionSupportedSize -DriveLetter C",
+      "expected_result": "SizeMin / SizeMax.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Get-PartitionSupportedSize"
+        ]
+      },
+      "tags": [
+        "disques",
+        "powershell"
+      ]
+    },
+    {
+      "id": "disk.ps-resize",
+      "name": "Resize-Partition",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Resize-Partition -DriveLetter <lettre> -Size <taille>",
+      "short_description": "Réduit ou étend une partition.",
+      "description": "Change la taille d'une partition (ex. -Size 200GB). Utilisez d'abord Get-PartitionSupportedSize.",
+      "syntax": "Resize-Partition -DriveLetter <Char> -Size <UInt64>",
+      "parameters": [
+        {
+          "name": "-Size",
+          "description": "Nouvelle taille (ex. 200GB)."
+        }
+      ],
+      "example": "Resize-Partition -DriveLetter D -Size 300GB",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Une erreur ou une coupure de courant peut rendre la partition illisible. Sauvegardez avant.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Resize-Partition"
+        ]
+      },
+      "tags": [
+        "disques",
+        "powershell"
+      ]
+    },
+    {
+      "id": "disk.ps-initialize",
+      "name": "Initialize-Disk",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Initialize-Disk -Number <numéro> -PartitionStyle GPT",
+      "short_description": "Initialise un nouveau disque (GPT ou MBR).",
+      "description": "Prépare un disque neuf (état RAW) en lui donnant une table de partitions. Ne s'applique qu'aux disques non initialisés.",
+      "syntax": "Initialize-Disk -Number <UInt32> [-PartitionStyle {MBR | GPT}]",
+      "parameters": [
+        {
+          "name": "-PartitionStyle",
+          "description": "GPT (recommandé) ou MBR."
+        }
+      ],
+      "example": "Initialize-Disk -Number 2 -PartitionStyle GPT",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Toutes les données du disque ou de la partition ciblée sont effacées définitivement. Vérifiez trois fois le numéro et ayez une sauvegarde.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Initialize-Disk"
+        ]
+      },
+      "tags": [
+        "disques",
+        "powershell"
+      ]
+    },
+    {
+      "id": "disk.ps-clear",
+      "name": "Clear-Disk",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Clear-Disk -Number <numéro> -RemoveData",
+      "short_description": "Efface toutes les partitions d'un disque.",
+      "description": "Supprime toutes les partitions et données du disque (équivalent de diskpart clean). -RemoveOEM supprime aussi les partitions du fabricant.",
+      "syntax": "Clear-Disk -Number <UInt32> [-RemoveData] [-RemoveOEM] [-Confirm]",
+      "parameters": [
+        {
+          "name": "-RemoveData",
+          "description": "Obligatoire si le disque contient des données."
+        },
+        {
+          "name": "-RemoveOEM",
+          "description": "Supprime aussi les partitions OEM."
+        }
+      ],
+      "example": "Clear-Disk -Number 2 -RemoveData",
+      "expected_result": "Aucun affichage.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Toutes les données du disque ou de la partition ciblée sont effacées définitivement. Vérifiez trois fois le numéro et ayez une sauvegarde.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Clear-Disk"
+        ]
+      },
+      "tags": [
+        "disques",
+        "powershell",
+        "suppression"
+      ]
+    },
+    {
+      "id": "disk.ps-format",
+      "name": "Format-Volume",
+      "category": "disks",
+      "type": "powershell",
+      "command": "Format-Volume -DriveLetter <lettre> -FileSystem NTFS -NewFileSystemLabel \"<nom>\"",
+      "short_description": "Formate un volume (PowerShell).",
+      "description": "Crée un nouveau système de fichiers sur le volume ; tout son contenu est perdu.",
+      "syntax": "Format-Volume -DriveLetter <Char[]> [-FileSystem {FAT | FAT32 | exFAT | NTFS | ReFS}] [-NewFileSystemLabel <String>] [-Full] [-Force]",
+      "parameters": [
+        {
+          "name": "-FileSystem",
+          "description": "Système de fichiers."
+        },
+        {
+          "name": "-NewFileSystemLabel",
+          "description": "Nom."
+        },
+        {
+          "name": "-Full",
+          "description": "Formatage complet (lent)."
+        }
+      ],
+      "example": "Format-Volume -DriveLetter E -FileSystem exFAT -NewFileSystemLabel CLE",
+      "expected_result": "Volume formaté.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "destructive",
+      "risks": "Toutes les données du disque ou de la partition ciblée sont effacées définitivement. Vérifiez trois fois le numéro et ayez une sauvegarde.",
+      "needs_input": true,
+      "requires": {
+        "ps_commands": [
+          "Format-Volume"
+        ]
+      },
+      "aliases": [
+        "formater"
+      ],
+      "tags": [
+        "disques",
+        "powershell",
+        "suppression"
+      ]
+    },
+    {
+      "id": "disk.diskmgmt",
+      "name": "Gestion des disques",
+      "category": "disks",
+      "type": "gui",
+      "command": "diskmgmt.msc",
+      "short_description": "Ouvre la Gestion des disques.",
+      "description": "Console graphique pour voir les disques et partitions, créer, formater, réduire, étendre des volumes et changer les lettres.",
+      "syntax": "diskmgmt.msc",
+      "parameters": [],
+      "example": "diskmgmt.msc",
+      "expected_result": "La console Gestion des disques s'ouvre.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "gui_tools"
+      ],
+      "requires": {
+        "executables": [
+          "diskmgmt.msc"
+        ]
+      },
+      "aliases": [
+        "gestion des disques",
+        "partitions"
+      ],
+      "tags": [
+        "disques"
+      ]
+    }
+  ]
+}
