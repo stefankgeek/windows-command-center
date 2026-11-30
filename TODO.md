@@ -11,8 +11,8 @@
 
 ## Restant / idées
 - [x] Contrôle administrateur : 41/43 OK ; les 2 autres étaient des réponses normales mal documentées (compact-os code 102, journal sfc vide) → fiches corrigées.
-- [x] Installateur Inno Setup compilé (installer\Output\WindowsCommandCenter-1.0.0-setup.exe) et testé : installation utilisateur, autotest, désinstallation.
-- [x] Release GitHub v1.0.0 (EXE + installateur).
+- [x] Installateur Inno Setup compilé (installer\Output\WindowsCommandCenter-1.0.1-setup.exe) et testé : installation utilisateur, autotest, désinstallation.
+- [x] Version 1.0.1 (corrections du catalogue après le contrôle administrateur) publiée en Release GitHub (EXE + installateur).
 
 ## Notes pour l'étape 3 (interface)
 - `needs_input` : la commande contient des `<paramètres>` → l'envoyer dans le terminal pour édition, jamais l'exécuter telle quelle.
