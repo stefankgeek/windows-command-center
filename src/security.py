@@ -187,7 +187,7 @@ def classify_text(text: str) -> RiskLevel:
     cleaned = _PLACEHOLDER.sub("X", text or "")
     cleaned = _NUL_REDIRECT.sub(" ", cleaned)
     level = RiskLevel.INFORMATION
-    if _REDIRECT.search(_QUOTED.sub("", cleaned)):
+    if _REDIRECT.search(_QUOTED.sub("Q", cleaned)):
         level = RiskLevel.STANDARD
     for lvl, rx in _COMPILED:
         if lvl > level and rx.search(cleaned):
