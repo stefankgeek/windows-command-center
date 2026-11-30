@@ -210,6 +210,7 @@
         "repair"
       ],
       "needs_input": true,
+      "interactive": true,
       "requires": {
         "executables": [
           "chkdsk.exe"
@@ -255,6 +256,7 @@
         "repair"
       ],
       "needs_input": true,
+      "interactive": true,
       "requires": {
         "executables": [
           "chkdsk.exe"
@@ -825,6 +827,7 @@
       "risk": "destructive",
       "risks": "Toutes les données du disque ou de la partition ciblée sont effacées définitivement. Vérifiez trois fois le numéro et ayez une sauvegarde.",
       "needs_input": true,
+      "interactive": true,
       "requires": {
         "executables": [
           "format.com"
@@ -871,6 +874,7 @@
       "risk": "destructive",
       "risks": "Irréversible. Une coupure pendant la conversion peut rendre le volume illisible : sauvegardez avant.",
       "needs_input": true,
+      "interactive": true,
       "requires": {
         "executables": [
           "convert.exe"

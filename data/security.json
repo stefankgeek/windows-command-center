@@ -982,6 +982,7 @@
       "also_in": [
         "powershell"
       ],
+      "interactive": true,
       "requires": {
         "ps_commands": [
           "Set-ExecutionPolicy"

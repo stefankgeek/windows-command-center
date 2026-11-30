@@ -262,9 +262,9 @@
       "name": "rmdir /s",
       "category": "files",
       "type": "cmd",
-      "command": "rmdir /s \"<dossier>\"",
+      "command": "rmdir /s /q \"<dossier>\"",
       "short_description": "Supprime un dossier et tout son contenu.",
-      "description": "Supprime un dossier. Avec /s, supprime aussi tous ses fichiers et sous-dossiers ; /q supprime sans demander. Dans le terminal intégré, sans /q, la demande de confirmation reçoit une réponse vide et la suppression est annulée.",
+      "description": "Supprime un dossier. Avec /s, supprime aussi tous ses fichiers et sous-dossiers ; /q supprime sans redemander (Windows Command Center a déjà demandé une confirmation renforcée).",
       "syntax": "rmdir [/s [/q]] [lecteur:]chemin\nrd [/s [/q]] [lecteur:]chemin",
       "parameters": [
         {

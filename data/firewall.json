@@ -445,7 +445,7 @@
       ],
       "example": "Get-NetFirewallRule -DisplayName \"*Bureau à distance*\" | Format-Table DisplayName, Enabled, Profile",
       "expected_result": "Tableau DisplayName / Profile.",
-      "privilege": "user",
+      "privilege": "admin",
       "compatibility": {
         "windows10": true,
         "windows11": true
@@ -478,7 +478,7 @@
       "parameters": [],
       "example": "Get-NetFirewallRule -DisplayName \"*SSH*\" | Get-NetFirewallPortFilter",
       "expected_result": "Tableau Règle / Protocole / Port.",
-      "privilege": "user",
+      "privilege": "admin",
       "compatibility": {
         "windows10": true,
         "windows11": true

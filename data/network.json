@@ -1119,6 +1119,7 @@
         "cmd"
       ],
       "needs_input": true,
+      "interactive": true,
       "optional_feature": "Client OpenSSH (OpenSSH.Client)",
       "requires": {
         "executables": [
@@ -1173,6 +1174,7 @@
       "also_in": [
         "security"
       ],
+      "interactive": true,
       "optional_feature": "Client OpenSSH (OpenSSH.Client)",
       "requires": {
         "executables": [

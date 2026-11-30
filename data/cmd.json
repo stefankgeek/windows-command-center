@@ -931,6 +931,7 @@
       "also_in": [
         "automation"
       ],
+      "interactive": true,
       "requires": {
         "executables": [
           "choice.exe"
@@ -1281,6 +1282,7 @@
         "users"
       ],
       "needs_input": true,
+      "interactive": true,
       "requires": {
         "executables": [
           "runas.exe"

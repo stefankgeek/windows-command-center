@@ -125,6 +125,7 @@
       "risk": "sensitive",
       "risks": "Crée un nouvel accès à l'ordinateur : utilisez un mot de passe solide.",
       "needs_input": true,
+      "interactive": true,
       "requires": {
         "executables": [
           "net.exe"

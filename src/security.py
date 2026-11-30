@@ -168,7 +168,7 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
     (_ST, r"\bipconfig\b.*\s/(flushdns|registerdns)\b"),
     (_ST, r"\b(copy|xcopy|robocopy|mkdir|md|attrib|setx|start-process)\b"),
     (_ST, r"(?<!\bnet )(?<!\bnet\.exe )\bstart\b"),
-    (_ST, r"\b(new|add|set|start|copy|enable|install|update)-[a-z]+"),
+    (_ST, r"\b(new|add|set|start|copy|enable|install|update)-(?!sleep\b)[a-z]+"),
 ]
 # Redirection vers un fichier (« > fichier ») : recherchée hors texte entre guillemets,
 # pour ne pas confondre avec une comparaison dans une requête (« WHERE x > 5 »).

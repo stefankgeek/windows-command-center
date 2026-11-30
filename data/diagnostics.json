@@ -614,15 +614,59 @@
       ]
     },
     {
-      "id": "diag.counter-cpu",
-      "name": "Get-Counter",
+      "id": "diag.live-usage",
+      "name": "Utilisation processeur, mémoire et disque (5 s)",
       "category": "diagnostics",
       "type": "powershell",
-      "command": "Get-Counter -Counter '\\Processor(_Total)\\% Processor Time', '\\Memory\\Available MBytes', '\\PhysicalDisk(_Total)\\% Disk Time' -SampleInterval 1 -MaxSamples 5",
+      "command": "1..5 | ForEach-Object { $c = Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\"; $m = Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory; $d = Get-CimInstance Win32_PerfFormattedData_PerfDisk_PhysicalDisk -Filter \"Name='_Total'\"; [pscustomobject]@{ Heure = (Get-Date -Format HH:mm:ss); 'CPU %' = $c.PercentProcessorTime; 'Mémoire libre (Mo)' = $m.AvailableMBytes; 'Disque %' = $d.PercentDiskTime }; Start-Sleep -Seconds 1 }",
       "short_description": "Mesure pendant 5 secondes le processeur, la mémoire disponible et l'activité disque.",
-      "description": "Lit des compteurs de performance. Les noms de compteurs anglais fonctionnent sur toutes les langues de Windows avec Get-Counter.",
-      "syntax": "Get-Counter [[-Counter] <String[]>] [-SampleInterval <Int32>] [-MaxSamples <Int64>] [-Continuous] [-ListSet <String[]>]",
+      "description": "Lit les compteurs de performance via les classes CIM Win32_PerfFormattedData_*, dont les noms ne dépendent pas de la langue de Windows (contrairement aux chemins de compteurs de Get-Counter et typeperf, traduits en français).",
+      "syntax": "Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor",
+      "parameters": [],
+      "example": "Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\" | Select-Object PercentProcessorTime",
+      "expected_result": "Cinq lignes Heure / CPU % / Mémoire libre / Disque %.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "hardware",
+        "wmi"
+      ],
+      "requires": {
+        "ps_commands": [
+          "Get-CimInstance",
+          "Get-Date",
+          "Start-Sleep"
+        ]
+      },
+      "aliases": [
+        "utilisation cpu",
+        "performances",
+        "charge processeur"
+      ],
+      "tags": [
+        "diagnostic",
+        "powershell"
+      ]
+    },
+    {
+      "id": "diag.counter-sets",
+      "name": "Get-Counter -ListSet",
+      "category": "diagnostics",
+      "type": "powershell",
+      "command": "Get-Counter -ListSet * | Sort-Object CounterSetName | Format-Table CounterSetName, Description -AutoSize -Wrap",
+      "short_description": "Liste les ensembles de compteurs de performance (noms dans la langue de Windows).",
+      "description": "Affiche les ensembles de compteurs disponibles. Les chemins de compteurs sont traduits : sur un Windows français, utilisez par exemple « \\Processeur(_Total)\\% temps processeur » avec Get-Counter.",
+      "syntax": "Get-Counter -ListSet <String[]>\nGet-Counter [-Counter] <String[]> [-SampleInterval <Int32>] [-MaxSamples <Int64>] [-Continuous]",
       "parameters": [
+        {
+          "name": "-ListSet",
+          "description": "Ensembles de compteurs (* = tous)."
+        },
         {
           "name": "-Counter",
           "description": "Chemins des compteurs."
@@ -634,14 +678,10 @@
         {
           "name": "-MaxSamples",
           "description": "Nombre de mesures."
-        },
-        {
-          "name": "-ListSet",
-          "description": "Liste des compteurs disponibles."
         }
       ],
-      "example": "Get-Counter -ListSet Processor",
-      "expected_result": "Horodatage et valeurs de chaque compteur.",
+      "example": "(Get-Counter -ListSet Processeur).Paths",
+      "expected_result": "Tableau CounterSetName / Description.",
       "privilege": "user",
       "compatibility": {
         "windows10": true,
@@ -651,12 +691,12 @@
       "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
       "requires": {
         "ps_commands": [
-          "Get-Counter"
+          "Get-Counter",
+          "Sort-Object"
         ]
       },
       "aliases": [
-        "utilisation cpu",
-        "performances"
+        "compteurs de performance"
       ],
       "tags": [
         "diagnostic",
@@ -665,14 +705,18 @@
     },
     {
       "id": "diag.typeperf",
-      "name": "typeperf",
+      "name": "typeperf -q",
       "category": "diagnostics",
       "type": "cmd",
-      "command": "typeperf \"\\Processor(_Total)\\% Processor Time\" -sc 5",
-      "short_description": "Affiche des compteurs de performance dans la console.",
-      "description": "Échantillonne des compteurs à intervalle régulier (-si secondes, -sc nombre de mesures) et peut écrire en CSV (-o).",
-      "syntax": "typeperf compteur [...] [-sc nombre] [-si intervalle] [-o fichier] [-f {CSV | TSV | BIN | SQL}] [-q [objet]]",
+      "command": "typeperf -q",
+      "short_description": "Liste les compteurs de performance disponibles (pour typeperf).",
+      "description": "typeperf échantillonne des compteurs dans la console (-si secondes, -sc nombre de mesures, -o fichier CSV). Les noms sont dans la langue de Windows : sur un système français, « \\Processeur(_Total)\\% temps processeur ».",
+      "syntax": "typeperf compteur [...] [-sc nombre] [-si intervalle] [-o fichier] [-f {CSV | TSV | BIN | SQL}]\ntypeperf -q [objet]",
       "parameters": [
+        {
+          "name": "-q [objet]",
+          "description": "Liste les compteurs (d'un objet)."
+        },
         {
           "name": "-sc",
           "description": "Nombre de mesures."
@@ -684,14 +728,10 @@
         {
           "name": "-o",
           "description": "Fichier de sortie."
-        },
-        {
-          "name": "-q",
-          "description": "Liste les compteurs disponibles."
         }
       ],
-      "example": "typeperf \"\\Memory\\Available MBytes\" -si 2 -sc 5",
-      "expected_result": "Lignes horodatées avec la valeur du compteur.",
+      "example": "typeperf \"\\Processeur(_Total)\\% temps processeur\" -sc 5",
+      "expected_result": "Liste des chemins de compteurs.",
       "privilege": "user",
       "compatibility": {
         "windows10": true,

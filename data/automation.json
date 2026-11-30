@@ -625,6 +625,7 @@
       },
       "risk": "standard",
       "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "interactive": true,
       "requires": {
         "ps_commands": [
           "Start-Transcript"
