@@ -1,0 +1,62 @@
+{
+  "file_version": 1,
+  "commands": [
+    {
+      "id": "cmd.hostname",
+      "name": "hostname",
+      "category": "system",
+      "also_in": ["cmd", "network"],
+      "type": "cmd",
+      "command": "hostname",
+      "short_description": "Affiche le nom de l'ordinateur.",
+      "description": "Affiche le nom d'hôte (NetBIOS) de l'ordinateur local.",
+      "syntax": "hostname",
+      "parameters": [],
+      "example": "hostname",
+      "expected_result": "Le nom de l'ordinateur sur une ligne.",
+      "privilege": "user",
+      "compatibility": {"windows10": true, "windows11": true},
+      "risk": "information",
+      "risks": "Aucun : lecture seule.",
+      "requires": {"executables": ["hostname.exe"]},
+      "aliases": ["nom pc"],
+      "tags": ["système"]
+    },
+    {
+      "id": "ps.get-date",
+      "name": "Get-Date",
+      "category": "powershell",
+      "type": "powershell",
+      "command": "Get-Date",
+      "short_description": "Affiche la date et l'heure.",
+      "description": "Retourne un objet DateTime représentant la date et l'heure actuelles.",
+      "syntax": "Get-Date [-Format <String>]",
+      "parameters": [{"name": "-Format", "description": "Format d'affichage .NET."}],
+      "example": "Get-Date -Format 'yyyy-MM-dd'",
+      "expected_result": "La date et l'heure du système.",
+      "privilege": "user",
+      "compatibility": {"windows10": true, "windows11": true},
+      "risk": "information",
+      "risks": "Aucun : lecture seule.",
+      "requires": {"ps_commands": ["Get-Date"]}
+    },
+    {
+      "id": "gui.devmgmt",
+      "name": "Gestionnaire de périphériques",
+      "category": "gui_tools",
+      "type": "gui",
+      "command": "devmgmt.msc",
+      "short_description": "Ouvre le Gestionnaire de périphériques.",
+      "description": "Console MMC de gestion du matériel et des pilotes.",
+      "syntax": "devmgmt.msc",
+      "parameters": [],
+      "example": "devmgmt.msc",
+      "expected_result": "La fenêtre du Gestionnaire de périphériques s'ouvre.",
+      "privilege": "user",
+      "compatibility": {"windows10": true, "windows11": true},
+      "risk": "information",
+      "risks": "Les modifications faites dans la console peuvent affecter le matériel.",
+      "requires": {"executables": ["devmgmt.msc"]}
+    }
+  ]
+}
