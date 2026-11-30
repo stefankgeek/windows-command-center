@@ -4,7 +4,7 @@
 ; Pensez à reporter ici la version de src\version.py.
 
 #define AppName "Windows Command Center"
-#define AppVersion "1.0.2"
+#define AppVersion "1.0.3"
 #define AppExe "Windows Command Center.exe"
 
 [Setup]
