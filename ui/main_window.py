@@ -135,7 +135,8 @@ class MainWindow(QMainWindow):
         self.search_filter = QComboBox()
         for key, text in FILTERS.items():
             self.search_filter.addItem(text, key)
-        self.search_filter.setToolTip("Filtre de recherche")
+        self.search_filter.setToolTip("Afficher les commandes d'un type (CMD, PowerShell, Administration...).\n"
+                                      "Combinable avec un mot dans la recherche.")
         self.search_filter.currentIndexChanged.connect(lambda _i: self.run_search())
         lay.addWidget(self.search_filter)
         self.admin_badge = QLabel("Administrateur" if self.sysinfo.is_admin else "Utilisateur standard")
