@@ -225,7 +225,7 @@ def collect_dashboard() -> dict[str, Any]:
                 "error": str(exc)}
     for key in ("gpus", "disks", "physical_disks", "ips", "firewall"):
         value = data.get(key)
-        if isinstance(value, dict):  # ConvertTo-Json aplatit les tableaux d'un seul élément
+        if isinstance(value, (dict, str)):  # ConvertTo-Json aplatit les tableaux d'un seul élément
             data[key] = [value]
         elif value is None:
             data[key] = []
