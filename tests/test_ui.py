@@ -126,7 +126,10 @@ def test_search_repair_windows(window):
     window.search_filter.setCurrentIndex(window.search_filter.findData("powershell"))
     assert all(c.cmd.type == "powershell" for c in window.search_page.grid.cards)
     window.search.clear()
-    window.run_search()
+    window.run_search()                       # filtre PowerShell seul : toutes les commandes PowerShell
+    assert window.stack.currentWidget() is window.search_page
+    assert len(window.search_page.grid.cards) > 100
+    window.search_filter.setCurrentIndex(window.search_filter.findData("all"))
     assert window.stack.currentWidget() is not window.search_page
 
 
