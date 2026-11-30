@@ -99,7 +99,7 @@ _PATTERNS: list[tuple[RiskLevel, str]] = [
     (_D, r"\bvssadmin\b.*\b(delete|resize)\b"),
     (_D, r"\bwmic\b.*\bshadowcopy\b.*\bdelete\b"),
     (_D, r"\bwbadmin\b.*\b(delete|start\s+recovery|start\s+sysrecovery)\b"),
-    (_D, r"\bsystemreset\b"),
+    (_S, r"\bsystemreset\b"),                   # ouvre l'assistant de réinitialisation
     (_D, r"\bdism(\.exe)?\b.*/(remove-package|remove-driver|resetbase|revert-pendingactions|apply-image)"),
     (_D, r"\bnet(\.exe)?\s+user\b.*\s/del(ete)?\b"),
     (_D, r"\bnet(\.exe)?\s+localgroup\b.*\s/del(ete)?\b"),
