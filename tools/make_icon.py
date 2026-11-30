@@ -33,15 +33,18 @@ def draw(size: int) -> QImage:
     # Barre de titre de la console
     p.setPen(Qt.PenStyle.NoPen)
     p.setBrush(QColor("#5b9bd5"))
-    bar = QPainterPath()
-    bar.addRoundedRect(QRectF(8 * s, 8 * s, 240 * s, 52 * s), 44 * s, 44 * s)
-    bar.addRect(QRectF(8 * s, 34 * s, 240 * s, 26 * s))
-    p.drawPath(bar.simplified())
+    # Barre = haut du carré arrondi, découpée à 60 px (intersection, pas d'union de formes)
+    outer = QPainterPath()
+    outer.addRoundedRect(rect, 44 * s, 44 * s)
+    top = QPainterPath()
+    top.addRect(QRectF(0, 0, size, 60 * s))
+    p.drawPath(outer.intersected(top))
     if size >= 32:
         p.setBrush(QColor("#1e1f22"))
         for i in range(3):
-            p.drawEllipse(QPointF((196 + i * 0) * s - i * 30 * s, 34 * s), 9 * s, 9 * s)
-    # Invite « > _ »
+            p.drawEllipse(QPointF(196 * s - i * 30 * s, 34 * s), 9 * s, 9 * s)
+    # Invite « > _ » (traits seuls, sans remplissage)
+    p.setBrush(Qt.BrushStyle.NoBrush)
     pen = QPen(QColor("#e3e5e8"), max(1.6, 22 * s), Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
     p.setPen(pen)
     chevron = QPainterPath(QPointF(62 * s, 104 * s))
