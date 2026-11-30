@@ -1,0 +1,1691 @@
+{
+  "file_version": 1,
+  "description": "Commandes générales de l'invite de commandes (cmd.exe), variables d'environnement, démarrage et arrêt.",
+  "commands": [
+    {
+      "id": "cmd.help",
+      "name": "help",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "help",
+      "short_description": "Liste les commandes internes de l'invite de commandes avec une brève description.",
+      "description": "Affiche la liste des commandes intégrées de cmd.exe et des principaux utilitaires. « help <commande> » ou « <commande> /? » affiche l'aide détaillée d'une commande.",
+      "syntax": "help [commande]",
+      "parameters": [
+        {
+          "name": "commande",
+          "description": "Nom de la commande dont on veut l'aide détaillée."
+        }
+      ],
+      "example": "help xcopy",
+      "expected_result": "Liste alphabétique des commandes avec une ligne d'explication chacune.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "help.exe"
+        ]
+      },
+      "aliases": [
+        "aide",
+        "liste des commandes"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.help-command",
+      "name": "commande /?",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "<commande> /?",
+      "short_description": "Affiche l'aide intégrée d'une commande (syntaxe et options).",
+      "description": "Presque toutes les commandes Windows acceptent le commutateur /? qui affiche leur syntaxe exacte, leurs options et souvent des exemples. C'est la référence fiable pour la version de Windows installée.",
+      "syntax": "<commande> /?",
+      "parameters": [
+        {
+          "name": "<commande>",
+          "description": "Commande dont afficher l'aide, par exemple robocopy."
+        }
+      ],
+      "example": "robocopy /?",
+      "expected_result": "Texte d'aide de la commande.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          ".exe"
+        ]
+      },
+      "aliases": [
+        "aide commande",
+        "syntaxe"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.ver",
+      "name": "ver",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "ver",
+      "short_description": "Affiche le numéro de version de Windows.",
+      "description": "Commande interne qui affiche la version de Windows au format « Microsoft Windows [version 10.0.build.révision] ». Windows 10 et 11 affichent tous deux 10.0 ; Windows 11 correspond aux builds 22000 et supérieurs.",
+      "syntax": "ver",
+      "parameters": [],
+      "example": "ver",
+      "expected_result": "Microsoft Windows [version 10.0.19045.xxxx]",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "system"
+      ],
+      "aliases": [
+        "version windows"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.echo",
+      "name": "echo",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "echo <texte>",
+      "short_description": "Affiche un message ou le contenu d'une variable.",
+      "description": "Affiche le texte indiqué. Les variables d'environnement entre % sont remplacées par leur valeur. « echo on » / « echo off » active ou désactive l'affichage des commandes dans un script.",
+      "syntax": "echo [on | off] [message]",
+      "parameters": [
+        {
+          "name": "message",
+          "description": "Texte à afficher (peut contenir des %variables%)."
+        },
+        {
+          "name": "on | off",
+          "description": "Active ou désactive l'écho des commandes dans un script batch."
+        }
+      ],
+      "example": "echo Bonjour %USERNAME%",
+      "expected_result": "Bonjour <votre nom d'utilisateur>",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.set",
+      "name": "set",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "set",
+      "short_description": "Liste toutes les variables d'environnement de la session.",
+      "description": "Sans paramètre, affiche toutes les variables d'environnement et leur valeur (PATH, TEMP, USERNAME...). « set NOM=valeur » crée une variable pour la session en cours uniquement.",
+      "syntax": "set [variable=[chaîne]]\nset /a expression\nset /p variable=[invite]",
+      "parameters": [
+        {
+          "name": "variable=chaîne",
+          "description": "Définit une variable pour la session en cours."
+        },
+        {
+          "name": "/a",
+          "description": "Évalue une expression numérique (ex. set /a x=5*3)."
+        },
+        {
+          "name": "/p",
+          "description": "Demande une saisie à l'utilisateur (scripts)."
+        }
+      ],
+      "example": "set",
+      "expected_result": "Liste NOM=valeur de toutes les variables.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "aliases": [
+        "variables d'environnement",
+        "env"
+      ],
+      "tags": [
+        "cmd",
+        "variables"
+      ]
+    },
+    {
+      "id": "cmd.set-prefix",
+      "name": "set <préfixe>",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "set <préfixe>",
+      "short_description": "Affiche les variables dont le nom commence par un préfixe.",
+      "description": "Filtre la liste des variables d'environnement : seules celles dont le nom commence par le préfixe sont affichées.",
+      "syntax": "set <préfixe>",
+      "parameters": [
+        {
+          "name": "<préfixe>",
+          "description": "Début du nom des variables, par exemple PROCESSOR."
+        }
+      ],
+      "example": "set PROCESSOR",
+      "expected_result": "PROCESSOR_ARCHITECTURE=AMD64, PROCESSOR_IDENTIFIER=..., etc.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "tags": [
+        "cmd",
+        "variables"
+      ]
+    },
+    {
+      "id": "cmd.set-arith",
+      "name": "set /a",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "set /a <expression>",
+      "short_description": "Calcule une expression arithmétique entière.",
+      "description": "Évalue une expression numérique entière (+ - * / %, parenthèses, opérateurs binaires) et affiche le résultat.",
+      "syntax": "set /a expression",
+      "parameters": [
+        {
+          "name": "expression",
+          "description": "Calcul à effectuer, par exemple (1024*1024)/512."
+        }
+      ],
+      "example": "set /a (1024*1024)/512",
+      "expected_result": "2048",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "aliases": [
+        "calcul"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.echo-var",
+      "name": "echo %variable%",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "echo %<VARIABLE>%",
+      "short_description": "Affiche la valeur d'une variable d'environnement.",
+      "description": "Remplace %NOM% par la valeur de la variable. Variables utiles : %USERNAME%, %COMPUTERNAME%, %USERPROFILE%, %APPDATA%, %TEMP%, %SystemRoot%, %PROCESSOR_ARCHITECTURE%.",
+      "syntax": "echo %NOM%",
+      "parameters": [
+        {
+          "name": "NOM",
+          "description": "Nom de la variable d'environnement."
+        }
+      ],
+      "example": "echo %USERPROFILE%",
+      "expected_result": "C:\\Users\\<nom>",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "tags": [
+        "cmd",
+        "variables"
+      ]
+    },
+    {
+      "id": "cmd.path",
+      "name": "path",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "path",
+      "short_description": "Affiche les dossiers de recherche des exécutables (PATH).",
+      "description": "Affiche la variable PATH : liste des dossiers dans lesquels Windows cherche les programmes lancés par leur nom. « path <dossiers> » la remplace pour la session en cours seulement.",
+      "syntax": "path [[lecteur:]chemin[;...][;%PATH%]]",
+      "parameters": [
+        {
+          "name": "chemin",
+          "description": "Nouvelle liste de dossiers séparés par des points-virgules."
+        }
+      ],
+      "example": "path",
+      "expected_result": "PATH=C:\\Windows\\system32;C:\\Windows;...",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "tags": [
+        "cmd",
+        "variables"
+      ]
+    },
+    {
+      "id": "cmd.setx",
+      "name": "setx",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "setx <NOM> \"<valeur>\"",
+      "short_description": "Crée ou modifie durablement une variable d'environnement utilisateur.",
+      "description": "Écrit une variable d'environnement de façon permanente (registre). Elle n'est visible que dans les nouvelles fenêtres. Attention : setx tronque les valeurs à 1024 caractères, ne l'utilisez pas pour PATH.",
+      "syntax": "setx variable valeur [/m]\nsetx [/s ordinateur] variable valeur",
+      "parameters": [
+        {
+          "name": "variable",
+          "description": "Nom de la variable."
+        },
+        {
+          "name": "valeur",
+          "description": "Valeur à enregistrer."
+        },
+        {
+          "name": "/m",
+          "description": "Variable système (tous les utilisateurs) au lieu de l'utilisateur courant : droits administrateur requis."
+        },
+        {
+          "name": "/s ordinateur",
+          "description": "Ordinateur distant."
+        }
+      ],
+      "example": "setx PROJET \"C:\\Projets\"",
+      "expected_result": "OPÉRATION RÉUSSIE : la valeur spécifiée a été enregistrée.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modifie durablement l'environnement. Avec /m, s'applique à tous les utilisateurs. Ne jamais utiliser setx sur PATH (troncature à 1024 caractères).",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "setx.exe"
+        ]
+      },
+      "tags": [
+        "cmd",
+        "variables"
+      ]
+    },
+    {
+      "id": "cmd.title",
+      "name": "title",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "title <texte>",
+      "short_description": "Change le titre de la fenêtre d'invite de commandes.",
+      "description": "Définit le titre de la fenêtre cmd.exe en cours. Utile dans les scripts ; sans effet visible dans le terminal intégré.",
+      "syntax": "title [chaîne]",
+      "parameters": [
+        {
+          "name": "chaîne",
+          "description": "Nouveau titre."
+        }
+      ],
+      "example": "title Sauvegarde en cours",
+      "expected_result": "Le titre de la fenêtre change.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.date",
+      "name": "date /t",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "date /t",
+      "short_description": "Affiche la date du système.",
+      "description": "Affiche la date courante. Sans /t, la commande propose de saisir une nouvelle date (droits administrateur).",
+      "syntax": "date [/t | jj-mm-aa]",
+      "parameters": [
+        {
+          "name": "/t",
+          "description": "Affiche seulement la date, sans proposer de la modifier."
+        }
+      ],
+      "example": "date /t",
+      "expected_result": "30/11/2026",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.time",
+      "name": "time /t",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "time /t",
+      "short_description": "Affiche l'heure du système.",
+      "description": "Affiche l'heure courante. Sans /t, la commande propose de saisir une nouvelle heure (droits administrateur).",
+      "syntax": "time [/t | heure]",
+      "parameters": [
+        {
+          "name": "/t",
+          "description": "Affiche seulement l'heure."
+        }
+      ],
+      "example": "time /t",
+      "expected_result": "18:45",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.cd",
+      "name": "cd",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "cd",
+      "short_description": "Affiche ou change le dossier courant.",
+      "description": "Sans paramètre, affiche le dossier courant. « cd chemin » change de dossier, « cd .. » remonte d'un niveau, « cd /d D:\\dossier » change aussi de lecteur. Dans le terminal intégré, chaque commande repart du dossier de travail.",
+      "syntax": "cd [/d] [lecteur:][chemin]\ncd ..",
+      "parameters": [
+        {
+          "name": "/d",
+          "description": "Change aussi de lecteur."
+        },
+        {
+          "name": "chemin",
+          "description": "Dossier de destination."
+        },
+        {
+          "name": "..",
+          "description": "Dossier parent."
+        }
+      ],
+      "example": "cd /d %USERPROFILE% & cd",
+      "expected_result": "C:\\Users\\<nom>",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "aliases": [
+        "chdir"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.start",
+      "name": "start",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "start \"\" \"<programme ou fichier>\"",
+      "short_description": "Lance un programme, ouvre un fichier ou une adresse dans une nouvelle fenêtre.",
+      "description": "Ouvre un programme, un document avec son application associée, un dossier ou une URL. Le premier argument entre guillemets est le titre de la fenêtre (peut être vide).",
+      "syntax": "start [\"titre\"] [/d chemin] [/min | /max] [/wait] [/b] [/low | /normal | /high | /realtime | /abovenormal | /belownormal] [commande/programme] [paramètres]",
+      "parameters": [
+        {
+          "name": "\"titre\"",
+          "description": "Titre de la fenêtre (obligatoire si le programme est entre guillemets)."
+        },
+        {
+          "name": "/d chemin",
+          "description": "Dossier de démarrage."
+        },
+        {
+          "name": "/min | /max",
+          "description": "Fenêtre réduite ou agrandie."
+        },
+        {
+          "name": "/wait",
+          "description": "Attend la fin du programme."
+        },
+        {
+          "name": "/b",
+          "description": "Sans nouvelle fenêtre."
+        },
+        {
+          "name": "/low ... /realtime",
+          "description": "Classe de priorité du processus."
+        }
+      ],
+      "example": "start \"\" notepad.exe",
+      "expected_result": "Le programme s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "aliases": [
+        "lancer",
+        "ouvrir"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.explorer-here",
+      "name": "start .",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "start \"\" \"%USERPROFILE%\"",
+      "short_description": "Ouvre le dossier personnel dans l'Explorateur.",
+      "description": "Ouvre le dossier indiqué dans l'Explorateur de fichiers.",
+      "syntax": "start \"\" \"dossier\"",
+      "parameters": [
+        {
+          "name": "dossier",
+          "description": "Chemin du dossier à ouvrir."
+        }
+      ],
+      "example": "start \"\" \"%USERPROFILE%\\Documents\"",
+      "expected_result": "Une fenêtre de l'Explorateur s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "files"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.assoc",
+      "name": "assoc",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "assoc",
+      "short_description": "Affiche les associations entre extensions de fichiers et types de fichiers.",
+      "description": "Sans paramètre, liste les associations extension → type de fichier. « assoc .txt » affiche une seule association. La modification (assoc .ext=type) nécessite les droits administrateur.",
+      "syntax": "assoc [.ext[=[typeFichier]]]",
+      "parameters": [
+        {
+          "name": ".ext",
+          "description": "Extension à afficher ou modifier."
+        },
+        {
+          "name": "typeFichier",
+          "description": "Type de fichier à associer."
+        }
+      ],
+      "example": "assoc .txt",
+      "expected_result": ".txt=txtfile",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.ftype",
+      "name": "ftype",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "ftype",
+      "short_description": "Affiche les commandes d'ouverture associées aux types de fichiers.",
+      "description": "Liste, pour chaque type de fichier, la commande utilisée pour l'ouvrir. Fonctionne avec assoc.",
+      "syntax": "ftype [typeFichier[=[commande]]]",
+      "parameters": [
+        {
+          "name": "typeFichier",
+          "description": "Type à afficher ou modifier."
+        },
+        {
+          "name": "commande",
+          "description": "Commande d'ouverture (%1 = fichier)."
+        }
+      ],
+      "example": "ftype txtfile",
+      "expected_result": "txtfile=%SystemRoot%\\system32\\NOTEPAD.EXE %1",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.type",
+      "name": "type",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "type \"<fichier>\"",
+      "short_description": "Affiche le contenu d'un fichier texte.",
+      "description": "Affiche le contenu d'un ou plusieurs fichiers texte dans la console.",
+      "syntax": "type [lecteur:][chemin]fichier",
+      "parameters": [
+        {
+          "name": "fichier",
+          "description": "Fichier texte à afficher."
+        }
+      ],
+      "example": "type C:\\Windows\\System32\\drivers\\etc\\hosts",
+      "expected_result": "Contenu du fichier.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "needs_input": true,
+      "aliases": [
+        "cat",
+        "afficher fichier"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.more",
+      "name": "more",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "more \"<fichier>\"",
+      "short_description": "Affiche un fichier texte (page par page dans une console).",
+      "description": "Affiche le contenu d'un fichier ou de la sortie d'une commande. Dans le terminal intégré, tout est affiché d'un coup.",
+      "syntax": "more [/e] [/c] [/p] [/s] [/tn] [+n] [fichier]\ncommande | more",
+      "parameters": [
+        {
+          "name": "/c",
+          "description": "Efface l'écran avant chaque page."
+        },
+        {
+          "name": "/s",
+          "description": "Compacte les lignes vides."
+        },
+        {
+          "name": "/tn",
+          "description": "Remplace les tabulations par n espaces."
+        },
+        {
+          "name": "+n",
+          "description": "Commence à la ligne n."
+        }
+      ],
+      "example": "more +10 C:\\Windows\\System32\\drivers\\etc\\hosts",
+      "expected_result": "Contenu du fichier à partir de la ligne 10.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "more.exe"
+        ]
+      },
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.sort",
+      "name": "sort",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "sort \"<fichier>\"",
+      "short_description": "Trie les lignes d'un fichier ou d'une sortie de commande.",
+      "description": "Trie par ordre alphabétique les lignes d'un fichier texte ou de la sortie d'une autre commande.",
+      "syntax": "sort [/r] [/+n] [/o fichierSortie] [fichier]\ncommande | sort",
+      "parameters": [
+        {
+          "name": "/r",
+          "description": "Ordre inverse."
+        },
+        {
+          "name": "/+n",
+          "description": "Trie à partir du n-ième caractère."
+        },
+        {
+          "name": "/o fichier",
+          "description": "Écrit le résultat dans un fichier."
+        }
+      ],
+      "example": "set | sort /r",
+      "expected_result": "Variables triées de Z à A.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "sort.exe"
+        ]
+      },
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.clip",
+      "name": "clip",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "<commande> | clip",
+      "short_description": "Copie la sortie d'une commande dans le Presse-papiers.",
+      "description": "Redirige la sortie d'une commande (ou le contenu d'un fichier avec clip < fichier) vers le Presse-papiers Windows.",
+      "syntax": "commande | clip\nclip < fichier",
+      "parameters": [
+        {
+          "name": "commande",
+          "description": "Commande dont la sortie est copiée."
+        }
+      ],
+      "example": "ipconfig /all | clip",
+      "expected_result": "Aucun affichage ; le texte est dans le Presse-papiers.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          ".exe"
+        ]
+      },
+      "aliases": [
+        "presse-papiers",
+        "copier sortie"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.where",
+      "name": "where",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "where <programme>",
+      "short_description": "Indique l'emplacement d'un programme ou de fichiers correspondant à un motif.",
+      "description": "Recherche des fichiers dans les dossiers du PATH (ou dans un dossier donné avec /r) et affiche leur chemin complet.",
+      "syntax": "where [/r dossier] [/q] [/f] [/t] motif...",
+      "parameters": [
+        {
+          "name": "/r dossier",
+          "description": "Recherche récursive à partir d'un dossier."
+        },
+        {
+          "name": "/q",
+          "description": "Mode silencieux (code de sortie seulement)."
+        },
+        {
+          "name": "/f",
+          "description": "Noms entre guillemets."
+        },
+        {
+          "name": "/t",
+          "description": "Affiche taille, date et heure."
+        },
+        {
+          "name": "motif",
+          "description": "Nom ou motif (*, ?)."
+        }
+      ],
+      "example": "where powershell",
+      "expected_result": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "files"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "where.exe"
+        ]
+      },
+      "aliases": [
+        "which",
+        "trouver programme"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.timeout",
+      "name": "timeout",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "timeout /t <secondes> /nobreak",
+      "short_description": "Attend un nombre de secondes (scripts).",
+      "description": "Met en pause un script pendant le nombre de secondes indiqué. /nobreak ignore l'appui sur une touche.",
+      "syntax": "timeout /t secondes [/nobreak]",
+      "parameters": [
+        {
+          "name": "/t secondes",
+          "description": "Durée d'attente (-1 = attente d'une touche)."
+        },
+        {
+          "name": "/nobreak",
+          "description": "Ignore les touches pressées."
+        }
+      ],
+      "example": "timeout /t 5 /nobreak",
+      "expected_result": "Compte à rebours puis fin de commande.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "automation"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "timeout.exe"
+        ]
+      },
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.choice",
+      "name": "choice",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "choice /c ON /t 10 /d O /m \"Continuer ?\"",
+      "short_description": "Demande un choix à l'utilisateur dans un script batch.",
+      "description": "Affiche une invite et attend l'appui sur une des touches proposées ; le code de sortie (ERRORLEVEL) indique le choix. Dans le terminal intégré, la valeur par défaut (/d) est utilisée à l'expiration du délai.",
+      "syntax": "choice [/c touches] [/n] [/cs] [/t délai /d défaut] [/m texte]",
+      "parameters": [
+        {
+          "name": "/c touches",
+          "description": "Touches autorisées (par défaut ON)."
+        },
+        {
+          "name": "/n",
+          "description": "N'affiche pas les choix."
+        },
+        {
+          "name": "/cs",
+          "description": "Respecte la casse."
+        },
+        {
+          "name": "/t délai",
+          "description": "Délai en secondes."
+        },
+        {
+          "name": "/d défaut",
+          "description": "Choix par défaut après le délai."
+        },
+        {
+          "name": "/m texte",
+          "description": "Message affiché."
+        }
+      ],
+      "example": "choice /c ON /t 10 /d O /m \"Continuer ?\"",
+      "expected_result": "Continuer ? [O,N]? puis ERRORLEVEL = 1 (O) ou 2 (N).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "automation"
+      ],
+      "requires": {
+        "executables": [
+          "choice.exe"
+        ]
+      },
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.doskey-history",
+      "name": "doskey /history",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "doskey /history",
+      "short_description": "Affiche l'historique des commandes de la fenêtre cmd.",
+      "description": "Affiche les commandes tapées dans la fenêtre d'invite de commandes courante. Dans Windows Command Center, utilisez plutôt l'historique intégré.",
+      "syntax": "doskey /history",
+      "parameters": [
+        {
+          "name": "/history",
+          "description": "Liste les commandes mémorisées."
+        }
+      ],
+      "example": "doskey /history",
+      "expected_result": "Liste des commandes de la session (vide dans le terminal intégré).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "doskey.exe"
+        ]
+      },
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.doskey-macros",
+      "name": "doskey /macros",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "doskey /macros:all",
+      "short_description": "Liste les macros doskey définies.",
+      "description": "Affiche les macros (alias) définies avec « doskey nom=commande ».",
+      "syntax": "doskey /macros[:exe | :all]\ndoskey nom=commande",
+      "parameters": [
+        {
+          "name": "/macros:all",
+          "description": "Macros de tous les exécutables."
+        },
+        {
+          "name": "nom=commande",
+          "description": "Définit une macro."
+        }
+      ],
+      "example": "doskey /macros:all",
+      "expected_result": "Liste des macros (souvent vide).",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "requires": {
+        "executables": [
+          "doskey.exe"
+        ]
+      },
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.cmd-k",
+      "name": "cmd /k",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "start \"\" cmd /k",
+      "short_description": "Ouvre une nouvelle fenêtre d'invite de commandes.",
+      "description": "Lance une nouvelle fenêtre cmd.exe séparée. /k exécute une commande puis garde la fenêtre ouverte, /c l'exécute puis ferme.",
+      "syntax": "cmd [/c | /k] [/q] [/u] [/d] [/e:on|off] [/v:on|off] [commande]",
+      "parameters": [
+        {
+          "name": "/c",
+          "description": "Exécute la commande puis quitte."
+        },
+        {
+          "name": "/k",
+          "description": "Exécute la commande puis reste ouvert."
+        },
+        {
+          "name": "/q",
+          "description": "Désactive l'écho."
+        },
+        {
+          "name": "/u",
+          "description": "Sortie Unicode (UTF-16)."
+        },
+        {
+          "name": "/d",
+          "description": "N'exécute pas les commandes AutoRun."
+        },
+        {
+          "name": "/v:on",
+          "description": "Expansion différée des variables (!var!)."
+        }
+      ],
+      "example": "start \"\" cmd /k ipconfig",
+      "expected_result": "Une nouvelle fenêtre de commande s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "aliases": [
+        "invite de commandes",
+        "console"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.for",
+      "name": "for",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "for %f in (*.txt) do @echo %f",
+      "short_description": "Répète une commande pour chaque fichier, ligne ou valeur.",
+      "description": "Boucle de l'invite de commandes. Dans un fichier .bat, doublez le % (%%f). Variantes : /d (dossiers), /r (récursif), /l (compteur), /f (lignes d'un fichier ou sortie d'une commande).",
+      "syntax": "for %variable in (ensemble) do commande\nfor /d | /r [chemin] | /l (début,pas,fin) | /f [\"options\"] ...",
+      "parameters": [
+        {
+          "name": "/d",
+          "description": "Parcourt les dossiers."
+        },
+        {
+          "name": "/r chemin",
+          "description": "Parcourt récursivement l'arborescence."
+        },
+        {
+          "name": "/l (d,p,f)",
+          "description": "Compteur numérique."
+        },
+        {
+          "name": "/f",
+          "description": "Analyse des lignes (tokens, delims, skip)."
+        }
+      ],
+      "example": "for /l %i in (1,1,5) do @echo Passage %i",
+      "expected_result": "Passage 1 … Passage 5",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "automation"
+      ],
+      "aliases": [
+        "boucle"
+      ],
+      "tags": [
+        "cmd",
+        "script"
+      ]
+    },
+    {
+      "id": "cmd.if-exist",
+      "name": "if exist",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "if exist \"<chemin>\" (echo présent) else (echo absent)",
+      "short_description": "Teste l'existence d'un fichier ou d'un dossier.",
+      "description": "Exécute une commande selon une condition : existence d'un fichier (exist), comparaison de chaînes (==), code de sortie (errorlevel) ou variable définie (defined).",
+      "syntax": "if [not] exist fichier commande [else commande]\nif [not] errorlevel n commande\nif [/i] chaîne1==chaîne2 commande",
+      "parameters": [
+        {
+          "name": "not",
+          "description": "Inverse la condition."
+        },
+        {
+          "name": "exist",
+          "description": "Teste l'existence d'un fichier."
+        },
+        {
+          "name": "errorlevel n",
+          "description": "Vrai si le code de sortie précédent est >= n."
+        },
+        {
+          "name": "/i",
+          "description": "Comparaison sans casse."
+        },
+        {
+          "name": "defined var",
+          "description": "Vrai si la variable existe."
+        }
+      ],
+      "example": "if exist C:\\Windows\\notepad.exe (echo présent) else (echo absent)",
+      "expected_result": "présent",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "automation"
+      ],
+      "needs_input": true,
+      "aliases": [
+        "condition"
+      ],
+      "tags": [
+        "cmd",
+        "script"
+      ]
+    },
+    {
+      "id": "cmd.errorlevel",
+      "name": "echo %errorlevel%",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "echo %errorlevel%",
+      "short_description": "Affiche le code de sortie de la dernière commande.",
+      "description": "La variable dynamique ERRORLEVEL contient le code de retour de la dernière commande (0 = succès en général).",
+      "syntax": "echo %errorlevel%",
+      "parameters": [],
+      "example": "ping -n 1 192.0.2.1 >nul & echo %errorlevel%",
+      "expected_result": "0 ou un code d'erreur.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "information",
+      "risks": "Aucun : commande en lecture seule, elle ne modifie pas le système.",
+      "also_in": [
+        "automation"
+      ],
+      "tags": [
+        "cmd",
+        "script"
+      ]
+    },
+    {
+      "id": "cmd.mklink",
+      "name": "mklink",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "mklink /j \"<lien>\" \"<cible>\"",
+      "short_description": "Crée un lien symbolique, une jonction ou un lien physique.",
+      "description": "Crée un lien vers un fichier ou un dossier. Les liens symboliques (/d ou sans option) nécessitent les droits administrateur ou le mode développeur ; les jonctions (/j) et liens physiques (/h) non.",
+      "syntax": "mklink [[/d] | [/h] | [/j]] lien cible",
+      "parameters": [
+        {
+          "name": "/d",
+          "description": "Lien symbolique de dossier."
+        },
+        {
+          "name": "/h",
+          "description": "Lien physique (fichier, même volume)."
+        },
+        {
+          "name": "/j",
+          "description": "Jonction de dossier."
+        },
+        {
+          "name": "lien",
+          "description": "Nom du lien à créer."
+        },
+        {
+          "name": "cible",
+          "description": "Chemin visé par le lien."
+        }
+      ],
+      "example": "mklink /j C:\\Raccourci D:\\Données",
+      "expected_result": "Jonction créée pour C:\\Raccourci <<===>> D:\\Données",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Modification non destructive. Vérifiez les paramètres avant d'exécuter.",
+      "also_in": [
+        "files"
+      ],
+      "needs_input": true,
+      "aliases": [
+        "lien symbolique",
+        "symlink",
+        "jonction"
+      ],
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.runas",
+      "name": "runas",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "runas /user:<utilisateur> \"<programme>\"",
+      "short_description": "Lance un programme sous un autre compte utilisateur.",
+      "description": "Exécute un programme avec les identifiants d'un autre utilisateur. Le mot de passe est demandé dans une fenêtre de console : à utiliser depuis une vraie invite de commandes (le terminal intégré n'accepte pas de saisie).",
+      "syntax": "runas [/noprofile | /profile] [/env] [/savecred] /user:utilisateur programme",
+      "parameters": [
+        {
+          "name": "/user:utilisateur",
+          "description": "Compte à utiliser (ordinateur\\utilisateur ou utilisateur@domaine)."
+        },
+        {
+          "name": "/noprofile",
+          "description": "Ne charge pas le profil."
+        },
+        {
+          "name": "/env",
+          "description": "Utilise l'environnement actuel."
+        },
+        {
+          "name": "/netonly",
+          "description": "Identifiants utilisés uniquement pour l'accès réseau."
+        }
+      ],
+      "example": "runas /user:Administrateur \"cmd.exe\"",
+      "expected_result": "Saisie du mot de passe puis lancement du programme.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "standard",
+      "risks": "Ne jamais utiliser /savecred sur un poste partagé : le mot de passe resterait mémorisé.",
+      "also_in": [
+        "users"
+      ],
+      "needs_input": true,
+      "requires": {
+        "executables": [
+          "runas.exe"
+        ]
+      },
+      "tags": [
+        "cmd"
+      ]
+    },
+    {
+      "id": "cmd.shutdown-s",
+      "name": "shutdown /s",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "shutdown /s /t 60",
+      "short_description": "Arrête l'ordinateur après un délai.",
+      "description": "Programme l'arrêt complet de l'ordinateur après le délai indiqué (en secondes). Annulable avec shutdown /a.",
+      "syntax": "shutdown /s [/t secondes] [/f] [/c \"commentaire\"]",
+      "parameters": [
+        {
+          "name": "/s",
+          "description": "Arrêt."
+        },
+        {
+          "name": "/t secondes",
+          "description": "Délai avant l'arrêt (0 à 315360000)."
+        },
+        {
+          "name": "/f",
+          "description": "Ferme de force les applications (perte des documents non enregistrés)."
+        },
+        {
+          "name": "/c",
+          "description": "Message affiché."
+        }
+      ],
+      "example": "shutdown /s /t 60",
+      "expected_result": "Avertissement « Windows va s'arrêter dans 1 minute ».",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les documents non enregistrés peuvent être perdus, surtout avec /f.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "shutdown.exe"
+        ]
+      },
+      "aliases": [
+        "éteindre",
+        "arrêter le pc"
+      ],
+      "tags": [
+        "cmd",
+        "arrêt",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "cmd.shutdown-r",
+      "name": "shutdown /r",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "shutdown /r /t 60",
+      "short_description": "Redémarre l'ordinateur après un délai.",
+      "description": "Programme un redémarrage complet après le délai indiqué. Annulable avec shutdown /a.",
+      "syntax": "shutdown /r [/t secondes] [/f] [/c \"commentaire\"]",
+      "parameters": [
+        {
+          "name": "/r",
+          "description": "Redémarrage."
+        },
+        {
+          "name": "/t secondes",
+          "description": "Délai."
+        },
+        {
+          "name": "/f",
+          "description": "Fermeture forcée des applications."
+        }
+      ],
+      "example": "shutdown /r /t 60",
+      "expected_result": "Avertissement de redémarrage.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les documents non enregistrés peuvent être perdus.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "shutdown.exe"
+        ]
+      },
+      "aliases": [
+        "redémarrer"
+      ],
+      "tags": [
+        "cmd",
+        "arrêt",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "cmd.shutdown-a",
+      "name": "shutdown /a",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "shutdown /a",
+      "short_description": "Annule un arrêt ou redémarrage programmé.",
+      "description": "Annule l'arrêt ou le redémarrage en attente (uniquement pendant le délai /t).",
+      "syntax": "shutdown /a",
+      "parameters": [
+        {
+          "name": "/a",
+          "description": "Annule l'arrêt programmé."
+        }
+      ],
+      "example": "shutdown /a",
+      "expected_result": "Aucun message si l'annulation réussit ; erreur 1116 si aucun arrêt n'était programmé.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Sans danger : annule seulement un arrêt en attente.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "shutdown.exe"
+        ]
+      },
+      "aliases": [
+        "annuler arrêt"
+      ],
+      "tags": [
+        "cmd",
+        "arrêt",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "cmd.shutdown-l",
+      "name": "shutdown /l",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "shutdown /l",
+      "short_description": "Ferme la session de l'utilisateur.",
+      "description": "Déconnecte immédiatement l'utilisateur courant (équivalent de « Se déconnecter »).",
+      "syntax": "shutdown /l",
+      "parameters": [
+        {
+          "name": "/l",
+          "description": "Fermeture de session (sans délai possible)."
+        }
+      ],
+      "example": "shutdown /l",
+      "expected_result": "La session se ferme.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les documents non enregistrés sont perdus.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "shutdown.exe"
+        ]
+      },
+      "aliases": [
+        "déconnexion",
+        "logoff"
+      ],
+      "tags": [
+        "cmd",
+        "arrêt",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "cmd.shutdown-h",
+      "name": "shutdown /h",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "shutdown /h",
+      "short_description": "Met l'ordinateur en veille prolongée.",
+      "description": "Place l'ordinateur en veille prolongée (hibernation), si elle est activée (powercfg /h on).",
+      "syntax": "shutdown /h",
+      "parameters": [
+        {
+          "name": "/h",
+          "description": "Veille prolongée."
+        }
+      ],
+      "example": "shutdown /h",
+      "expected_result": "L'ordinateur passe en veille prolongée.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Modifie le fonctionnement du système : vérifiez la cible avant de confirmer.",
+      "also_in": [
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "shutdown.exe"
+        ]
+      },
+      "aliases": [
+        "hibernation",
+        "veille prolongée"
+      ],
+      "tags": [
+        "cmd",
+        "arrêt",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "cmd.shutdown-ro",
+      "name": "shutdown /r /o",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "shutdown /r /o /t 0",
+      "short_description": "Redémarre vers les options de démarrage avancées (WinRE).",
+      "description": "Redémarre l'ordinateur et ouvre le menu des options de récupération avancées (dépannage, invite de commandes WinRE, restauration du système, paramètres du firmware...).",
+      "syntax": "shutdown /r /o [/t secondes]",
+      "parameters": [
+        {
+          "name": "/o",
+          "description": "Ouvre le menu des options de démarrage avancées (avec /r)."
+        }
+      ],
+      "example": "shutdown /r /o /t 0",
+      "expected_result": "Redémarrage immédiat vers l'écran bleu « Choisir une option ».",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Redémarrage immédiat : enregistrez vos documents.",
+      "also_in": [
+        "repair",
+        "system"
+      ],
+      "requires": {
+        "executables": [
+          "shutdown.exe"
+        ]
+      },
+      "aliases": [
+        "démarrage avancé",
+        "winre",
+        "options de récupération"
+      ],
+      "tags": [
+        "cmd",
+        "arrêt",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "cmd.shutdown-fw",
+      "name": "shutdown /r /fw",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "shutdown /r /fw /t 0",
+      "short_description": "Redémarre directement dans le firmware UEFI (BIOS).",
+      "description": "Redémarre et entre dans l'interface du firmware UEFI au démarrage suivant. Nécessite un système UEFI et les droits administrateur.",
+      "syntax": "shutdown /r /fw [/t secondes]",
+      "parameters": [
+        {
+          "name": "/fw",
+          "description": "Démarre dans le firmware (avec /r ou /s)."
+        }
+      ],
+      "example": "shutdown /r /fw /t 0",
+      "expected_result": "Redémarrage dans l'interface UEFI.",
+      "privilege": "admin",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Redémarrage immédiat. Ne modifiez pas les réglages du firmware sans les connaître.",
+      "also_in": [
+        "system",
+        "hardware"
+      ],
+      "requires": {
+        "executables": [
+          "shutdown.exe"
+        ]
+      },
+      "aliases": [
+        "bios",
+        "uefi"
+      ],
+      "tags": [
+        "cmd",
+        "arrêt",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "cmd.shutdown-i",
+      "name": "shutdown /i",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "shutdown /i",
+      "short_description": "Ouvre la boîte de dialogue d'arrêt à distance.",
+      "description": "Affiche l'interface graphique permettant d'arrêter ou redémarrer des ordinateurs du réseau.",
+      "syntax": "shutdown /i",
+      "parameters": [
+        {
+          "name": "/i",
+          "description": "Interface graphique d'arrêt à distance."
+        }
+      ],
+      "example": "shutdown /i",
+      "expected_result": "La fenêtre « Boîte de dialogue Arrêt à distance » s'ouvre.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Peut arrêter des ordinateurs distants si vous en avez les droits.",
+      "requires": {
+        "executables": [
+          "shutdown.exe"
+        ]
+      },
+      "tags": [
+        "cmd",
+        "arrêt",
+        "démarrage"
+      ]
+    },
+    {
+      "id": "cmd.logoff",
+      "name": "logoff",
+      "category": "cmd",
+      "type": "cmd",
+      "command": "logoff",
+      "short_description": "Ferme la session courante.",
+      "description": "Ferme la session de l'utilisateur (ou une session donnée par son identifiant sur un serveur).",
+      "syntax": "logoff [nomSession | idSession] [/server:serveur] [/v]",
+      "parameters": [
+        {
+          "name": "idSession",
+          "description": "Identifiant de session (voir query session)."
+        },
+        {
+          "name": "/v",
+          "description": "Affiche les détails."
+        }
+      ],
+      "example": "logoff",
+      "expected_result": "La session se ferme.",
+      "privilege": "user",
+      "compatibility": {
+        "windows10": true,
+        "windows11": true
+      },
+      "risk": "sensitive",
+      "risks": "Les documents non enregistrés sont perdus.",
+      "also_in": [
+        "users"
+      ],
+      "requires": {
+        "executables": [
+          "logoff.exe"
+        ]
+      },
+      "tags": [
+        "cmd",
+        "arrêt",
+        "démarrage"
+      ]
+    }
+  ]
+}
