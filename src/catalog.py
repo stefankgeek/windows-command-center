@@ -113,6 +113,25 @@ class Command:
             source_file=source_file,
         )
 
+    @classmethod
+    def from_custom(cls, d: dict[str, Any]) -> "Command":
+        """Commande personnelle de l'utilisateur (champs réduits) → Command affichable et exécutable."""
+        risk = d.get("risk") or "standard"
+        short = d.get("short_description") or "Commande personnelle."
+        return cls(
+            id=d["id"], name=d["name"], category="favorites", type=d["type"], command=d["command"],
+            short_description=short, description=d.get("description") or short,
+            syntax=d["command"], parameters=[], example=d["command"],
+            expected_result="Le résultat de la commande s'affiche dans le terminal.",
+            privilege="user", windows10=True, windows11=True, risk=RiskLevel.from_name(risk),
+            risks="Commande créée par l'utilisateur : vérifiez-la avant de l'exécuter.",
+            needs_input="<" in d["command"], tags=["personnelle"], source_file="favorites.json",
+        )
+
+    @property
+    def is_custom(self) -> bool:
+        return self.id.startswith("custom.")
+
     @property
     def categories(self) -> list[str]:
         return [self.category, *[c for c in self.also_in if c != self.category]]
