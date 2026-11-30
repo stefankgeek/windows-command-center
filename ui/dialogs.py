@@ -81,11 +81,12 @@ class ConfirmDialog(QDialog):
         self.ok_button.setEnabled(text.strip().upper() == self.word)
 
 
-def ask_confirmation(parent, command_text: str, level: RiskLevel, title: str = "", risks: str = "") -> bool:
+def ask_confirmation(parent, command_text: str, level: RiskLevel, title: str = "", risks: str = "",
+                     word: str | None = None) -> bool:
     """True si l'exécution est autorisée. Aucune fenêtre pour Information et Standard."""
     if confirmation_for(level) == Confirmation.NONE:
         return True
-    return ConfirmDialog(command_text, level, title, risks, parent).exec() == QDialog.DialogCode.Accepted
+    return ConfirmDialog(command_text, level, title, risks, parent, word).exec() == QDialog.DialogCode.Accepted
 
 
 def ask_admin_choice(parent, cmd_name: str) -> str:
