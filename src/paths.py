@@ -47,10 +47,17 @@ def resource(*parts: str) -> Path:
 
 
 def _is_writable(folder: Path) -> bool:
+    """Vrai si l'on peut créer un fichier dans le dossier. Une seule tentative.
+
+    Ne pas utiliser tempfile ici : sous Windows, face à un dossier protégé (Program Files),
+    tempfile réessaie indéfiniment et bloque le démarrage à 100 % du processeur.
+    """
+    probe = Path(folder) / f".wcc_test_ecriture_{os.getpid()}_{uuid.uuid4().hex}"
     try:
-        folder.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryFile(dir=folder):
-            pass
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        fd = os.open(probe, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.close(fd)
+        os.unlink(probe)
         return True
     except OSError:
         return False
