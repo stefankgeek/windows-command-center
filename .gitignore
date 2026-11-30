@@ -7,6 +7,7 @@ venv/
 build/
 dist/
 *.spec.bak
+installer/Output/
 # Donnees locales
 logs/
 exports/
