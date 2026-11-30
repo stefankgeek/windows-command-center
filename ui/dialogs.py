@@ -162,7 +162,7 @@ class CommandDetailDialog(QDialog):
             msg = QLabel(("<b>Indisponible sur ce PC :</b> " if not availability.available else "") +
                          html.escape(availability.reason))
             msg.setWordWrap(True)
-            msg.setStyleSheet(f"color: {color}; background: {color}1f; border: 1px solid {color}55; "
+            msg.setStyleSheet(f"color: {color}; background: {rgba(color, 0.12)}; border: 1px solid {rgba(color, 0.35)}; "
                               "border-radius: 6px; padding: 8px;")
             lay.addWidget(msg)
 
