@@ -62,7 +62,8 @@ class Command:
     risk: RiskLevel
     risks: str
     also_in: list[str] = field(default_factory=list)
-    needs_input: bool = False
+    needs_input: bool = False      # contient des <paramètres> à remplacer avant exécution
+    interactive: bool = False      # demande une saisie clavier : à lancer dans une vraie console
     min_build: int | None = None
     compatibility_notes: str = ""
     editions: list[str] = field(default_factory=list)
