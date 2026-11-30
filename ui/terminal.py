@@ -220,7 +220,8 @@ class TerminalWidget(QFrame):
         level = classify_text(command)
         if self.shell == Shell.DISKPART:
             level = max(level, RiskLevel.SENSITIVE)  # un script DISKPART est toujours confirmé
-        if not dialogs.ask_confirmation(self, command, level):
+        word = "DISKPART" if self.shell == Shell.DISKPART else None
+        if not dialogs.ask_confirmation(self, command, level, word=word):
             self._write(f"Exécution annulée : {command}\n", theme.TEXT_DIM)
             return
         if self.execute(command, self.shell, confirmed=True):
