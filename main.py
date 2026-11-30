@@ -69,8 +69,7 @@ def main() -> int:
     log = get_logger("main")
     QGuiApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication(sys.argv)
-    app.setApplicationName(APP_NAME)
-    app.setApplicationDisplayName(APP_DISPLAY_NAME)
+    app.setApplicationName(APP_NAME)   # (pas de setApplicationDisplayName : Qt l'ajouterait au titre)
     app.setApplicationVersion(__version__)
     try:
         # Identifiant propre à l'application : icône correcte dans la barre des tâches.
