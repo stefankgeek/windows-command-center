@@ -35,7 +35,7 @@ class ConfirmDialog(QDialog):
         ic = QLabel()
         ic.setPixmap(theme.icon("warning", theme.RISK_COLORS[level]).pixmap(32, 32))
         head.addWidget(ic)
-        heading = QLabel(f"<b>Commande {level.label.lower()}</b>" + (f" — {html.escape(title)}" if title else ""))
+        heading = QLabel(f"<b>Commande classée « {level.label} »</b>" + (f" — {html.escape(title)}" if title else ""))
         heading.setStyleSheet(f"font-size: 13pt; color: {theme.RISK_COLORS[level]};")
         head.addWidget(heading, 1)
         lay.addLayout(head)
