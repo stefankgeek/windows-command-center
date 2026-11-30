@@ -11,7 +11,7 @@
 ; Les favoris, paramètres et historique (%APPDATA%\WindowsCommandCenter) sont toujours conservés.
 
 #define AppName "Windows Command Center"
-#define AppVersion "1.0.3"
+#define AppVersion "1.0.4"
 #define AppExe "Windows Command Center.exe"
 
 [Setup]
